@@ -195,3 +195,10 @@ The RA registry adds ARRO0004–0015, FLOR0001–0007, GFLR0001–0005 and GSTR0
 - Rust TD/RA map payload decoders exist, but atlas builders currently include raw empty-cell sentinels (TD255/RA65535) in catalog lookup. Empty cells therefore reach UnknownTemplateType in the current provider path; this is source-level call-path evidence, not an executed runtime test.
 - `Tileset.Load` retains at most one frame under the active preprocessor branch. `TilesetManager` joins the dictionary as the outer sequence, so the supplied theatre tileset sequence is not explicitly the primary lookup order. Verify both behaviors before treating the original as a guaranteed animation/precedence contract.
 - No Rust code changed and no Rust tests or retail asset validation were executed. See [6S-C-J](RedAlert/TemplateTypes-6S-C-J.md).
+
+
+## TemplateTypes declaration tranche — 6S-C-K (RA IDs320–351)
+
+RA IDs320–328 are STRP0003–0011; IDs329–350 are WALL0001–0022; ID351 is WALL0023. Every declaration explicitly lists only `TheaterTypes.Interior` and uses the five-argument constructor, which forwards with `TemplateTypeFlag.None`. ID351 alone is 2×2 in this tranche; it has four row-major logical icon positions, while its actual `IconMask[x,y]` depends on successful theatre tile lookups. `TemplateTool` whole-template placement iterates that grid, increments the icon index for each logical position and writes per-cell `Template` objects only for mask-true positions.
+
+Rust RA asset metadata matches all 32 IDs, symbolic names, stems and Interior mask=4, but the metadata type does not carry editor dimensions, flags, IconMask or thumbnail state. The separate engine `TemplateTypeInfo` width/height fields are not connected to the editor catalog. This tranche does not promote either TemplateTypes inventory row beyond Partially reviewed. See [6S-C-K](RedAlert/TemplateTypes-6S-C-K.md) and [comparison](Variant-TemplateTypes-6S-C-K.md).

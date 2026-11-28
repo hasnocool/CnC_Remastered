@@ -79,3 +79,8 @@ TD/RA TemplateTypes IDs0–31 are documented in [Variant-TemplateTypes-6S-C-A.md
 - RA serialization uses a UInt16 type plane plus icon plane; TD uses interleaved byte pairs. Rust raw decoders exist, but full writers/INI serializers do not. Both Rust atlas builders currently pass raw empty sentinels to catalog lookup; see [Serialization-Contract.md](Serialization-Contract.md).
 - Rust asset metadata for RA IDs288–319 matches the C# keys and Interior mask=4. RA ID400 AntHill is not present in the Rust catalog; the pinned C++ header defines `FIXIT_ANTS`, but the enum and CData record are conditionally compiled. Build-macro parity remains unresolved.
 - No Rust code or tests changed/executed. No retail tile assets or C# runtime initialization were validated.
+
+
+## Catalog slice dependency update — Tranche 6S-C-K
+
+RA IDs320–351 are documented in [the per-variant guide](RedAlert/TemplateTypes-6S-C-K.md) and [TD/RA comparison](Variant-TemplateTypes-6S-C-K.md). All are Interior-only and Flag=None. ID351 WALL0023 is 2×2; its four logical icons are enumerated row-major by `TemplateType.Init` and `TemplateTool`, with actual placement cells gated by the runtime `IconMask[x,y]`. This makes the missing Rust editor width/height and mask mapping concrete: the partial RA asset metadata matches ID/name/stem/theatre but does not represent this 2×2 editor footprint. Both registry paths remain Partially reviewed; RA declaration coverage is 352/401. No Rust code/tests changed or executed.

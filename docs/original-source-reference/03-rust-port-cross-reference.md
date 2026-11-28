@@ -237,3 +237,10 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - The Rust RA asset catalog has IDs0–399, not the C# editor's IDs0–400. C# ID400 AntHill is missing; pinned upstream defines `FIXIT_ANTS` in `REDALERT/DEFINES.H`, while enum and CDATA declarations are guarded. The Rust comment calling the macro non-default needs build-contract reconciliation.
 - Rust TD/RA raw map decoders exist (`rts-formats::td_map`, `rts-formats::ra_map_pack`), but both atlas builders currently send raw null sentinels (255/65535) into catalog lookup. Empty cells therefore reach UnknownTemplateType before atlas construction; add sentinel normalization and regression tests.
 - No Rust code changed and no tests were executed in this audit. The map-payload decoders have unit tests in source, but those are not retail validation.
+
+
+## TemplateTypes declaration audit — Tranche 6S-C-K
+
+- Pinned RA `TemplateTypes.cs` declarations IDs320–351 are STRP0003–0011, WALL0001–0022 and WALL0023 (source lines344–375). All are explicitly Interior-only and Flag=None through the five-argument constructor. ID351 WALL0023 is 2×2; the other 31 are 1×1.
+- Rust `rts-core::template_catalog` has matching IDs, symbolic names, asset stems and Interior mask=4 for all 32. The metadata record omits C# editor width/height, flags, IconMask and thumbnail state. The separate runtime `TemplateTypeInfo` is not wired to the editor catalog. See [6S-C-K RA guide](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-K.md) and [comparison](MAP_EDITOR/Variant-TemplateTypes-6S-C-K.md).
+- Cumulative declaration enumeration: TD216/216, RA352/401. Both C# TemplateTypes source rows remain Partially reviewed; serializer, complete consumer and typed editor-catalog parity remain open. No Rust code changed or tests were executed.

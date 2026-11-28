@@ -159,7 +159,7 @@ TD declaration enumeration is complete (216/216). RA coverage is 224/401. TD IDs
 
 ## Template registry declaration audit
 
-The bounded catalogue covers all 216 Tiberian Dawn IDs and Red Alert IDs0–319 of 401. The latest RA 6S-C-J guide records GSTR0009–0011, LWAL0001–0027 and STRP0001–0002, all 1×1 Interior-only. This is metadata enumeration, not proof of tile payload availability or full C# editor parity. Rust has partial asset metadata and ICON-set resolution; both registry source rows remain Partially reviewed until implementation bodies, consumers, theatre initialization and serializers are fully audited.
+The bounded catalogue covers all 216 Tiberian Dawn IDs and Red Alert IDs0–351 of 401. The latest RA 6S-C-J guide records GSTR0009–0011, LWAL0001–0027 and STRP0001–0002, all 1×1 Interior-only. This is metadata enumeration, not proof of tile payload availability or full C# editor parity. Rust has partial asset metadata and ICON-set resolution; both registry source rows remain Partially reviewed until implementation bodies, consumers, theatre initialization and serializers are fully audited.
 
 
 ### TemplateTypes — Tranche 6S-C-I
@@ -174,3 +174,10 @@ Cumulative declaration enumeration is TD216/216 and RA288/401. RA IDs256–287 a
 - [RA IDs288–319](RedAlert/TemplateTypes-6S-C-J.md) · [TD/RA comparison](Variant-TemplateTypes-6S-C-J.md).
 
 Cumulative declaration enumeration is TD216/216 and RA320/401. IDs288–319 are GSTR0009–0011, LWAL0001–0027 and STRP0001–0002; every entry is 1×1, Interior-only and Flag=None. Both C# registry paths remain Partially reviewed. Rust's source-derived asset catalog matches these 32 IDs/stems/theatre masks, but it lacks the C# dimensions, flags, IconMask/Thumbnail lifecycle and TemplateTool UI. Rust RA metadata currently omits C# ID400 AntHill; the pinned C++ `FIXIT_ANTS` macro/build contract needs reconciliation. Raw TD/RA decoders exist, but their atlas builders currently pass null-cell sentinels into catalog lookup. See [Serialization-Contract.md](Serialization-Contract.md). Next RA range: IDs320–351.
+
+
+### TemplateTypes — Tranche 6S-C-K
+
+- [RA IDs320–351](RedAlert/TemplateTypes-6S-C-K.md) · [TD/RA comparison](Variant-TemplateTypes-6S-C-K.md).
+
+Cumulative declaration coverage is TD216/216 and RA352/401. RA IDs320–328 are STRP0003–0011; IDs329–350 are WALL0001–0022; ID351 is WALL0023 with a 2×2 footprint. All 32 are Interior-only and Flag=None. Rust asset metadata matches IDs/stems/theatre masks but does not model the C# dimensions, flags, IconMask/Thumbnail lifecycle or TemplateTool placement contract. Both TemplateTypes inventory rows remain Partially reviewed. Next RA range: IDs352–383.
