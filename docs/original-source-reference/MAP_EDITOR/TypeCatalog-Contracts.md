@@ -202,3 +202,10 @@ The RA registry adds ARRO0004–0015, FLOR0001–0007, GFLR0001–0005 and GSTR0
 RA IDs320–328 are STRP0003–0011; IDs329–350 are WALL0001–0022; ID351 is WALL0023. Every declaration explicitly lists only `TheaterTypes.Interior` and uses the five-argument constructor, which forwards with `TemplateTypeFlag.None`. ID351 alone is 2×2 in this tranche; it has four row-major logical icon positions, while its actual `IconMask[x,y]` depends on successful theatre tile lookups. `TemplateTool` whole-template placement iterates that grid, increments the icon index for each logical position and writes per-cell `Template` objects only for mask-true positions.
 
 Rust RA asset metadata matches all 32 IDs, symbolic names, stems and Interior mask=4, but the metadata type does not carry editor dimensions, flags, IconMask or thumbnail state. The separate engine `TemplateTypeInfo` width/height fields are not connected to the editor catalog. This tranche does not promote either TemplateTypes inventory row beyond Partially reviewed. See [6S-C-K](RedAlert/TemplateTypes-6S-C-K.md) and [comparison](Variant-TemplateTypes-6S-C-K.md).
+
+
+## TemplateTypes declaration tranche — 6S-C-L (RA IDs352–383)
+
+IDs352–377 are Interior-only wall templates: 2×2 (352–366), 2×3 (367–370), 3×2 (371–376) and 3×3 (377). IDs378–383 are Temperate/Snow bridges with 5×3, 5×2, 5×3, 5×1, 5×4 and 5×5 footprints respectively. All 32 use Flag=None. The theatre split is explicit in each C# declaration and must not be flattened into one RA-wide availability set.
+
+The logical icon count is width×height, but TemplateType.Init sets IconMask[x,y] only when a theatre-specific tile lookup succeeds. TemplateTool places one single-cell Template per mask-true position, advancing the icon index row-major. RA GamePlugin reads/writes per-cell UInt16 type IDs and per-cell icon bytes; it does not serialize a separate multi-cell bridge object. Rust asset metadata matches all 32 IDs/stems/theatre masks but does not model dimensions or masks. See [6S-C-L](RedAlert/TemplateTypes-6S-C-L.md) and [Serialization-Contract](Serialization-Contract.md).

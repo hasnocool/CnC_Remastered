@@ -100,14 +100,25 @@
 - Inventory reconciled against the pinned upstream tree: 1,331 unique path rows, exact 1,331/1,331 match, no missing/extra paths. Status counts recomputed: 17 Reviewed, 121 Partially reviewed, 20 Header reviewed, 67 Body reviewed, 12 Resource reviewed, 1,094 Inventory only. Rust-mapped/Tested/Complete remain 0.
 - No Rust code changed; no Rust tests, C# runtime initialization or retail ICON/MIX asset validation were executed.
 
-## Next tranche — 6S-C-L: Red Alert TemplateTypes IDs352–383
+## Tranche 6S-C-L — Red Alert TemplateTypes IDs352–383 (completed)
 
-1. Refresh target main/ref, commit/tree and both complete recursive trees; re-fetch inventory, roadmap, cross-reference, root/MAP_EDITOR README, TypeCatalog-Contracts, Serialization-Contract and exact pinned RA source.
-2. Parse exactly IDs352–383, recording field, ID, key, dimensions, theatre whitelist, flag and source-line anchors.
-3. Add RA and TD/RA guides; update inventory, cross-reference, README/index, TypeCatalog-Contracts and roadmap. Preserve multi-cell footprints and any theatre exceptions exactly.
-4. Follow with 6S-C-M IDs384–400. Reconcile ID400 AntHill with the actual `FIXIT_ANTS` build/include configuration before claiming RA catalog parity.
-5. After declaration enumeration, finish both TemplateTypes initializer/consumer audits and both GamePlugin serialization/INI bodies. Address the Rust empty-cell atlas sentinel integration defect with executed TD/RA regression tests, keeping retail validation separate.
-6. Continue editor map models, .resx/designer resources, Steamworks/native bindings, shared libraries and remaining engine systems.
+- Run-start refresh: target main was 52815ec2ee1cb2e36f197f8e6493a1812140c0e6; commit tree bbd4100a3eefc39fb80051a0752cb559b5dea595; complete recursive target tree had 562 entries. Pinned upstream f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae has a complete recursive tree of 1,375 entries.
+- Re-fetched inventory, roadmap, Rust cross-reference, root/MAP_EDITOR README, TypeCatalog-Contracts, TemplateType.cs guide, Serialization-Contract and exact pinned RA TemplateTypes.cs blob 027bb5658e2297cf2ade84f9a01567acc8238db8.
+- Parsed exactly 32 contiguous declarations IDs352–383 at source lines376–407. IDs352–377 are WALL0024–WALL0049, Interior-only; IDs378–383 are six Temperate/Snow-only bridges. All use Flag=None.
+- Footprints: IDs352–366 2×2; 367–370 2×3; 371–376 3×2; 377 3×3; bridge IDs378–383 respectively 5×3, 5×2, 5×3, 5×1, 5×4 and 5×5.
+- Cross-checked Rust rts-core/src/template_catalog.rs at blob 3421a4150067b88c6312c880ccdc43d461a654ba: all 32 IDs, uppercase asset stems and theatre masks match (Interior=4; Temperate+Snow=3). Rust symbolic names for IDs380–381 normalize C# Bridge1ax/Bridge2ax to TEMPLATE_BRIDGE_1AX/TEMPLATE_BRIDGE_2AX; asset stems BR1X/BR2X match.
+- Re-read the shared TemplateType initialization contract, one-cell Template model, TemplateTool placement contract and RA GamePlugin MapPack load/save loops. Multi-cell bridges expand to per-cell Template instances, mask-true positions only; MapPack stores per-cell type IDs and icon bytes and does not reconstruct a bridge object on load. The full logical icon grid/mask and theatre restriction must be preserved.
+- Added RA slice and TD/RA comparison guides; updated inventory, Rust cross-reference, root README, MAP_EDITOR README, TypeCatalog-Contracts, TemplateType.cs guide, Serialization-Contract and roadmap. Both TemplateTypes rows remain Partially reviewed.
+- Inventory status counts recomputed from 1,331 source-path rows: 17 Reviewed, 121 Partially reviewed, 20 Header reviewed, 67 Body reviewed, 12 Resource reviewed, 1,094 Inventory only. Rust-mapped/Tested/Complete remain 0. The ten status-key definition bullets are not inventory paths.
+- No Rust code changed and no tests, C# runtime, or retail ICON/MIX validation were executed.
+
+## Next tranche — 6S-C-M: Red Alert TemplateTypes IDs384–400
+
+1. Refresh target main/ref, commit/tree and both complete recursive trees; re-fetch inventory, roadmap, cross-reference, root/MAP_EDITOR README and exact pinned RA source.
+2. Parse IDs384–400, including exact dimensions, theatre lists, flags and line anchors. Pay special attention to ID400 AntHill and reconcile its editor declaration with the pinned C++ FIXIT_ANTS macro, conditional enum/CData registration and actual project/build defines.
+3. Compare the final 17 declarations with Rust metadata IDs384–399 and determine the precise missing ID400 behavior without guessing whether the feature is default-enabled.
+4. After catalogue enumeration, finish both TemplateTypes initializer/consumer audits and both GamePlugin serialization/INI bodies. Address TD255/RA65535 empty-cell atlas sentinel handling with executed TD/RA regression tests, keeping retail validation separate.
+5. Continue editor map models, .resx/designer resources, Steamworks/native bindings, shared libraries and remaining engine systems.
 
 ## Persistent verification rules
 

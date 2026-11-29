@@ -181,3 +181,10 @@ Cumulative declaration enumeration is TD216/216 and RA320/401. IDs288–319 are 
 - [RA IDs320–351](RedAlert/TemplateTypes-6S-C-K.md) · [TD/RA comparison](Variant-TemplateTypes-6S-C-K.md).
 
 Cumulative declaration coverage is TD216/216 and RA352/401. RA IDs320–328 are STRP0003–0011; IDs329–350 are WALL0001–0022; ID351 is WALL0023 with a 2×2 footprint. All 32 are Interior-only and Flag=None. Rust asset metadata matches IDs/stems/theatre masks but does not model the C# dimensions, flags, IconMask/Thumbnail lifecycle or TemplateTool placement contract. Both TemplateTypes inventory rows remain Partially reviewed. Next RA range: IDs352–383.
+
+
+### TemplateTypes — Tranche 6S-C-L
+
+- [RA IDs352–383](RedAlert/TemplateTypes-6S-C-L.md) · [TD/RA comparison](Variant-TemplateTypes-6S-C-L.md).
+
+Cumulative declaration enumeration is TD216/216 and RA384/401. IDs352–377 are Interior-only walls with 2×2, 2×3, 3×2 or 3×3 icon grids. IDs378–383 are Temperate/Snow-only bridges with footprints from 5×1 to 5×5. All use Flag=None. Rust asset metadata matches the 32 IDs, stems and theatre masks but still omits the C# dimensions, flags and runtime IconMask/Thumbnail contract. Bridge placement is per-cell and the RA MapPack stores each cell's type/icon pair. Both TemplateTypes sources remain Partially reviewed. Next range: IDs384–400.

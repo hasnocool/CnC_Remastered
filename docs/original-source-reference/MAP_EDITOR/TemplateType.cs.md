@@ -84,3 +84,8 @@ TD/RA TemplateTypes IDs0–31 are documented in [Variant-TemplateTypes-6S-C-A.md
 ## Catalog slice dependency update — Tranche 6S-C-K
 
 RA IDs320–351 are documented in [the per-variant guide](RedAlert/TemplateTypes-6S-C-K.md) and [TD/RA comparison](Variant-TemplateTypes-6S-C-K.md). All are Interior-only and Flag=None. ID351 WALL0023 is 2×2; its four logical icons are enumerated row-major by `TemplateType.Init` and `TemplateTool`, with actual placement cells gated by the runtime `IconMask[x,y]`. This makes the missing Rust editor width/height and mask mapping concrete: the partial RA asset metadata matches ID/name/stem/theatre but does not represent this 2×2 editor footprint. Both registry paths remain Partially reviewed; RA declaration coverage is 352/401. No Rust code/tests changed or executed.
+
+
+## Catalog slice dependency update — Tranche 6S-C-L
+
+RA IDs352–383 are documented in [the per-variant guide](RedAlert/TemplateTypes-6S-C-L.md) and [TD/RA comparison](Variant-TemplateTypes-6S-C-L.md). IDs352–377 are Interior-only walls (2×2, 2×3, 3×2 and 3×3); IDs378–383 are Temperate/Snow-only bridges (5×1 through 5×5). All are Flag=None. The 5×5 Bridge2x definition has 25 logical icon positions; actual populated positions remain runtime IconMask[x,y] results from theatre-specific tile lookup. TemplateTool represents each populated position as a separate one-cell Template, and RA MapPack stores each map cell's type/icon pair. Rust metadata matches IDs, asset stems and theatre masks but lacks the editor dimensions/mask/thumbnail contract. No Rust code or tests changed/executed.

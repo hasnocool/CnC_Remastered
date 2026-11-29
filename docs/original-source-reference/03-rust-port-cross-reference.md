@@ -244,3 +244,11 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - Pinned RA `TemplateTypes.cs` declarations IDs320–351 are STRP0003–0011, WALL0001–0022 and WALL0023 (source lines344–375). All are explicitly Interior-only and Flag=None through the five-argument constructor. ID351 WALL0023 is 2×2; the other 31 are 1×1.
 - Rust `rts-core::template_catalog` has matching IDs, symbolic names, asset stems and Interior mask=4 for all 32. The metadata record omits C# editor width/height, flags, IconMask and thumbnail state. The separate runtime `TemplateTypeInfo` is not wired to the editor catalog. See [6S-C-K RA guide](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-K.md) and [comparison](MAP_EDITOR/Variant-TemplateTypes-6S-C-K.md).
 - Cumulative declaration enumeration: TD216/216, RA352/401. Both C# TemplateTypes source rows remain Partially reviewed; serializer, complete consumer and typed editor-catalog parity remain open. No Rust code changed or tests were executed.
+
+
+## TemplateTypes declaration audit — Tranche 6S-C-L
+
+- Pinned RA TemplateTypes.cs IDs352–383 are WALL0024–WALL0049 (IDs352–377) and six bridges (IDs378–383), source lines376–407. All use Flag=None. Wall entries are Interior-only; bridges are Temperate/Snow-only. Footprints range from 2×2 through 5×5.
+- Rust rts-core::template_catalog has all 32 IDs, uppercase asset stems and matching theatre masks (Interior=4, Temperate+Snow=3). Rust symbolic names for IDs380–381 are TEMPLATE_BRIDGE_1AX/TEMPLATE_BRIDGE_2AX; C# fields are Bridge1ax/Bridge2ax, but asset stems BR1X/BR2X match.
+- C# TemplateType.Init mask is [x,y] and logical icons advance row-major. TemplateTool places one per-cell Template per mask-true icon; RA MapPack serializes the per-cell type plane and icon plane, not a single bridge object. Rust catalog metadata lacks dimensions, flags and mask required to reproduce this editor behavior. See [RA 6S-C-L](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-L.md), [comparison](MAP_EDITOR/Variant-TemplateTypes-6S-C-L.md), [TemplateType.cs](MAP_EDITOR/TemplateType.cs.md) and [serialization contract](MAP_EDITOR/Serialization-Contract.md).
+- Cumulative declaration enumeration is TD216/216 and RA384/401. Both TemplateTypes source paths remain Partially reviewed; no Rust-mapped/Tested/Complete promotion is justified.
