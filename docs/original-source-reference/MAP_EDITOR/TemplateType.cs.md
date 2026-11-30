@@ -89,3 +89,10 @@ RA IDs320–351 are documented in [the per-variant guide](RedAlert/TemplateTypes
 ## Catalog slice dependency update — Tranche 6S-C-L
 
 RA IDs352–383 are documented in [the per-variant guide](RedAlert/TemplateTypes-6S-C-L.md) and [TD/RA comparison](Variant-TemplateTypes-6S-C-L.md). IDs352–377 are Interior-only walls (2×2, 2×3, 3×2 and 3×3); IDs378–383 are Temperate/Snow-only bridges (5×1 through 5×5). All are Flag=None. The 5×5 Bridge2x definition has 25 logical icon positions; actual populated positions remain runtime IconMask[x,y] results from theatre-specific tile lookup. TemplateTool represents each populated position as a separate one-cell Template, and RA MapPack stores each map cell's type/icon pair. Rust metadata matches IDs, asset stems and theatre masks but lacks the editor dimensions/mask/thumbnail contract. No Rust code or tests changed/executed.
+
+
+## Final registry reconciliation — 6S-C-M
+
+The complete registries are now Body reviewed: [TD](TiberianDawn/TemplateTypes.cs.md) has216 fields; [RA](RedAlert/TemplateTypes.cs.md) has401. Both reflection constructors cache public static readonly TemplateType fields without explicit ID sort.
+
+RA ID400 AntHill is4×3, Temperate-only, Flag=None. Its C++ TEMPLATE_HILL01/HILL01 counterpart is enabled by pinned unconditional FIXIT_ANTS. TemplateType.Init still builds the theatre-specific IconMask from tile lookup; declared footprint does not prove all twelve positions have payloads. C++ runtime dimensions instead come from the selected ICON-set map. See [build gate](../REDALERT/DEFINES.H.md).

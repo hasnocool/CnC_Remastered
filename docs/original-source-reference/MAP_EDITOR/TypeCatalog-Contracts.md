@@ -209,3 +209,12 @@ Rust RA asset metadata matches all 32 IDs, symbolic names, stems and Interior ma
 IDs352–377 are Interior-only wall templates: 2×2 (352–366), 2×3 (367–370), 3×2 (371–376) and 3×3 (377). IDs378–383 are Temperate/Snow bridges with 5×3, 5×2, 5×3, 5×1, 5×4 and 5×5 footprints respectively. All 32 use Flag=None. The theatre split is explicit in each C# declaration and must not be flattened into one RA-wide availability set.
 
 The logical icon count is width×height, but TemplateType.Init sets IconMask[x,y] only when a theatre-specific tile lookup succeeds. TemplateTool places one single-cell Template per mask-true position, advancing the icon index row-major. RA GamePlugin reads/writes per-cell UInt16 type IDs and per-cell icon bytes; it does not serialize a separate multi-cell bridge object. Rust asset metadata matches all 32 IDs/stems/theatre masks but does not model dimensions or masks. See [6S-C-L](RedAlert/TemplateTypes-6S-C-L.md) and [Serialization-Contract](Serialization-Contract.md).
+
+
+## Complete registry bodies and final RA ID
+
+RA TemplateTypes.cs (442 lines,401 contiguous IDs0–400) and TD TemplateTypes.cs (257 lines,216 IDs0–215) are fully Body reviewed. Both reflection constructors cache public static readonly TemplateType fields without explicit ID sorting. See [RA guide](RedAlert/TemplateTypes.cs.md), [TD guide](TiberianDawn/TemplateTypes.cs.md).
+
+RA ID400 AntHill is hill01,4×3, Temperate-only, Flag=None. FIXIT_ANTS is unconditional in pinned DEFINES.H; Debug/Release Win32 compile CDATA.CPP through FUNCTION.H. Rust RA catalog stops at399; expected ID400/TEMPLATE_HILL01/HILL01/Temperate mask1.
+
+The Rust TemplateClass comparison found stride64 vs C++ MAP_CELL_W128 and empty value0 vs TEMPLATE_NONE65535. Rust's i16 type cannot directly store65535; RA MapPack null cells use ushort.MaxValue. Static findings only; no tests executed.

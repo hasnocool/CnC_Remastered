@@ -5,8 +5,9 @@ Red Alert's original game implementation lives under `REDALERT/`. It shares a la
 ## Terrain/map files reviewed in this tranche
 
 - [MAP.CPP](MAP.CPP.md) and [MAP.H](MAP.H.md): Red Alert's map grid, zones, bridge behavior, and binary persistence.
-- [TEMPLATE.CPP](TEMPLATE.CPP.md): placed template objects.
-- [CDATA.CPP](CDATA.CPP.md): Red Alert template type catalogue and theatre-specific metadata.
+- [TEMPLATE.H](TEMPLATE.H.md) and [TEMPLATE.CPP](TEMPLATE.CPP.md): placed-template contract and complete Mark/pool implementation.
+- [CDATA.CPP](CDATA.CPP.md): template descriptors, ordered heap registration and theatre initialization (partial body review).
+- [DEFINES.H](DEFINES.H.md): FIXIT_ANTS enum/build gate and 128×128 map constants.
 - [INI.CPP](INI.CPP.md): scenario setup and INI processing.
 - [MIXFILE.CPP](MIXFILE.CPP.md) and [MIXFILE.H](MIXFILE.H.md): archive access.
 

@@ -23,15 +23,18 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1094 |
-| Partially reviewed | 121 |
-| Header reviewed | 20 |
-| Body reviewed | 67 |
+| Inventory only | 1089 |
+| Partially reviewed | 122 |
+| Header reviewed | 21 |
+| Body reviewed | 70 |
 | Resource reviewed | 12 |
 | Legacy Reviewed | 17 |
+| Rust-mapped | 0 |
+| Tested | 0 |
+| Complete | 0 |
 | **Total** | **1331** |
 
-> Counts are recomputed from the individual path-status rows at each audit run. Tranche 6S-C-L completes TD declaration enumeration and advances RA through ID383; both TemplateTypes paths remain Partially reviewed pending full registry, consumer and serializer parity.
+> Counts are recomputed from all 1,331 individual path rows. Tranche 6S-C-M completes declaration enumeration (TD216/216, RA401/401) and promotes both complete TemplateTypes source bodies to Body reviewed. Consumers, Rust mapping, tests and retail validation remain separate.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
@@ -143,7 +146,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/Constants.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/DirectionTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/EventTypes.cs` — Inventory only
-- `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Partially reviewed (Load/Save, section schemas, LCW map sections, validation, and disposal inspected)
+- `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Partially reviewed (Load/Save, MapPack type/icon planes, ushort.MaxValue/byte.MaxValue null sentinels, theatre/type/icon validation and LCW compression inspected; full INI/section/error-path audit open)
 - `CnCTDRAMapEditor/RedAlert/House.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/InfantryTypes.cs` — Body reviewed
@@ -151,7 +154,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/OverlayTypes.cs` — Body reviewed ([RedAlert OverlayTypes.cs](MAP_EDITOR/RedAlert/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/SmudgeTypes.cs` — Body reviewed ([RedAlert SmudgeTypes.cs](MAP_EDITOR/RedAlert/SmudgeTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/TeamMissionTypes.cs` — Inventory only
-- `CnCTDRAMapEditor/RedAlert/TemplateTypes.cs` — Partially reviewed ([IDs0–31](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-A.md), [IDs32–63](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-B.md), [IDs64–95](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-C.md), [IDs96–127](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-D.md), [IDs128–159](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-E.md), [IDs160–191](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-F.md), [IDs192–223](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-G.md), [IDs224–255](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-H.md), [IDs256–287](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-I.md), [IDs288–319](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-J.md), [IDs320–351](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-K.md), [IDs352–383](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-L.md); declarations IDs0–383 documented; IDs384–400 and full dependency, initializer/consumer and serializer parity audit remain open; partial Rust asset metadata exists for IDs0–399 but does not map C# dimensions/flags/IconMask/thumbnail behavior; ID351 WALL0023 is 2×2; IDs378–383 are multi-cell Temperate/Snow bridges; ID400 AntHill remains absent from Rust metadata; IDs100–102 and 111 have source dimensions 0×0)
+- `CnCTDRAMapEditor/RedAlert/TemplateTypes.cs` — Body reviewed ([complete 442-line guide](MAP_EDITOR/RedAlert/TemplateTypes.cs.md); all401 contiguous IDs0–400 documented in tranches A–M; reflection initializer/GetTypes inspected; consumers/Rust parity separate; ID400 AntHill is4×3 Temperate-only and enabled by pinned FIXIT_ANTS)
 - `CnCTDRAMapEditor/RedAlert/TerrainTypes.cs` — Body reviewed ([guide](MAP_EDITOR/RedAlert/TerrainTypes.cs.md); 35 entries, masks/flags/theatres/reflection/GetTypes inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/TheaterTypes.cs` — Body reviewed ([guide](MAP_EDITOR/RedAlert/TheaterTypes.cs.md); three entries, ordered tilesets, reflection/GetTypes and duplicate ID anomaly inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/UnitTypes.cs` — Body reviewed
@@ -264,7 +267,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/TiberianDawn/OverlayTypes.cs` — Body reviewed ([TiberianDawn OverlayTypes.cs](MAP_EDITOR/TiberianDawn/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/SmudgeTypes.cs` — Body reviewed ([TiberianDawn SmudgeTypes.cs](MAP_EDITOR/TiberianDawn/SmudgeTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/TeamMissionTypes.cs` — Inventory only
-- `CnCTDRAMapEditor/TiberianDawn/TemplateTypes.cs` — Partially reviewed ([IDs0–31](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-A.md), [IDs32–63](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-B.md), [IDs64–95](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-C.md), [IDs96–127](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-D.md), [IDs128–159](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-E.md), [IDs160–191](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-F.md), [IDs192–215](MAP_EDITOR/TiberianDawn/TemplateTypes-6S-C-G.md); all 216 declarations IDs0–215 documented; full dependency, initializer/consumer and serializer parity audit remains open)
+- `CnCTDRAMapEditor/TiberianDawn/TemplateTypes.cs` — Body reviewed ([complete 257-line guide](MAP_EDITOR/TiberianDawn/TemplateTypes.cs.md); all216 contiguous IDs0–215 documented in tranches A–G; reflection initializer/GetTypes inspected; consumers/Rust parity separate)
 - `CnCTDRAMapEditor/TiberianDawn/TerrainTypes.cs` — Body reviewed ([guide](MAP_EDITOR/TiberianDawn/TerrainTypes.cs.md); 32 entries, masks/theatres/transformability/reflection/GetTypes inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/TheaterTypes.cs` — Body reviewed ([guide](MAP_EDITOR/TiberianDawn/TheaterTypes.cs.md); three entries, ordered tilesets, reflection/GetTypes and duplicate ID anomaly inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/UnitTypes.cs` — Body reviewed
@@ -385,7 +388,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/CCPTR.CPP` — Inventory only
 - `REDALERT/CCPTR.H` — Inventory only
 - `REDALERT/CCTEN.CPP` — Inventory only
-- `REDALERT/CDATA.CPP` — Inventory only
+- `REDALERT/CDATA.CPP` — Partially reviewed ([CDATA.CPP guide](REDALERT/CDATA.CPP.md); AntHill descriptor, 209+192 ordered registrations, theatre initialization and As_Reference inspected; remaining translation unit open)
 - `REDALERT/CDFILE.CPP` — Inventory only
 - `REDALERT/CDFILE.H` — Inventory only
 - `REDALERT/CELL.CPP` — Partially reviewed (function index; detailed body/header audit pending)
@@ -437,7 +440,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/DDE.H` — Inventory only
 - `REDALERT/DEBUG.CPP` — Inventory only
 - `REDALERT/DEBUG.H` — Inventory only
-- `REDALERT/DEFINES.H` — Inventory only
+- `REDALERT/DEFINES.H` — Partially reviewed ([FIXIT_ANTS/build guide](REDALERT/DEFINES.H.md); unconditional macro, affected enum gates, TemplateType ID400/COUNT401/NONE65535 and 128×128 map constants inspected; remaining header open)
 - `REDALERT/DESCDLG.CPP` — Inventory only
 - `REDALERT/DESCDLG.H` — Inventory only
 - `REDALERT/DIAL8.CPP` — Inventory only
@@ -493,7 +496,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/FOOT.CPP` — Partially reviewed (function index; detailed body/header audit pending)
 - `REDALERT/FOOT.H` — Inventory only
 - `REDALERT/FTIMER.H` — Inventory only
-- `REDALERT/FUNCTION.H` — Inventory only
+- `REDALERT/FUNCTION.H` — Partially reviewed ([FIXIT_ANTS/build guide](REDALERT/DEFINES.H.md); include chain confirms DEFINES.H at line286; full declaration header remains open)
 - `REDALERT/FUSE.CPP` — Inventory only
 - `REDALERT/FUSE.H` — Inventory only
 - `REDALERT/GADGET.CPP` — Inventory only
@@ -705,7 +708,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/ROTBMP.H` — Inventory only
 - `REDALERT/RULES.CPP` — Inventory only
 - `REDALERT/RULES.H` — Inventory only
-- `REDALERT/RedAlert.vcxproj` — Reviewed (file role and configuration/resource declarations; build parity pending)
+- `REDALERT/RedAlert.vcxproj` — Reviewed (Debug/Release Win32; both compile CDATA.CPP; project definitions omit FIXIT_ANTS but included DEFINES.H defines it unconditionally; see [build guide](REDALERT/DEFINES.H.md))
 - `REDALERT/RedAlert.vcxproj.filters` — Reviewed (file role and configuration/resource declarations; build parity pending)
 - `REDALERT/SAVEDLG.H` — Inventory only
 - `REDALERT/SAVELOAD.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
@@ -776,8 +779,8 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/TEAMTYPE.H` — Inventory only
 - `REDALERT/TECHNO.CPP` — Partially reviewed (function index; detailed body/header audit pending)
 - `REDALERT/TECHNO.H` — Inventory only
-- `REDALERT/TEMPLATE.CPP` — Inventory only
-- `REDALERT/TEMPLATE.H` — Inventory only
+- `REDALERT/TEMPLATE.CPP` — Body reviewed ([complete 239-line guide](REDALERT/TEMPLATE.CPP.md); Init, Mark, pool allocation/free and constructor flow inspected; Rust gaps separate)
+- `REDALERT/TEMPLATE.H` — Header reviewed ([complete class guide](REDALERT/TEMPLATE.H.md); inheritance, fields, constructors/destructor, pool operators, mark/query/render/file-I/O declarations and padding inspected)
 - `REDALERT/TENMGR.CPP` — Inventory only
 - `REDALERT/TENMGR.H` — Inventory only
 - `REDALERT/TERRAIN.CPP` — Inventory only

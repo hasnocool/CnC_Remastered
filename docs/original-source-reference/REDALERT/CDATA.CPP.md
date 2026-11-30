@@ -1,6 +1,6 @@
 # REDALERT/CDATA.CPP
 
-**Review status:** Reviewed for template registry and theatre-loading path.  
+**Review status:** Partially reviewed — AntHill descriptor, ordered heap registration and theatre initialization inspected; remainder of translation unit remains open.  
 **Upstream:** [REDALERT/CDATA.CPP](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/REDALERT/CDATA.CPP)
 
 ## Purpose
@@ -37,3 +37,14 @@ The display/occupancy routines use the icon-set's map of image indices. Empty en
 ## Rust port mapping
 
 The Rust port needs a Red Alert-specific template registry/metadata path. A single shared parser can expose semantic icon-set data, but the TD and RA interpretations of dimensions and template metadata must remain variant-aware.
+
+
+## 6S-C-M — AntHill registration
+
+**Blob:** `572246acc30e1843fc821746d73bb78405c06638`. At lines2461–2468, under FIXIT_ANTS, AntHill uses TEMPLATE_HILL01, THEATERF_TEMPERATE, INI name HILL01 and TXT_ROCK.
+
+Init_Heap (2754–2976) makes209 direct allocations then calls _Watcom_Ugh_Hack (2551–2750), which makes192. Total is401 in enum order when the macro is enabled. AntHill is the final conditional allocation at2748. Its comment incorrectly says TEMPLATE_ROAD36; the expression is AntHill and its descriptor is TEMPLATE_HILL01.
+
+TemplateTypeClass::Init(TheaterType) (3119–3137) clears ImageData, loads only theatre-compatible entries using INI name plus theatre suffix, retrieves ICON data, registers it on Win32 and reads Width/Height from the ICON-set map. As_Reference (3312–3315) directly indexes the type heap without validating the ID.
+
+This is partial body review only. No C++ build, retail HILL01.TEM check or Rust test executed.

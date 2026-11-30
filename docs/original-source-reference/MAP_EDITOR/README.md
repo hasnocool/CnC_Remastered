@@ -159,7 +159,7 @@ TD declaration enumeration is complete (216/216). RA coverage is 224/401. TD IDs
 
 ## Template registry declaration audit
 
-The bounded catalogue covers all 216 Tiberian Dawn IDs and Red Alert IDs0–351 of 401. The latest RA 6S-C-J guide records GSTR0009–0011, LWAL0001–0027 and STRP0001–0002, all 1×1 Interior-only. This is metadata enumeration, not proof of tile payload availability or full C# editor parity. Rust has partial asset metadata and ICON-set resolution; both registry source rows remain Partially reviewed until implementation bodies, consumers, theatre initialization and serializers are fully audited.
+The declaration catalogue covers all216 Tiberian Dawn IDs and all401 Red Alert IDs; both C# registry source bodies are reviewed. The latest RA 6S-C-J guide records GSTR0009–0011, LWAL0001–0027 and STRP0001–0002, all 1×1 Interior-only. This is metadata enumeration, not proof of tile payload availability or full C# editor parity. Rust has partial asset metadata and ICON-set resolution; both registry source rows remain Partially reviewed until implementation bodies, consumers, theatre initialization and serializers are fully audited.
 
 
 ### TemplateTypes — Tranche 6S-C-I
@@ -188,3 +188,10 @@ Cumulative declaration coverage is TD216/216 and RA352/401. RA IDs320–328 are 
 - [RA IDs352–383](RedAlert/TemplateTypes-6S-C-L.md) · [TD/RA comparison](Variant-TemplateTypes-6S-C-L.md).
 
 Cumulative declaration enumeration is TD216/216 and RA384/401. IDs352–377 are Interior-only walls with 2×2, 2×3, 3×2 or 3×3 icon grids. IDs378–383 are Temperate/Snow-only bridges with footprints from 5×1 to 5×5. All use Flag=None. Rust asset metadata matches the 32 IDs, stems and theatre masks but still omits the C# dimensions, flags and runtime IconMask/Thumbnail contract. Bridge placement is per-cell and the RA MapPack stores each cell's type/icon pair. Both TemplateTypes sources remain Partially reviewed. Next range: IDs384–400.
+
+
+## Final TemplateTypes tranche — 6S-C-M
+
+[RA IDs384–400](RedAlert/TemplateTypes-6S-C-M.md) · [comparison](Variant-TemplateTypes-6S-C-M.md) · [RA body](RedAlert/TemplateTypes.cs.md) · [TD body](TiberianDawn/TemplateTypes.cs.md).
+
+Coverage is TD216/216 and RA401/401. Both registry files are Body reviewed; consumer parity and Rust mapping remain open. AntHill ID400 is4×3, Temperate-only and enabled by the pinned unconditional FIXIT_ANTS definition. Rust omits ID400 and has row-stride64/empty-value0 mismatches against C++128/65535. See [build guide](../REDALERT/DEFINES.H.md) and [TemplateClass audit](../REDALERT/TEMPLATE.CPP.md).

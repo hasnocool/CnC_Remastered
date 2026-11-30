@@ -125,3 +125,29 @@
 - Reconcile inventory path rows against the pinned upstream recursive tree; exclude the ten status-key definition bullets from the 1,331 source paths.
 - Body reviewed, Rust-mapped, Tested and Complete remain separate evidence states. Catalogue declaration slices do not promote either TemplateTypes source beyond Partially reviewed.
 - Commit using a base-tree update and expected-SHA lease with `force=false`; verify the updated ref, commit/tree, complete recursive target tree and every changed blob after the update.
+
+
+## 6S-C-M completed — RA TemplateTypes IDs384–400
+
+Run-start main `68ccb4f0f4d83895e2b56d51fc61695e59e34c4a`, tree `dd87d4a1c67f36ffe7b56090949c7bf0b3639e35`; target recursive tree 564 entries. Pinned upstream recursive tree 1375 entries, complete.
+
+Full registry parse: RA401 contiguous IDs0–400; TD216 IDs0–215. Both complete C# TemplateTypes bodies, including reflection constructors/GetTypes, are Body reviewed. RA384–399 are Interior XTRA; ID400 AntHill is hill01,4×3, Temperate-only, Flag=None.
+
+FIXIT_ANTS is unconditional at DEFINES.H:87 and gates StructType, UnitType, TemplateType, AnimType, WeaponType and VocType. Debug/Release Win32 both compile CDATA.CPP, whose include chain reaches DEFINES.H through FUNCTION.H. TEMPLATE_HILL01 is ordinal400, COUNT401. CDATA.CPP's ordered heap uses209 direct allocations plus192 in _Watcom_Ugh_Hack; AntHill is last, though its trailing comment incorrectly says TEMPLATE_ROAD36. TemplateTypeClass::Init loads theatre-compatible ICON sets and reads dimensions from ICON-set maps.
+
+Full 239-line TEMPLATE.CPP and 93-line TEMPLATE.H inspected. Mark uses row-major icons, skips -1 holes, bounds checks, clears overlays/smudges on MARK_DOWN and guards destructor-driven unmark. C++ MAP_CELL_W=128. Rust red_alert_template uses64 and empty value0 instead of128/65535; i16 cannot represent65535. Rust RA catalog omits ID400. No Rust code changed; tests/build/retail assets not executed.
+
+Added six source guides (RA/TD TemplateTypes bodies, 6S-C-M, comparison, DEFINES.H, TEMPLATE.H); updated inventory, xref, roadmap, root/MAP_EDITOR/REDALERT indexes, TypeCatalog, TemplateType, Serialization-Contract, CDATA.CPP and TEMPLATE.CPP guides.
+
+Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed122, Header reviewed21, Body reviewed70, Resource reviewed12, Inventory only1089; Rust-mapped0, Tested0, Complete0.
+
+## Next priority — 6T-A: full Red Alert GamePlugin and INI/MapPack audit
+
+1. Refresh main and both recursive trees; re-fetch inventory, roadmap, xref and exact pinned sources.
+2. Body-review all 1,774 lines of RedAlert/GamePlugin.cs, not just Load/Save/MapPack excerpts. Inventory every method, section reader/writer, branch, validation, side effect, error and disposal path.
+3. Trace INI helpers and MapPack LCW through shared INI/compression/map-model files; distinguish C++ TEMPLATE_NONE from editor Clear ID0.
+4. Complete TD GamePlugin body and produce line-by-line TD/RA serializer comparison.
+5. Scope Rust corrections separately: RA ID400 metadata, stride128, empty value65535, null-sentinel filtering before atlas lookup. Add/execute focused tests when toolchain is available; keep retail validation separate.
+6. Continue map models, .resx/designers, Steamworks/native bindings, shared libraries and remaining engine systems.
+
+Persistent: reconcile all1,331 paths every run. Body reviewed, Rust-mapped, Tested and Complete remain separate. Commit from refreshed tree/current parent with expected_sha and force=false; verify ref, commit/tree, recursive tree and each changed blob.

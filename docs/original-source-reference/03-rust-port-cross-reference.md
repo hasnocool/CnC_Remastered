@@ -252,3 +252,12 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - Rust rts-core::template_catalog has all 32 IDs, uppercase asset stems and matching theatre masks (Interior=4, Temperate+Snow=3). Rust symbolic names for IDs380–381 are TEMPLATE_BRIDGE_1AX/TEMPLATE_BRIDGE_2AX; C# fields are Bridge1ax/Bridge2ax, but asset stems BR1X/BR2X match.
 - C# TemplateType.Init mask is [x,y] and logical icons advance row-major. TemplateTool places one per-cell Template per mask-true icon; RA MapPack serializes the per-cell type plane and icon plane, not a single bridge object. Rust catalog metadata lacks dimensions, flags and mask required to reproduce this editor behavior. See [RA 6S-C-L](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-L.md), [comparison](MAP_EDITOR/Variant-TemplateTypes-6S-C-L.md), [TemplateType.cs](MAP_EDITOR/TemplateType.cs.md) and [serialization contract](MAP_EDITOR/Serialization-Contract.md).
 - Cumulative declaration enumeration is TD216/216 and RA384/401. Both TemplateTypes source paths remain Partially reviewed; no Rust-mapped/Tested/Complete promotion is justified.
+
+
+## TemplateTypes and TemplateClass reconciliation — 6S-C-M
+
+- TD TemplateTypes.cs (216 IDs0–215) and RA TemplateTypes.cs (401 IDs0–400) are Body reviewed. Both reflect public static readonly TemplateType fields into cached arrays without an explicit ID sort. See [TD guide](MAP_EDITOR/TiberianDawn/TemplateTypes.cs.md), [RA guide](MAP_EDITOR/RedAlert/TemplateTypes.cs.md), [6S-C-M](MAP_EDITOR/RedAlert/TemplateTypes-6S-C-M.md).
+- RA ID400 AntHill is4×3, Temperate-only, Flag=None. Pinned FIXIT_ANTS is unconditional; Debug/Release Win32 both compile CDATA.CPP through FUNCTION.H. Rust RA metadata stops at399; expected row ID400/TEMPLATE_HILL01/HILL01/Temperate mask1.
+- REDALERT/TEMPLATE.CPP is Body reviewed. Rust red_alert_template uses stride64 vs C++ MAP_CELL_W128 and empty value0 vs TEMPLATE_NONE65535. Its i16 type cannot represent65535; tests encode stride64 but were not executed.
+- RA MapPack stores UInt16 type plane then icon bytes; null uses ushort.MaxValue/byte.MaxValue. Rust template_assets sends raw65535 to catalog lookup unless normalized.
+- DEFINES.H and CDATA.CPP Partially reviewed; FUNCTION.H Partially reviewed for include chain; TEMPLATE.H Header reviewed; TEMPLATE.CPP Body reviewed; RedAlert.vcxproj remains legacy Reviewed. No Rust code/build/tests changed; Rust-mapped/Tested/Complete remain0.
