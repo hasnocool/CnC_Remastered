@@ -1,6 +1,6 @@
 # Editor type catalog contracts
 
-> **Audit status: cross-file synthesis of ten body-reviewed definition classes and eighteen body-reviewed TD/RA static registries (nine classes per variant).** TD/RA TemplateTypes remain Partially reviewed; TD declarations IDs0–215 are fully enumerated and RA IDs0–319 are documented (320/401). RA IDs320–400 and the complete consumer/initializer/serializer review remain open. Rust has partial asset metadata/ICON resolution, not a complete C# editor catalog mapping. Upstream baseline: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae.
+> **Audit status: cross-file synthesis of ten body-reviewed definition classes and eighteen body-reviewed TD/RA static registries (nine classes per variant).** Both TD/RA TemplateTypes source bodies are Body reviewed and their declaration sets are complete (TD216, RA401). The complete RA GamePlugin body is also Body reviewed; TD GamePlugin and full Rust editor-catalog/serializer mapping remain open. Rust has partial asset metadata/ICON resolution, not a complete C# editor catalog mapping. Upstream baseline: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae.
 
 ## Definition versus placed instance
 

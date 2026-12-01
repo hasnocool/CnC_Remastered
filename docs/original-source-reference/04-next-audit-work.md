@@ -141,13 +141,31 @@ Added six source guides (RA/TD TemplateTypes bodies, 6S-C-M, comparison, DEFINES
 
 Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed122, Header reviewed21, Body reviewed70, Resource reviewed12, Inventory only1089; Rust-mapped0, Tested0, Complete0.
 
-## Next priority — 6T-A: full Red Alert GamePlugin and INI/MapPack audit
 
-1. Refresh main and both recursive trees; re-fetch inventory, roadmap, xref and exact pinned sources.
-2. Body-review all 1,774 lines of RedAlert/GamePlugin.cs, not just Load/Save/MapPack excerpts. Inventory every method, section reader/writer, branch, validation, side effect, error and disposal path.
-3. Trace INI helpers and MapPack LCW through shared INI/compression/map-model files; distinguish C++ TEMPLATE_NONE from editor Clear ID0.
-4. Complete TD GamePlugin body and produce line-by-line TD/RA serializer comparison.
-5. Scope Rust corrections separately: RA ID400 metadata, stride128, empty value65535, null-sentinel filtering before atlas lookup. Add/execute focused tests when toolchain is available; keep retail validation separate.
-6. Continue map models, .resx/designers, Steamworks/native bindings, shared libraries and remaining engine systems.
+## Tranche 6T-A completed — complete Red Alert GamePlugin body audit
 
-Persistent: reconcile all1,331 paths every run. Body reviewed, Rust-mapped, Tested and Complete remain separate. Commit from refreshed tree/current parent with expected_sha and force=false; verify ref, commit/tree, recursive tree and each changed blob.
+- Run-start target main was refreshed to `5b36f26b702086172721c311a97e81ed0140c52b`; target tree `356701e16ca090234d581ac22b8e6a75dba8da71`; complete recursive target tree contained 570 entries. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae` has a complete recursive tree of 1375 entries.
+- Re-fetched inventory, roadmap, Rust cross-reference, root/MAP_EDITOR README, TypeCatalog-Contracts, Serialization-Contract, IGamePlugin guide and existing RA GamePlugin guide. Pinned RA GamePlugin blob `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57` matched the upstream tree and contains 1,774 lines.
+- Read all 1,774 lines: movie list, static constructor, constructors, New, Load, complete LoadINI, Save, complete SaveINI, preview/JSON, Validate, property handlers, base-player update, LCW compression/decompression and IDisposable.
+- Documented recognized load sections in exact order: Basic, Map, Steam, TeamTypes, Trigs, MapPack, Terrain, OverlayPack, Smudge, Units, Aircraft, Ships, Infantry, Structures, Base, Waypoints, CellTriggers, Briefing and enabled house sections. Documented writer sections, token layouts, packed flags, 18-token Trigs, collision diagnostics, validation limits, unknown-section preservation and MEG/PGM output.
+- Traced MainForm plugin replacement/disposal, extension-based game detection, load exception handling, dirty-state reset after successful load/save and temporary preview generation.
+- Confirmed MapPack type plane UInt16 then icon byte plane; null pair `0xFFFF/0xFF`; Clear ID0 is a real type. OverlayPack is one signed byte per cell with -1 empty. C# LCW decode ignores the header high-word decoded length and lacks exact final output-size validation; Rust raw decoder validates framing and exact sizes.
+- Confirmed LoadINI calls BeginUpdate without finally-protected EndUpdate. Map.EndUpdate decrements updateCount and flushes only at zero, so thrown parse/codec errors can leave updates batched. Malformed numeric/index/short-payload paths can throw instead of returning diagnostics.
+- Confirmed RA atlas null integration gap: `build_ra_terrain_atlas` collects raw IDs including `u16::MAX`, requests each catalog ICON set and maps every cell to Some; empty cells can reach `UnknownTemplateType(65535)`. Raw decoder sentinel preservation is correct; semantic normalization is missing. No runtime failure was executed.
+- Advanced inventory path `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` from Partially reviewed to Body reviewed. Updated inventory, xref, root/MAP_EDITOR indexes, IGamePlugin guide, TypeCatalog-Contracts, Serialization-Contract and roadmap. No Rust-mapped/Tested/Complete promotion.
+- Inventory reconciliation remains exactly 1,331 pinned upstream paths. No Rust source changed; no tests, build, C# runtime, C++ build or retail assets were executed.
+
+## Next priority — 6T-B: complete Tiberian Dawn GamePlugin body audit
+
+1. Refresh main, commit/tree and both complete recursive trees; re-fetch inventory, roadmap, xref, READMEs and exact pinned TD GamePlugin source.
+2. Read the entire `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` body. Inventory every member, INI section, paired BIN reader/writer, record schema, validation path, side effect and error.
+3. Trace TD INI/BIN through shared INI helpers, Map model, binary helpers and MainForm. Preserve TD interleaved two-byte-per-cell records and `0xFF/0xFF` null pair; do not reuse RA plane-oriented MapPack.
+4. Produce line-anchored TD/RA serializer comparison for every section, record token count, map payload, container, validation, exception and sidecar behavior.
+5. Reconcile Rust TD decoder/atlas sentinel handling. Add and execute focused tests only when the Rust toolchain is available; keep retail scenario validation separate.
+6. Continue .resx XML payload/use audits, designer control/event/disposal audits, Steamworks/native bindings, shared libraries and remaining engine systems.
+
+## Persistent verification rules
+
+- Reconcile all 1,331 inventory path rows against the pinned upstream recursive blob tree every run.
+- Keep Inventory only, Partially reviewed, Header reviewed, Body reviewed, Resource reviewed, Rust-mapped, Tested and Complete distinct. Documentation alone never promotes Rust-mapped, Tested or Complete.
+- Commit from refreshed main using a base-tree update, current-head parent, `expected_sha` and `force=false`; verify ref, commit/tree, complete recursive target tree and every changed blob readback.

@@ -24,9 +24,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Status | Files |
 |---|---:|
 | Inventory only | 1089 |
-| Partially reviewed | 122 |
+| Partially reviewed | 121 |
 | Header reviewed | 21 |
-| Body reviewed | 70 |
+| Body reviewed | 71 |
 | Resource reviewed | 12 |
 | Legacy Reviewed | 17 |
 | Rust-mapped | 0 |
@@ -146,7 +146,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/Constants.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/DirectionTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/EventTypes.cs` — Inventory only
-- `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Partially reviewed (Load/Save, MapPack type/icon planes, ushort.MaxValue/byte.MaxValue null sentinels, theatre/type/icon validation and LCW compression inspected; full INI/section/error-path audit open)
+- `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Body reviewed (complete 1,774-line body; all members, section readers/writers, validation, LCW helpers, MainForm callers and disposal inspected; Rust mapping and executed fixtures remain open)
 - `CnCTDRAMapEditor/RedAlert/House.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/InfantryTypes.cs` — Body reviewed

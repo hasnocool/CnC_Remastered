@@ -34,12 +34,12 @@ Keep these as separate responsibilities in Rust:
 |---|---|---|
 | CnCTDRAMapEditor/Interface/IGamePlugin.cs | Shared editor plugin contract, file/game enums, map/image/dirty state, load/save and disposal boundary. | No matching plugin trait or lifecycle implementation found. |
 | CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs | TD scenario load/save, INI plus per-cell binary map data, object/team/trigger sections. | No full plugin/INI/scenario serializer; `crates/rts-formats/src/td_map.rs` provides a raw TD BIN decoder and `crates/renderer/src/template_assets.rs` provides partial template ICON-set resolution. |
-| CnCTDRAMapEditor/RedAlert/GamePlugin.cs | RA scenario load/save, INI records, LCW MapPack/OverlayPack, team/trigger schemas and preview output. | No full plugin/INI/scenario serializer or MapPack writer; `crates/rts-formats/src/ra_map_pack.rs` provides a raw Base64/LCW MapPack decoder, with partial catalog/ICON-set resolution in `rts-core::template_catalog` and `renderer::template_assets`. |
+| CnCTDRAMapEditor/RedAlert/GamePlugin.cs | Complete RA editor plugin: MEG/PGM/INI dispatch, all scenario section readers/writers, object placement, validation, LCW MapPack/OverlayPack, preview/JSON and disposal. | Source body is Body reviewed. `crates/rts-formats/src/ra_map_pack.rs` is only a raw MapPack decoder; no full RA INI/plugin/OverlayPack/MEG/PGM writer. `renderer::template_assets` has a raw-null-ID 65535 atlas integration gap. |
 | CnCTDRAMapEditor/Utility/INI.cs | Ordered case-insensitive INI collections, parsing, reflection conversion, and diff model. | No editor INI parser/writer found. rts-core/inibin.rs is an empty-translation-unit marker, not this serializer. |
 | CnCTDRAMapEditor/Model/SteamSection.cs | Workshop metadata embedded in map INI. | No Rust equivalent found. |
 | CnCTDRAMapEditor/Utility/SteamworksUGC.cs | Steam init/shutdown, callback pump, single active Workshop publish operation. | No Rust Steamworks service found. |
 
-The current `map-editor-model` source contains MapDocument, CellLayers (including the logical template icon byte), dimensions and waypoints, plus CellMetrics and object-selection planning. `rts-formats` also contains TD BIN and RA MapPack raw decoders with unit tests, but no full scenario INI/MEG/PGM serializer or matching map-payload writers. Tests were not executed in this audit.
+The current `map-editor-model` source contains MapDocument, CellLayers (including the logical template icon byte), dimensions and waypoints, plus CellMetrics and object-selection planning. `rts-formats` also contains TD BIN and RA MapPack raw decoders with unit tests, but no full scenario INI/MEG/PGM serializer or matching map-payload writers. The complete RA GamePlugin C# body is now reviewed; the TD GamePlugin body is the next bounded source audit. Tests were not executed in this audit.
 
 
 ## Map-editor tool UI and placement
@@ -146,7 +146,7 @@ See [MapModel-Contracts.md](MAP_EDITOR/MapModel-Contracts.md) and the per-file g
 | CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs | 20 TD infantry; field E7 aliases Name token e6. | No typed TD infantry catalog; body reviewed. |
 | CnCTDRAMapEditor/TiberianDawn/UnitTypes.cs | 22 ground + 5 air; no vessels. | No typed TD unit catalog; body reviewed. |
 
-See [TypeCatalog-Contracts.md](MAP_EDITOR/TypeCatalog-Contracts.md) and [TypeCatalog-Interfaces.md](MAP_EDITOR/TypeCatalog-Interfaces.md). The current Rust map-editor model has no complete typed equivalents. A partial template asset catalog/resolver exists, but it is not a full C# editor registry mapping; none of these C# source paths is promoted to Rust-mapped. Eighteen TD/RA registry bodies are Body reviewed (nine classes per variant). TD TemplateTypes declarations IDs0–215 are fully enumerated; RA declarations IDs0–319 are documented. Both rows remain Partially reviewed because full dependency/consumer/initializer and GamePlugin serializer parity remain open. Catalog validation, initialization parity and tests are pending.
+See [TypeCatalog-Contracts.md](MAP_EDITOR/TypeCatalog-Contracts.md) and [TypeCatalog-Interfaces.md](MAP_EDITOR/TypeCatalog-Interfaces.md). The current Rust map-editor model has no complete typed equivalents. A partial template asset catalog/resolver exists, but it is not a full C# editor registry mapping; none of these C# source paths is promoted to Rust-mapped. Eighteen TD/RA registry bodies are Body reviewed (nine classes per variant). Both TD TemplateTypes (216 declarations) and RA TemplateTypes (401 declarations) are Body reviewed after complete source-body/registry inspection. Their editor contracts are not yet Rust-mapped or tested. The complete RA GamePlugin body is Body reviewed; the TD GamePlugin and end-to-end serializer parity remain open.
 
 
 ## Static registry body review — Tranche 6S-A
@@ -261,3 +261,12 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - REDALERT/TEMPLATE.CPP is Body reviewed. Rust red_alert_template uses stride64 vs C++ MAP_CELL_W128 and empty value0 vs TEMPLATE_NONE65535. Its i16 type cannot represent65535; tests encode stride64 but were not executed.
 - RA MapPack stores UInt16 type plane then icon bytes; null uses ushort.MaxValue/byte.MaxValue. Rust template_assets sends raw65535 to catalog lookup unless normalized.
 - DEFINES.H and CDATA.CPP Partially reviewed; FUNCTION.H Partially reviewed for include chain; TEMPLATE.H Header reviewed; TEMPLATE.CPP Body reviewed; RedAlert.vcxproj remains legacy Reviewed. No Rust code/build/tests changed; Rust-mapped/Tested/Complete remain0.
+
+## Complete Red Alert GamePlugin body audit — 6T-A
+
+- Pinned RA GamePlugin blob `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57` was read in full (1,774 lines). Its inventory row advances from Partially reviewed to Body reviewed; no Rust-mapped/Tested/Complete status is inferred.
+- All section readers/writers, team/trigger schemas, object placement, validation, LCW helpers, MainForm callers and disposal are documented in [the complete RA GamePlugin guide](MAP_EDITOR/RedAlert/GamePlugin.cs.md).
+- `LoadINI` brackets model mutation with BeginUpdate/EndUpdate but has no finally. A thrown parse/codec error can leave the Map update counter elevated.
+- The C# LCW reader uses the low header word as compressed length, ignores the high decoded-length word and does not assert exact final output size. Rust `ra_map_pack` validates both chunk lengths and exact output sizes.
+- Rust `RaTemplateMap` correctly preserves raw `0xFFFF/0xFF`; the current RA atlas builder requests an ICON set for every raw ID and does not filter `u16::MAX`. Empty cells can reach UnknownTemplateType(65535). This is a static finding, not an executed failure.
+- MainForm plugin replacement/disposal, extension-based game detection, load exception handling, dirty-state reset and preview generation were traced. The TD GamePlugin full-body audit is next.

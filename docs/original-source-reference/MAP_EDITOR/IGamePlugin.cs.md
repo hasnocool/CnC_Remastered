@@ -34,7 +34,7 @@ The interface has no method bodies, default implementations, cancellation token,
 
 ## Concrete implementations and host call sites
 
-- MobiusEditor.RedAlert.GamePlugin implements the contract for Red Alert.
+- MobiusEditor.RedAlert.GamePlugin implements the contract for Red Alert; its complete 1,774-line source body is documented in [RedAlert/GamePlugin.cs.md](RedAlert/GamePlugin.cs.md).
 - MobiusEditor.TiberianDawn.GamePlugin implements it for Tiberian Dawn.
 - MainForm selects the concrete implementation from GameType for new/load operations, invokes Load and displays returned diagnostics, and invokes Save for the selected FileType.
 - MainForm's publish command opens SteamDialog with the current plugin, then triggers the normal save command after the dialog closes.
@@ -53,3 +53,7 @@ The Rust workspace currently has an initial crates/map-editor-model document mod
 - [ ] Define typed Rust load diagnostics and errors before mapping the string/bool API.
 - [ ] Add TD/RA fixture tests for every FileType, including round-trip and malformed-input cases.
 - [ ] Verify plugin disposal on every host replacement and failure path.
+
+## Updated implementation review state
+
+The Red Alert implementation is Body reviewed at pinned source blob `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57`. The Tiberian Dawn implementation is not yet body-reviewed. Neither implementation is Rust-mapped or Tested; the interface remains a synchronous C# contract with string diagnostics and bool save result.

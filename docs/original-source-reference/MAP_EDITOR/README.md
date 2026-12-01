@@ -29,8 +29,8 @@ The editor's data model should be compared with the game runtime's map classes; 
 
 The common host contract is [IGamePlugin.cs](IGamePlugin.cs.md). Its concrete implementations are game-specific:
 
-- [Red Alert GamePlugin](RedAlert/GamePlugin.cs.md) — INI/MEG/PGM dispatch, team/trigger/object records, LCW MapPack and OverlayPack.
-- [Tiberian Dawn GamePlugin](TiberianDawn/GamePlugin.cs.md) — paired INI/BIN data, per-cell two-byte binary map records, and TD-specific team/trigger records.
+- [Red Alert GamePlugin](RedAlert/GamePlugin.cs.md) — complete 1,774-line body review: INI/MEG/PGM dispatch, every section reader/writer, object placement, validation, LCW MapPack/OverlayPack, preview/JSON and disposal.
+- [Tiberian Dawn GamePlugin](TiberianDawn/GamePlugin.cs.md) — paired INI/BIN data, per-cell two-byte binary map records, and TD-specific team/trigger records; full-body audit is the next serializer tranche.
 - [Shared INI utility](Utility/INI.cs.md) — case-insensitive ordered sections, reflection converters, and unknown-section preservation.
 - [SteamSection](SteamSection.cs.md), [SteamworksUGC](Utility/SteamworksUGC.cs.md), and [SteamDialog](Dialogs/SteamDialog.cs.md) — Workshop metadata, callback state machine, and publish UI.
 - [Serialization contract comparison](Serialization-Contract.md) — exact cross-variant differences and required parity tests.
@@ -195,3 +195,9 @@ Cumulative declaration enumeration is TD216/216 and RA384/401. IDs352–377 are 
 [RA IDs384–400](RedAlert/TemplateTypes-6S-C-M.md) · [comparison](Variant-TemplateTypes-6S-C-M.md) · [RA body](RedAlert/TemplateTypes.cs.md) · [TD body](TiberianDawn/TemplateTypes.cs.md).
 
 Coverage is TD216/216 and RA401/401. Both registry files are Body reviewed; consumer parity and Rust mapping remain open. AntHill ID400 is4×3, Temperate-only and enabled by the pinned unconditional FIXIT_ANTS definition. Rust omits ID400 and has row-stride64/empty-value0 mismatches against C++128/65535. See [build guide](../REDALERT/DEFINES.H.md) and [TemplateClass audit](../REDALERT/TEMPLATE.CPP.md).
+
+## Complete Red Alert GamePlugin source review — 6T-A
+
+[RedAlert/GamePlugin.cs.md](RedAlert/GamePlugin.cs.md) documents all 1,774 lines of the pinned RA plugin: construction, New, INI/BIN/MEG/PGM dispatch, every LoadINI and SaveINI section, object placement, validation, preview/JSON, LCW framing, Map update batching, MainForm callers and disposal.
+
+The Rust RA MapPack decoder preserves raw `0xFFFF/0xFF` null sentinels and validates framing, but `TemplateAssetProvider::build_ra_terrain_atlas` currently attempts to load every raw template ID, including `0xFFFF`. Normalize at the semantic atlas boundary; Clear ID0 must remain distinct. No runtime failure or test execution is claimed. The TD GamePlugin body remains the next audit.

@@ -1,6 +1,6 @@
 # Map editor serialization contract — Tiberian Dawn and Red Alert
 
-> **Audit status: cross-file contract partially reviewed.** This page consolidates observed behavior from both GamePlugin implementations, Utility/INI.cs, SteamSection, and the MainForm call path. It is not a substitute for fixture tests or a complete audit of each source file.
+> **Audit status: RA GamePlugin body reviewed; TD GamePlugin body and end-to-end cross-variant parity remain open.** The RA source body and MainForm call sites have now been read in full. Fixture tests remain unexecuted.
 
 Pinned upstream: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae.
 
@@ -91,3 +91,40 @@ RA ID400 AntHill is4×3, Temperate-only, Flag=None. RA GamePlugin passes Templat
 C++ TEMPLATE_NONE is65535. TemplateClass::Mark writes it when removing a template or placing Clear1; Clear ID0 is not the null sentinel. Rust red_alert_template writes0 and stores type in i16; no conversion is visible. It also uses row stride64 vs C++ MAP_CELL_W128. Rust atlas loading passes raw65535 to catalog lookup; normalize at the semantic asset boundary, not in the raw decoder.
 
 See [ID400](RedAlert/TemplateTypes-6S-C-M.md), [TemplateClass](../REDALERT/TEMPLATE.CPP.md), [build gate](../REDALERT/DEFINES.H.md). No Rust tests or retail MapPack validation executed.
+
+## Complete Red Alert GamePlugin body audit — 6T-A
+
+The complete 1,774-line RA implementation was reviewed at the pinned commit. `Load` aliases INI and BIN to text parsing, while MEG/PGM reads the first `.mpr` member. `Save` emits `.mpr`, `.tga`, `.json` sidecars for INI/BIN and uppercase `.MPR`, `.TGA`, `.JSON` members for MEG/PGM. PGM omits `[Steam]`. See [RedAlert/GamePlugin.cs.md](RedAlert/GamePlugin.cs.md).
+
+### Load section semantics
+
+| Section | Read behavior / important constraints |
+|---|---|
+| Basic / Map / Steam | Reflection conversion with MapContext; player normalized to a known house; theatre changes initialize type resources. |
+| TeamTypes | Packed flags `1,2,4,8,16`; `TYPE:COUNT` classes and `INDEX:ARGUMENT` missions; bounded counts; only ArgumentOutOfRangeException is swallowed. |
+| Trigs | Exactly 18 tokens; event/action union payload repair; Text Trigger data clamped to 1–209. |
+| MapPack | LCW, 3 bytes/cell; all UInt16 type IDs first, then icon bytes; null is `0xFFFF/0xFF`; theatre-incompatible and invalid non-Clear icons become null. |
+| Terrain / OverlayPack / Smudge | Terrain placement with collision diagnostics; signed overlay IDs with -1 empty; Bib smudges skipped. |
+| Units / Aircraft / Ships | Distinct type predicates and 7/6/7-token records; directions quantized to 16-step facings. |
+| Infantry | Eight-token records grouped into per-cell infantry stop slots. |
+| Structures / Base | Structures accept at least six tokens with optional sellable/rebuild; Base updates or synthesizes non-prebuilt base buildings. |
+| Waypoints / CellTriggers / Briefing | Numeric range checks, -1 waypoint clearing, cell-trigger bounds checks and @ newline conversion. |
+| House sections | Enabled/disabled by section presence; numeric team/trigger references are resolved to names after parsing. |
+
+`LoadINI` calls `Map.BeginUpdate()` but does not protect `Map.EndUpdate()` with finally. `Map.EndUpdate()` decrements the update counter and flushes derived map updates only at zero; an exception can leave the aggregate in a batched state. MainForm catches plugin exceptions outside the method (rethrows under DEVELOPER, otherwise returns false).
+
+### Save sections and payloads
+
+Save re-adds unrecognized sections, writes Basic/Map and Steam except for PGM, then emits SMUDGE, TERRAIN, CellTriggers, TeamTypes, INFANTRY, STRUCTURES, Base, UNITS, AIRCRAFT, SHIPS, Trigs, Waypoints, enabled house sections and Briefing. Infantry groups flatten to one record per occupied stop; only prebuilt buildings go into STRUCTURES; base buildings are ordered by BasePriority. Trigs writes the 18-field positional schema. MapPack writes a UInt16 type plane followed by an icon-byte plane; OverlayPack writes signed IDs with -1 empty.
+
+### LCW framing and robustness difference
+
+RA writes chunks of at most 8,192 uncompressed bytes. Each chunk has little-endian UInt16 compressed length, UInt16 uncompressed length, then LCW bytes; the stream is Base64 encoded and split into 70-character INI values. The C# reader concatenates values in section enumeration order, reads the header as UInt32, uses only the low 16-bit compressed length, ignores the high decoded-length word, and does not verify the final decoded byte count.
+
+Rust `RaTemplateMap::decode_lcw_chunks` checks nonzero lengths, the 8,192-byte limit, compressed input bounds, per-chunk exact output length, total expected map size and trailing incomplete headers. This is stricter than the C# helper. It preserves raw sentinel values rather than normalizing them, which is appropriate for a raw decoder.
+
+### Rust atlas integration defect
+
+`TemplateAssetProvider::build_ra_terrain_atlas` currently collects every `RaTemplateCell.template_type`, including `u16::MAX`, and loads an ICON set for every ID. It also passes every cell as `Some((type, icon))`. Since 65535 is not a template catalog entry, empty MapPack cells reach `UnknownTemplateType(65535)`. Normalize `u16::MAX` to an empty semantic cell at the atlas/map-model boundary while preserving the raw decoder. Clear ID0 remains a real template. This is confirmed by source inspection; no runtime test was executed.
+
+RA GamePlugin is Body reviewed, not Rust-mapped, Tested or Complete. Rust decoder tests exist but were not run. No RA INI/MEG/PGM fixture, retail MIX/ICON asset, C# runtime or C++ build was validated.
