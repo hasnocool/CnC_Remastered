@@ -259,7 +259,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/TiberianDawn/Constants.cs` — Inventory only
 - `CnCTDRAMapEditor/TiberianDawn/DirectionTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/EventTypes.cs` — Inventory only
-- `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` — Body reviewed (complete 1,345-line body; TD INI/BIN, section schemas, validation, archive dispatch, preview/JSON and disposal inspected; Rust mapping and fixtures remain open) (INI/BIN dispatch, section schemas, binary map codec, and validation entry point inspected)
+- `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` — Body reviewed (complete 1,345-line body; TD INI/BIN, section schemas, validation, archive dispatch, preview/JSON and disposal inspected; Rust mapping and fixtures remain open)
 - `CnCTDRAMapEditor/TiberianDawn/House.cs` — Inventory only
 - `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs` — Body reviewed
