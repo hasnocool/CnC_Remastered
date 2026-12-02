@@ -169,3 +169,22 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 - Reconcile all 1,331 inventory path rows against the pinned upstream recursive blob tree every run.
 - Keep Inventory only, Partially reviewed, Header reviewed, Body reviewed, Resource reviewed, Rust-mapped, Tested and Complete distinct. Documentation alone never promotes Rust-mapped, Tested or Complete.
 - Commit from refreshed main using a base-tree update, current-head parent, `expected_sha` and `force=false`; verify ref, commit/tree, complete recursive target tree and every changed blob readback.
+
+## Tranche 6T-B completed — complete Tiberian Dawn GamePlugin body audit
+
+- Run-start main refreshed to `3b4c40bfb7127340bd8dbec8cad8472e3317e518`. Pinned TD GamePlugin blob `ae24699eb1e213ad19ba09f55e50f42aa1a809dc`, 1,345 lines, read in full.
+- Reviewed constructors/static registry, MOVIES_TD.MEG enumeration, New, INI/BIN and MEG/PGM dispatch, every LoadINI section, binary reader, Save, every SaveINI section, binary writer, preview/JSON, Validate, event handlers, base-player updates and IDisposable.
+- TD binary is row-major interleaved type/icon bytes, two bytes per cell, null FF/FF. It differs from RA UInt16 type plane + icon plane LCW MapPack. Unknown/theatre-incompatible types and invalid non-Clear icons become null; truncated reads throw; trailing bytes are not checked.
+- TD INI sections and TeamTypes/Triggers schemas differ from RA. TD has no Ships section. TD SaveINI writes Steam for PGM, unlike RA.
+- LoadINI has BeginUpdate without finally-protected EndUpdate. Malformed numeric/index operations can escape; malformed Smudge token counts silently skip. These are source observations, not executed runtime failures.
+- Advanced `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` from Partially reviewed to Body reviewed. Inventory, xref, indexes and serialization contract updated. Rust-mapped/Tested/Complete remain unchanged.
+- No Rust source, tests, C# runtime, C++ build or retail assets changed/executed.
+
+## Next priority — 6T-C: line-anchored TD/RA serializer comparison and shared model contracts
+
+1. Refresh main and both recursive trees; re-fetch both plugin bodies and all current guides.
+2. Compare every INI section, token count/order, defaults, diagnostics, occupancy ordering, validation and archive/sidecar behavior.
+3. Audit shared `Utility/INI.cs`, `Model/Map.cs`, `Model/MapMetrics.cs`, `Model/Template.cs`, `Model/Overlay.cs`, `Model/Smudge.cs`, `Model/Terrain.cs`, `Model/InfantryGroup.cs` and `Model/Building.cs` bodies where not fully reviewed.
+4. Trace MainForm preview/bitmap ownership and plugin disposal on success/failure paths.
+5. Specify raw TD FF/FF and RA FFFF/FF semantic normalization at Rust atlas boundaries; execute focused tests only when toolchain is available.
+6. Continue .resx payload/use and designer control/event/resource/disposal audits, Steamworks/native integration and remaining engine files.

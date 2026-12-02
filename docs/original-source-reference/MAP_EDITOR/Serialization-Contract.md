@@ -128,3 +128,9 @@ Rust `RaTemplateMap::decode_lcw_chunks` checks nonzero lengths, the 8,192-byte l
 `TemplateAssetProvider::build_ra_terrain_atlas` currently collects every `RaTemplateCell.template_type`, including `u16::MAX`, and loads an ICON set for every ID. It also passes every cell as `Some((type, icon))`. Since 65535 is not a template catalog entry, empty MapPack cells reach `UnknownTemplateType(65535)`. Normalize `u16::MAX` to an empty semantic cell at the atlas/map-model boundary while preserving the raw decoder. Clear ID0 remains a real template. This is confirmed by source inspection; no runtime test was executed.
 
 RA GamePlugin is Body reviewed, not Rust-mapped, Tested or Complete. Rust decoder tests exist but were not run. No RA INI/MEG/PGM fixture, retail MIX/ICON asset, C# runtime or C++ build was validated.
+
+## Complete Tiberian Dawn GamePlugin body audit — 6T-B
+
+TD's binary payload is row-major interleaved `(type:u8, icon:u8)` per cell, two bytes/cell; null is FF/FF. The loader resolves TD template IDs, checks theatre compatibility and validates non-Clear icon indices. Truncated input throws and trailing bytes are not checked. This is not the RA UInt16 type plane + icon plane LCW MapPack. TD uses [Triggers] with a compact event/action record, [Overlay] plus BIN, and no Ships section. TeamTypes, infantry stop slots, Units, Aircraft, Structures, Base, Waypoints and house records are variant-specific. See [TD GamePlugin guide](TiberianDawn/GamePlugin.cs.md).
+
+TD Save emits INI/BIN/TGA/JSON sidecars or four MEG/PGM members; unlike RA, TD writes Steam for PGM. JSON is only map bounds, theatre and player-start waypoint cells. The Rust TD decoder is raw format support, not the complete editor serializer. Normalize FF/FF at the semantic atlas boundary while preserving raw decoder bytes. No tests or retail fixtures were executed.

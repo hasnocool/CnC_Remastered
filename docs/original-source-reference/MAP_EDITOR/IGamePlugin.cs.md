@@ -57,3 +57,7 @@ The Rust workspace currently has an initial crates/map-editor-model document mod
 ## Updated implementation review state
 
 The Red Alert implementation is Body reviewed at pinned source blob `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57`. The Tiberian Dawn implementation is not yet body-reviewed. Neither implementation is Rust-mapped or Tested; the interface remains a synchronous C# contract with string diagnostics and bool save result.
+
+## TD implementation review state
+
+Tiberian Dawn GamePlugin is Body reviewed at pinned blob `ae24699eb1e213ad19ba09f55e50f42aa1a809dc` (1,345 lines). Its binary format is interleaved type/icon bytes with FF/FF null, and its INI schemas differ from RA. It is not Rust-mapped or Tested. See [complete TD GamePlugin guide](TiberianDawn/GamePlugin.cs.md) and [serialization contract](Serialization-Contract.md).

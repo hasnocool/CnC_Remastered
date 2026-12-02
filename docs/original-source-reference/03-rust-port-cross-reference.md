@@ -33,7 +33,7 @@ Keep these as separate responsibilities in Rust:
 | Original file | Responsibility established from source | Current Rust location / status |
 |---|---|---|
 | CnCTDRAMapEditor/Interface/IGamePlugin.cs | Shared editor plugin contract, file/game enums, map/image/dirty state, load/save and disposal boundary. | No matching plugin trait or lifecycle implementation found. |
-| CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs | TD scenario load/save, INI plus per-cell binary map data, object/team/trigger sections. | No full plugin/INI/scenario serializer; `crates/rts-formats/src/td_map.rs` provides a raw TD BIN decoder and `crates/renderer/src/template_assets.rs` provides partial template ICON-set resolution. |
+| CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs | Complete TD editor plugin: INI/BIN and MEG/PGM dispatch, section readers/writers, occupancy, validation, interleaved BIN, preview/JSON and disposal. | Body reviewed. `rts-formats/src/td_map.rs` is only a raw BIN decoder; no full TD INI/plugin/archive writer. TD null-pair normalization remains an atlas integration requirement. |
 | CnCTDRAMapEditor/RedAlert/GamePlugin.cs | Complete RA editor plugin: MEG/PGM/INI dispatch, all scenario section readers/writers, object placement, validation, LCW MapPack/OverlayPack, preview/JSON and disposal. | Source body is Body reviewed. `crates/rts-formats/src/ra_map_pack.rs` is only a raw MapPack decoder; no full RA INI/plugin/OverlayPack/MEG/PGM writer. `renderer::template_assets` has a raw-null-ID 65535 atlas integration gap. |
 | CnCTDRAMapEditor/Utility/INI.cs | Ordered case-insensitive INI collections, parsing, reflection conversion, and diff model. | No editor INI parser/writer found. rts-core/inibin.rs is an empty-translation-unit marker, not this serializer. |
 | CnCTDRAMapEditor/Model/SteamSection.cs | Workshop metadata embedded in map INI. | No Rust equivalent found. |
@@ -270,3 +270,14 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - The C# LCW reader uses the low header word as compressed length, ignores the high decoded-length word and does not assert exact final output size. Rust `ra_map_pack` validates both chunk lengths and exact output sizes.
 - Rust `RaTemplateMap` correctly preserves raw `0xFFFF/0xFF`; the current RA atlas builder requests an ICON set for every raw ID and does not filter `u16::MAX`. Empty cells can reach UnknownTemplateType(65535). This is a static finding, not an executed failure.
 - MainForm plugin replacement/disposal, extension-based game detection, load exception handling, dirty-state reset and preview generation were traced. The TD GamePlugin full-body audit is next.
+
+## Complete Tiberian Dawn GamePlugin body audit — 6T-B
+
+- Pinned TD GamePlugin blob `ae24699eb1e213ad19ba09f55e50f42aa1a809dc` was read in full (1,345 lines). Inventory row advanced from Partially reviewed to Body reviewed only.
+- Construction binds TD registries, 8 player starts, 17 general waypoints and Flare/Home/Reinf.; movie choices are enumerated from MOVIES_TD.MEG; TiberiumOrGoldValue=25.
+- INI load order: Basic, Map, Briefing, Steam, TeamTypes, Triggers, Terrain, Overlay, Smudge, Infantry, Units, Aircraft, Structures, Base, Waypoints, CellTriggers, houses. Unknown sections are retained.
+- TeamTypes and Triggers use TD-specific layouts; Units/Aircraft have distinct 7/6-field records; Infantry has eight fields and stop slots; Structures has six fields.
+- BIN is interleaved row-major `(type:u8, icon:u8)` per cell; null FF/FF. It is not RA's UInt16 type plane + icon plane LCW MapPack. Truncated input throws; trailing bytes are not checked.
+- LoadINI has BeginUpdate without finally-protected EndUpdate. Malformed numeric/index paths may throw; malformed Smudge token counts are silently ignored. Base records can synthesize non-prebuilt buildings.
+- Save emits INI/BIN/TGA/JSON sidecars or four MEG/PGM members. TD writes Steam even for PGM. JSON contains bounds, theatre and player-start waypoint cells only.
+- Rust has a raw TD BIN decoder, not the full editor plugin/INI/archive serializer. Normalize FF/FF before atlas catalog lookup without corrupting raw decode fidelity. No runtime failure or test execution is claimed.

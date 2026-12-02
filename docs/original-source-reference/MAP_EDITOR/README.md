@@ -201,3 +201,7 @@ Coverage is TD216/216 and RA401/401. Both registry files are Body reviewed; cons
 [RedAlert/GamePlugin.cs.md](RedAlert/GamePlugin.cs.md) documents all 1,774 lines of the pinned RA plugin: construction, New, INI/BIN/MEG/PGM dispatch, every LoadINI and SaveINI section, object placement, validation, preview/JSON, LCW framing, Map update batching, MainForm callers and disposal.
 
 The Rust RA MapPack decoder preserves raw `0xFFFF/0xFF` null sentinels and validates framing, but `TemplateAssetProvider::build_ra_terrain_atlas` currently attempts to load every raw template ID, including `0xFFFF`. Normalize at the semantic atlas boundary; Clear ID0 must remain distinct. No runtime failure or test execution is claimed. The TD GamePlugin body remains the next audit.
+
+## Complete Tiberian Dawn GamePlugin source review — 6T-B
+
+[TD GamePlugin body guide](TiberianDawn/GamePlugin.cs.md) documents all 1,345 lines: TD registries/map construction, movie enumeration, all INI section readers/writers, occupancy rules, validation, interleaved BIN, MEG/PGM, TGA/JSON, events and disposal. TD BIN is interleaved type/icon bytes per row-major cell with FF/FF null; do not reuse RA's type-plane/icon-plane LCW MapPack. TD and RA LoadINI both bracket updates without finally protection. Neither plugin is Rust-mapped or tested.
