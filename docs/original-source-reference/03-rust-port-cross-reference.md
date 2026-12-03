@@ -281,3 +281,18 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 - LoadINI has BeginUpdate without finally-protected EndUpdate. Malformed numeric/index paths may throw; malformed Smudge token counts are silently ignored. Base records can synthesize non-prebuilt buildings.
 - Save emits INI/BIN/TGA/JSON sidecars or four MEG/PGM members. TD writes Steam even for PGM. JSON contains bounds, theatre and player-start waypoint cells only.
 - Rust has a raw TD BIN decoder, not the full editor plugin/INI/archive serializer. Normalize FF/FF before atlas catalog lookup without corrupting raw decode fidelity. No runtime failure or test execution is claimed.
+
+
+## Shared editor INI and placed-model contracts — 6T-C-A
+
+| Original file | Source behavior established | Rust mapping at refreshed target |
+|---|---|---|
+| CnCTDRAMapEditor/Utility/INI.cs | Complete ordered, case-insensitive INI collections/parser, reflection-based section codec, and structural diff model. | No equivalent editor INI parser/writer. rts-core/src/inibin.rs is unrelated legacy translation-unit scaffolding. |
+| CnCTDRAMapEditor/Model/MapSection.cs | Map bounds/theatre properties, notifications, and context-sensitive theatre converter. | MapDocument dimensions exist; no equivalent section/converter/property notification contract. |
+| CnCTDRAMapEditor/Model/SteamSection.cs | Five Workshop metadata properties and Steamworks visibility enum. | No SteamSection or UGC publishing service found. |
+| CnCTDRAMapEditor/Model/Template.cs | One-cell occupier carrying TemplateType and logical icon; distinct from multi-cell TemplateType mask. | CellLayers has optional u16 ID and icon byte, but not typed instance/occupancy contract. |
+| CnCTDRAMapEditor/Model/Overlay.cs | One-cell placed overlay, type-derived occupancy mask, icon and white-default tint. | CellLayers has only optional numeric overlay ID. |
+| CnCTDRAMapEditor/Model/Smudge.cs | Placed smudge type/icon/data/tint record; no ICellOccupier implementation. | CellLayers has only optional numeric smudge ID. |
+| CnCTDRAMapEditor/Model/Terrain.cs | Occupier + overlapper, type-derived masks/bounds, trigger, tint, change notifications and clone. | CellLayers has only optional numeric terrain ID; no typed trigger/occupancy/overlap object. |
+
+The complete INI implementation guide is [Utility/INI.cs.md](MAP_EDITOR/Utility/INI.cs.md). Terrain behavior is documented in [Terrain.cs.md](MAP_EDITOR/Terrain.cs.md). Other compact model records were read in this pass but their inventory status was not advanced beyond their existing Body reviewed state.

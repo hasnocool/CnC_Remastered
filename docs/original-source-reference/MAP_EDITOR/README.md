@@ -205,3 +205,8 @@ The Rust RA MapPack decoder preserves raw `0xFFFF/0xFF` null sentinels and valid
 ## Complete Tiberian Dawn GamePlugin source review — 6T-B
 
 [TD GamePlugin body guide](TiberianDawn/GamePlugin.cs.md) documents all 1,345 lines: TD registries/map construction, movie enumeration, all INI section readers/writers, occupancy rules, validation, interleaved BIN, MEG/PGM, TGA/JSON, events and disposal. TD BIN is interleaved type/icon bytes per row-major cell with FF/FF null; do not reuse RA's type-plane/icon-plane LCW MapPack. TD and RA LoadINI both bracket updates without finally protection. Neither plugin is Rust-mapped or tested.
+
+
+## Shared INI codec and placed records — 6T-C-A
+
+[Utility/INI.cs.md](Utility/INI.cs.md) covers the complete ordered INI parser, reflection section codec and diff model. [Terrain.cs.md](Terrain.cs.md) records the typed terrain occupier/overlapper contract. The Rust document model currently stores numeric layer IDs, not equivalent typed placed records or the INI codec. See the [cross-reference](../03-rust-port-cross-reference.md) and [serialization contract](Serialization-Contract.md).

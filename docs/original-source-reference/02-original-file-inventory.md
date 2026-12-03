@@ -24,11 +24,11 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Status | Files |
 |---|---:|
 | Inventory only | 1089 |
-| Partially reviewed | 120 |
+| Partially reviewed | 118 |
 | Header reviewed | 21 |
-| Body reviewed | 72 |
+| Body reviewed | 74 |
 | Resource reviewed | 12 |
-| Legacy Reviewed | 17 |
+| Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
 | Complete | 0 |
@@ -125,7 +125,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Model/TeamType.cs` — Body reviewed (team fields, nested records, clone depth, equality, and mission collections inspected; Rust mapping pending)
 - `CnCTDRAMapEditor/Model/Template.cs` — Body reviewed (complete one-cell template instance contract inspected; Rust mapping partial at identifier-slot level)
 - `CnCTDRAMapEditor/Model/TemplateType.cs` — Body reviewed (complete 134-line source body inspected; Rust mapping and parity pending)
-- `CnCTDRAMapEditor/Model/Terrain.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
+- `CnCTDRAMapEditor/Model/Terrain.cs` — Body reviewed (complete overlap/occupancy, change notification, clone, trigger and tint behavior inspected; typed Rust parity pending)
 - `CnCTDRAMapEditor/Model/TerrainType.cs` — Body reviewed (complete 118-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/TheaterType.cs` — Body reviewed (complete 64-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/Trigger.cs` — Body reviewed (trigger enums, event/action records, defaults, clone, equality, and nested object behavior inspected; Rust mapping pending)
@@ -307,7 +307,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Utility/CRC.cs` — Inventory only
 - `CnCTDRAMapEditor/Utility/ExtensionMethods.cs` — Inventory only
 - `CnCTDRAMapEditor/Utility/GameTextManager.cs` — Inventory only
-- `CnCTDRAMapEditor/Utility/INI.cs` — Partially reviewed (lexical rules, ordered collections, reflection codec, and unknown-section mechanism inspected)
+- `CnCTDRAMapEditor/Utility/INI.cs` — Body reviewed (complete lexical parser, ordered collections, reflection conversion, diff construction/formatting, and edge cases inspected; Rust codec pending)
 - `CnCTDRAMapEditor/Utility/MRU.cs` — Inventory only
 - `CnCTDRAMapEditor/Utility/Megafile.cs` — Inventory only
 - `CnCTDRAMapEditor/Utility/MegafileBuilder.cs` — Inventory only

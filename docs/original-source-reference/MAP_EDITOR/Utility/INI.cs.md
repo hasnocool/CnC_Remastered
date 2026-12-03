@@ -1,75 +1,58 @@
-# Utility/INI.cs — editor INI parser, section model, reflection codec, and diff
+# Utility/INI.cs — complete source-body guide
 
-> **Audit status: partially reviewed.** Parser/collection structure and reflection-based ParseSection/WriteSection behavior were inspected. Full method-by-method auditing of collection mutation, diff semantics, converters, and all call sites remains open.
+Pinned upstream: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae  
+Path: CnCTDRAMapEditor/Utility/INI.cs  
+Blob: 644962ee1633100acb4e1c9e5733b480f8bdaa9d
 
-- Upstream: https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Utility/INI.cs
-- Pinned source blob: 644962ee1633100acb4e1c9e5733b480f8bdaa9d
-- Source size: 18,330 characters
-- Namespace: MobiusEditor.Utility
+## Purpose and dependencies
 
-## Types and responsibilities
+This file implements the map editor's INI document model, parser, serializer, reflection-based object-section codec and structural diff representation. Both game plugins use it. It is not the engine INIBIN format and is not equivalent to crates/rts-core/src/inibin.rs.
 
-- INIHelpers: compiled regular expressions for section headers, key/value lines, and comments, plus a textual diff-prefix selector.
-- INIKeyValueCollection: ordered, case-insensitive key/value storage; generic Get/Set use TypeDescriptor converters.
-- INISection: named section containing an INIKeyValueCollection; parses key/value lines and formats its contents.
-- INISectionCollection: ordered, case-insensitive named sections; Add, AddRange, Remove, and Extract operations.
-- INI: owns Sections, parses TextReader/string input, enumerates sections, and formats a complete document.
-- INIDiffType: flags None=0, Added=1, Removed=2, Updated=4, AddedOrUpdated=5.
-- INISectionDiff and INIDiff: record key-level and section-level differences.
-- NonSerializedINIKeyAttribute: property marker used by the reflection codec to omit a property.
+Dependencies include OrderedDictionary, TypeDescriptor/converters, reflection, regular expressions, LINQ and text readers/writers. The file performs no filesystem I/O: callers supply TextReader/string input and receive in-memory structures or formatted strings.
 
-## Lexical and collection behavior
+## Lexical helpers
 
-The regexes are:
+- SectionRegex: ^\\s*\\[([^\\]]*)\\]; accepts leading whitespace and captures through the first closing bracket. It does not require the remainder of the line to be empty.
+- KeyValueRegex: ^\\s*(.*?)\\s*=([^;]*); captures the shortest key before '=', and truncates the value at the first semicolon.
+- CommentRegex: ^\\s*(#|;); document parsing skips full-line comments only after a current section exists.
+- DiffPrefix maps Added to +, Removed to -, Updated to @, otherwise empty.
 
-- Section: ^\s*\[([^\]]*)\]
-- Key/value: ^\s*(.*?)\s*=([^;]*)
-- Comment: ^\s*(#|;)
+## Ordered key/value and section collections
 
-Both key/value collections and section collections use OrderedDictionary with StringComparer.OrdinalIgnoreCase. Insertion order is retained while lookups are case-insensitive.
+INIKeyValueCollection owns a private readonly OrderedDictionary using OrdinalIgnoreCase. Its indexer throws KeyNotFoundException for a missing read and ArgumentNullException for a null write key; writes replace existing values. Count/Contains/Remove are direct collection operations. Generic Get/Set use TypeDescriptor converters for struct values. Enumeration yields insertion-ordered string tuples.
 
-INI.Parse(TextReader) reads one line at a time. A matching section header selects/creates the current section. Before the first section, lines are ignored. Lines beginning with # or ; after optional whitespace are skipped. Other lines are passed to the current section parser. The key/value regex captures the value only up to the first semicolon, so an inline semicolon suffix is not retained as value data.
+INISection owns a public readonly Keys collection and a Name with private setter. Parse(TextReader) reads until EOF and applies only KeyValueRegex; it does not itself filter comments. Parse(string) wraps StringReader. ToString emits key=value lines in insertion order without a trailing newline of its own.
 
-INISectionCollection.Extract(name) returns the named section and removes it from the collection. The game plugins use this destructively: after recognized sections are consumed, the remaining collection is assigned to extraSections and re-added during save. This is the mechanism that preserves unknown/unrecognized sections across an editor round trip.
+INISectionCollection owns an OrdinalIgnoreCase OrderedDictionary. Add(name) returns an existing section or creates one; Add(section) rejects null/duplicate names; AddRange preserves enumeration order; Remove returns false for missing names; Extract removes and returns a section. Its indexer returns null when absent.
 
-INI.ToString emits each section header, any non-empty key/value body, blank lines between sections, and a final newline.
+## Document parser and formatter
 
-## Reflection-based model conversion
+INI.Parse(TextReader) tracks a current section, initially null. For every line it first tests SectionRegex; a match switches to Sections.Add(name), which merges repeated section headers. If no section has yet been seen, the line is ignored. Within a section, full-line #/; comments are skipped; other lines are passed to INISection.Parse. Lines matching neither header nor key/value are silently ignored. Duplicate keys overwrite existing values; lookup is case-insensitive.
 
-ParseSection<T>(context, section, data):
+INI.Parse(string) wraps and disposes a StringReader. Enumeration follows section insertion order. ToString writes [name], then nonempty key lines, separates sections with two Environment.NewLine sequences, and always appends one final Environment.NewLine. Empty sections are retained.
 
-1. Gets TypeDescriptor property descriptors for data.
-2. Enumerates public instance properties with a setter.
-3. Skips properties marked NonSerializedINIKey.
-4. Only processes a property when the INI section contains a key matching its property name.
-5. Uses the descriptor converter, falling back to TypeDescriptor.GetConverter(property.PropertyType), and converts from string.
-6. Catches FormatException only for bool properties and recognizes yes/no as a fallback. Other format errors are rethrown.
+## Diff model
 
-WriteSection<T>(context, section, data):
+INIDiffType is a flags enum: None=0, Added=1, Removed=2, Updated=4, AddedOrUpdated=5. INISectionDiff stores a key-to-diff-kind dictionary. Comparing two sections initially marks all left keys Removed, then removes identical right keys, marks differing common keys Updated, and marks right-only keys Added. Its final Type is Updated whenever any key difference remains; an empty difference is None. Its string output uses the helper prefix per key.
 
-1. Enumerates public instance properties with a getter.
-2. Skips NonSerializedINIKey properties.
-3. Serializes every value-type property and every non-null reference-type property.
-4. Uses the TypeDescriptor converter to convert to string and writes the property name as the INI key.
+INIDiff compares left/right section collections, records removed/changed/added sections, then filters None entries. Confirmed source inconsistency: its field starts as an OrdinalIgnoreCase Dictionary but the final LINQ ToDictionary assignment creates a new dictionary without passing that comparer. Later lookup can therefore become case-sensitive. This should be covered by a regression test before changing compatibility behavior.
 
-MapContext is passed by the plugins so property converters can depend on map/game context, including editor-specific percentage conversion behavior. DefaultValue attributes alone do not suppress serialization in this helper; inclusion is based on property type/value and converter support.
+## Reflection codec
 
-## Porting consequences
+NonSerializedINIKeyAttribute applies to properties.
 
-- Preserve case-insensitive lookups and insertion order.
-- Preserve semicolon truncation and comment handling if behavior parity is required.
-- Keep section extraction distinct from lookup: Extract mutates the collection.
-- Do not replace reflection conversion with naive string parsing; property converters and NonSerializedINIKey are part of the format contract.
-- Boolean yes/no fallback is limited to FormatException and bool properties.
-- Unknown-section preservation is implemented by the plugins plus this collection API, not by ParseSection alone.
+INI.ParseSection(context, section, data) obtains TypeDescriptor property descriptors and reflects public instance properties with a public setter. It skips attributed properties and absent keys. For present keys it chooses the descriptor converter if found, otherwise TypeDescriptor.GetConverter(property.PropertyType). If the converter cannot convert from string, the key is ignored. If supported, it calls ConvertFromString(context, value) and sets the property. Only FormatException is caught. For bool properties, the fallback lowercases the text and accepts no/yes; any other text rethrows. Non-bool FormatException rethrows. Other exceptions propagate.
 
-## Rust mapping and evidence
+INI.WriteSection(context, section, data) reflects public instance properties with a public getter, skips attributed properties, reads each value, and writes when the declared property type is a value type or the reference value is non-null. It selects the same converter precedence and writes only when CanConvertTo(context, string) succeeds. Unsupported properties are silently omitted. Null reference values are omitted; default value types are still serialized unless caller/converter policy says otherwise.
 
-No Rust INI parser/writer corresponding to this editor utility was identified in the current target tree. crates/rts-core/src/inibin.rs is a marker for the intentionally empty legacy REDALERT/INIBIN.CPP translation unit; it is not the editor's INI serializer. crates/map-editor-model currently provides a document model but no INI reflection codec. No parity tests were run in this source-audit batch.
+Convenience overloads pass null context. MapContext-aware converters therefore require callers to use contextual overloads when resolving map-specific values.
 
-## Remaining audit
+## Callers and Rust comparison
 
-- [ ] Inventory every public/private member and complete collection/diff behavior.
-- [ ] Audit all custom TypeConverter implementations and MapContext branches.
-- [ ] Trace every INI.ParseSection/WriteSection call site.
-- [ ] Add tests for case folding, duplicate keys, inline semicolons, comments, converters, and unknown-section round trips.
+Both TD and RA GamePlugin implementations use this codec for scenario sections and preserve unrecognized sections by extracting recognized ones and retaining the remainder. SteamSection and MapSection records rely on TypeDescriptor conversion/default metadata. Rust currently has raw TD BIN and RA MapPack decoders, but no ordered editor INI document, reflection/converter equivalent, unknown-section round-trip model or complete scenario serializer.
+
+## Port requirements and tests
+
+Preserve case-insensitive ordered section/key semantics, duplicate merge/overwrite behavior, lexical parsing separately from variant-specific schemas, explicit converter context, and unknown-section order. Test full-line comments, semicolon truncation, empty/repeated sections, malformed lines, duplicate keys, culture behavior, yes/no bool fallback, unsupported converters, exception propagation, nonserialized properties and INIDiff case handling.
+
+No Rust implementation or tests were changed/executed in this audit. No claim of Rust mapping, testing or completion is made.

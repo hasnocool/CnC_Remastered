@@ -134,3 +134,20 @@ RA GamePlugin is Body reviewed, not Rust-mapped, Tested or Complete. Rust decode
 TD's binary payload is row-major interleaved `(type:u8, icon:u8)` per cell, two bytes/cell; null is FF/FF. The loader resolves TD template IDs, checks theatre compatibility and validates non-Clear icon indices. Truncated input throws and trailing bytes are not checked. This is not the RA UInt16 type plane + icon plane LCW MapPack. TD uses [Triggers] with a compact event/action record, [Overlay] plus BIN, and no Ships section. TeamTypes, infantry stop slots, Units, Aircraft, Structures, Base, Waypoints and house records are variant-specific. See [TD GamePlugin guide](TiberianDawn/GamePlugin.cs.md).
 
 TD Save emits INI/BIN/TGA/JSON sidecars or four MEG/PGM members; unlike RA, TD writes Steam for PGM. JSON is only map bounds, theatre and player-start waypoint cells. The Rust TD decoder is raw format support, not the complete editor serializer. Normalize FF/FF at the semantic atlas boundary while preserving raw decoder bytes. No tests or retail fixtures were executed.
+
+
+## Shared INI codec — complete source-body review, 6T-C-A
+
+The editor's shared Utility/INI.cs implements an insertion-ordered, ordinal-ignore-case section/key model; parses section headers with a leading-whitespace-tolerant bracket regex; parses key/value pairs up to the first semicolon; ignores full-line # and ; comments at document level; and ignores pre-section content. Duplicate section headers merge into the existing section and duplicate keys overwrite in place. Serialization emits sections and keys in insertion order and appends a final newline.
+
+The reflection codec enumerates public instance properties. Parse requires a public setter; write requires a public getter. NonSerializedINIKeyAttribute excludes a property from both directions. TypeDescriptor converters are selected from instance property descriptors where available, otherwise from the property type, and receive the caller's ITypeDescriptorContext. Parse catches FormatException only; bool properties additionally accept case-insensitive yes/no after converter failure. Other exceptions propagate. Write emits value types and non-null reference values; null reference properties are omitted.
+
+The diff implementation compares section/key values and suppresses unchanged entries. A source inconsistency requires a regression test: INIDiff initializes its section dictionary with OrdinalIgnoreCase, then replaces it with a LINQ ToDictionary result that uses the default comparer. The resulting lookup can become case-sensitive. This is a source-level finding, not an executed test.
+
+Rust has no equivalent editor INI parser/writer. rts-core/src/inibin.rs is not this codec. Required tests: whitespace and malformed headers, comments before/inside sections, semicolon truncation, duplicate section/key order, culture-sensitive converters, yes/no booleans, NonSerializedINIKey, unknown section preservation, and case-variant INIDiff lookup.
+
+## Shared placed-model boundary
+
+Template is a single-cell occupier with an always-true 1×1 mask; TemplateType owns multi-cell dimensions and IconMask. Overlay is a one-cell object whose occupancy mask comes from OverlayType and whose tint defaults white. Smudge carries Type, Icon, Data and tint but does not implement ICellOccupier. Terrain implements ICellOverlapper and ICellOccupier, delegates overlap bounds/mask to TerrainType, carries Trigger and tint, raises property changes for Type/Icon/Trigger, and clones those three logical fields (tint is not copied by Clone).
+
+Rust CellLayers stores optional numeric IDs and a template icon byte only. It does not yet represent these typed records, masks, notifications, trigger state or clone semantics. Source-body review does not establish Rust mapping or parity.

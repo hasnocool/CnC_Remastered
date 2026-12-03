@@ -188,3 +188,24 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 4. Trace MainForm preview/bitmap ownership and plugin disposal on success/failure paths.
 5. Specify raw TD FF/FF and RA FFFF/FF semantic normalization at Rust atlas boundaries; execute focused tests only when toolchain is available.
 6. Continue .resx payload/use and designer control/event/resource/disposal audits, Steamworks/native integration and remaining engine files.
+
+
+## Tranche 6T-C-A — shared INI codec and placed-model contracts (completed)
+
+- Refreshed main: fc11e052984928e07e497b08f7e31505f0e01203; commit tree dee75105d3f544ebc68148dce31e2c13113f7135. Target recursive tree: 570 entries, truncated=false; pinned upstream recursive tree: 1,375 entries, truncated=false.
+- Read complete pinned CnCTDRAMapEditor/Utility/INI.cs (blob 644962ee1633100acb4e1c9e5733b480f8bdaa9d), including INIHelpers, ordered key/section collections, document parsing/formatting, INIDiff/INISectionDiff, NonSerializedINIKeyAttribute, and reflection ParseSection/WriteSection overloads.
+- Lexical rules: section regex accepts a bracketed name after leading whitespace; key regex captures text before first '=' and truncates value at first semicolon; full-line #/; comments are skipped only by document Parse after a section is active. Lines before the first section are ignored. Duplicate section headers reuse the existing section; duplicate keys overwrite in the case-insensitive OrderedDictionary. Output preserves insertion order, uses Environment.NewLine and ends with a newline.
+- Reflection codec: public instance writable properties are parsed; public readable properties are written; NonSerializedINIKey excludes either direction. TypeDescriptor converters receive supplied context. Parse catches FormatException only and has a bool yes/no fallback; unsupported conversions are skipped, while other converter/property errors propagate. Write emits value types and non-null reference values.
+- Diff finding: section/key comparisons suppress identical entries. INIDiff initializes sectionDiffs with OrdinalIgnoreCase, then replaces it with a LINQ ToDictionary result using the default comparer. Later lookup can therefore become case-sensitive. This source inconsistency is documented for regression coverage; it was not executed.
+- Read complete compact bodies for MapSection, SteamSection, Template, Overlay, Smudge and Terrain. MapSection/SteamSection/Template/Overlay/Smudge were already Body reviewed; Terrain advanced from legacy Reviewed to Body reviewed. MapSection converter falls back to first theatre when a supplied name does not match. Template is one-cell occupancy; multi-cell footprint belongs to TemplateType.IconMask. Overlay occupancy delegates to OverlayType. Smudge is a data record, not an occupier. Terrain implements overlapper and occupier, exposes trigger/tint and clone/notifications; Clone copies Type/Icon/Trigger but not Tint.
+- Rust cross-check: MapDocument CellLayers stores optional numeric IDs and a logical template icon byte; no ordered INI document/reflection codec, SteamSection, typed placed Overlay/Smudge/Terrain instances, or equivalent notification/converter contract was found. Raw TD/RA binary decoders are not the INI serializer. No Rust code changed and no tests were executed.
+- Inventory advances: Utility/INI.cs Partially reviewed → Body reviewed; Model/Terrain.cs legacy Reviewed → Body reviewed. Recomputed status totals from 1,331 path rows: Inventory only 1,089; Partially reviewed 118; Header reviewed 21; Body reviewed 74; Resource reviewed 12; Legacy Reviewed 16; Rust-mapped 0; Tested 0; Complete 0.
+- Added complete INI and Terrain guides; updated inventory, Rust cross-reference, roadmap, root README, MAP_EDITOR README and Serialization-Contract. Map.cs remains open: only theatre initialization and update/derived-layer excerpts were inspected, not its complete body.
+
+## Next priority — 6T-C-B: Map aggregate and metrics
+
+1. Refresh target main/tree and pinned upstream tree; fetch complete Map.cs, CellMetrics.cs, CellGrid.cs, OccupierSet.cs and OverlapperSet.cs at the pinned commit.
+2. Document Map collections, constructor initialization order, BeginUpdate/EndUpdate nesting, invalidation queues, derived resource/wall overlays, overlap index rebuild, bib lifecycle, clone behavior, bounds and preview generation.
+3. Trace MapContext/MapSection and collection events/callers; distinguish editor model coordinates from engine map storage.
+4. Compare with Rust MapDocument and map-editor-model; do not promote to Rust-mapped without concrete implementation.
+5. Then audit MainForm lifecycle/preview ownership and finish shared model records before resx/designer and Steamworks/native passes.

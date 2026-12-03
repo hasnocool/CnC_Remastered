@@ -1,20 +1,15 @@
-# Terrain.cs — editor model source guide
+# Model/Terrain.cs — complete source-body guide
 
-> **Audit status: source inspected; explicit declarations and methods documented. Rust parity remains pending.**
+Pinned upstream: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae  
+Path: CnCTDRAMapEditor/Model/Terrain.cs  
+Blob: 845243e7379ba35cc8c998d81e45b4a374eacc7b
 
-- Upstream: [CnCTDRAMapEditor/Model/Terrain.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Model/Terrain.cs)
-- Pinned upstream commit: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae
-- Source size: 2528 characters.
-- Namespace: MobiusEditor.Model
+Terrain is a placed terrain-techno model implementing ICellOverlapper, ICellOccupier, INotifyPropertyChanged and ICloneable. It holds a TerrainType reference, logical icon integer, trigger string (default Trigger.None) and tint (default Color.White).
 
-## Purpose and members
-Placed terrain object implementing ICellOverlapper, ICellOccupier, INotifyPropertyChanged, ICloneable.
-PropertyChanged event. Type:TerrainType; Icon:int; OverlapBounds delegates to Type.OverlapBounds; OccupyMask delegates to Type.OccupyMask; Trigger:string default Trigger.None; Tint:Color default White.
-Type, Icon, Trigger use backing fields and SetField notifications; Tint is an auto-property.
+Type and Icon use SetField and raise PropertyChanged only when EqualityComparer<T>.Default detects a changed value. Trigger uses the same notification path. Tint is an auto-property and does not raise PropertyChanged.
 
-## Methods
-Clone() copies Type, Icon, Trigger; Tint is not copied and resets to White. SetField<T> equality-checks then notifies. OnPropertyChanged invokes subscribers. Explicit ICloneable.Clone delegates to Clone.
-Dependencies: TerrainType geometry and occupancy. Null Type invalidates geometry access.
+OverlapBounds and OccupyMask delegate directly to the current TerrainType. Dimensions and occupancy are therefore type-defined rather than stored in each instance. A null Type would make those computed properties dereference null; callers must assign a valid type before occupancy/overlap queries.
 
-## Port status
-No Rust equivalent is asserted until the current Rust workspace is inspected and behavior is mapped to implementation paths and tests.
+Clone creates a new Terrain and copies Type, Icon and Trigger. It does not copy Tint, so the clone receives the white default even if the source was tinted. Explicit ICloneable.Clone delegates to the typed Clone method.
+
+Rust CellLayers.terrain currently stores only Option<u16>; it does not represent the typed instance, trigger, tint, occupancy mask, overlap bounds or property notifications. No Rust parity implementation or test was performed in this batch.
