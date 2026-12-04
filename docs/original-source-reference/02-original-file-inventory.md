@@ -24,9 +24,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Status | Files |
 |---|---:|
 | Inventory only | 1089 |
-| Partially reviewed | 119 |
+| Partially reviewed | 118 |
 | Header reviewed | 21 |
-| Body reviewed | 74 |
+| Body reviewed | 75 |
 | Resource reviewed | 12 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
@@ -99,7 +99,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Interface/IWidget.cs` — Inventory only
 - `CnCTDRAMapEditor/License.txt` — Inventory only
 - `CnCTDRAMapEditor/MainForm.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/MainForm.cs` — Partially reviewed (plugin creation/load/save and 500 ms Steam callback pump traced; remaining event/body audit pending)
+- `CnCTDRAMapEditor/MainForm.cs` — Body reviewed (complete 1,416-line coordinator body; plugin lifecycle, file detection/load/save, tool routing, undo/redo, developer preview, Steam publishing and close/save prompt paths inspected; designer/resources remain separate)
 - `CnCTDRAMapEditor/MainForm.resx` — Inventory only
 - `CnCTDRAMapEditor/Model/BasicSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/BriefingSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)

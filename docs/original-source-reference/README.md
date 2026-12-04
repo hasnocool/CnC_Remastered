@@ -19,7 +19,7 @@ This directory explains the original Electronic Arts / Westwood Command & Conque
 8. [Shared graphics and asset formats](SHARED/README.md)
 9. [Cross-reference: original files to Rust port](03-rust-port-cross-reference.md)
 
-- [Complete shared INI parser/serializer audit](MAP_EDITOR/Utility/INI.cs.md) · [Terrain placed-model audit](MAP_EDITOR/Terrain.cs.md)
+- [Complete shared INI parser/serializer audit](MAP_EDITOR/Utility/INI.cs.md) · [Terrain placed-model audit](MAP_EDITOR/Terrain.cs.md) · [Complete MainForm coordinator audit](MAP_EDITOR/MainForm.cs.md)
 
 ## What each file guide contains
 

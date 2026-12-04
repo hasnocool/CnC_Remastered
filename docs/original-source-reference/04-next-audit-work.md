@@ -209,3 +209,29 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 3. Trace MapContext/MapSection and collection events/callers; distinguish editor model coordinates from engine map storage.
 4. Compare with Rust MapDocument and map-editor-model; do not promote to Rust-mapped without concrete implementation.
 5. Then audit MainForm lifecycle/preview ownership and finish shared model records before resx/designer and Steamworks/native passes.
+
+
+## Tranche 6T-C-B — Map aggregate and spatial contracts reconciled (completed)
+
+- Refreshed target main at `50c1ce08b3fa2102bbb15e670fd5b655dc6162ae`; re-fetched the inventory, Rust cross-reference, roadmap and both indexes. Re-fetched pinned upstream `Map.cs`, `CellMetrics.cs`, `CellGrid.cs`, `OccupierSet.cs` and `OverlapperSet.cs`; their source blob SHAs match the existing per-file guides.
+- Re-read the complete source guides and cross-checked their claims against the pinned bodies. All five paths are already Body reviewed in the inventory; no artificial status promotion was made. Map aggregate, constructor/subscription order, nested update counter, derived resource/wall icon refresh, overlapper rebuild, bib lifecycle, mixed clone semantics and preview path are documented. CellMetrics, CellGrid, OccupierSet and OverlapperSet contracts and Rust gaps are documented individually.
+- Confirmed current Rust `MapDocument` is a flat Vec<CellLayers> with waypoints; `CellMetrics` is a partial concrete geometry port. There is no typed Map aggregate, generic evented CellGrid, mask occupancy index, overlap closure, update transaction, bib ownership or derived resource/wall icon engine. Existing source-level tests are not evidence of execution in this audit.
+- Important source edge contracts retained: C# CellGrid.CopyTo compares only total Length, not dimensions; OccupierSet masks extend only down/right from an anchor and Clear emits one Cleared event rather than per-object removal; OverlapperSet closure is transitive and does not clip to map bounds; Map.Clone shares many object references and omits resource multipliers; EndUpdate can underflow and Map.Update lacks try/finally.
+- No source inventory status changed in this reconciliation because the five files were already Body reviewed. No Rust source changed and no tests were run.
+
+## Tranche 6T-D-A — MainForm coordinator body (completed)
+
+- Run-start main was refreshed via the repository commit history: `50c1ce08b3fa2102bbb15e670fd5b655dc6162ae`. The supplied historical checkpoint was not used as the branch head. The complete pinned upstream MainForm.cs was fetched at `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`: blob `9ad747826f6641ef3075462ba259e7788d59559d`, 50,213 characters, 1,416 lines.
+- Read the complete code-behind in bounded line ranges. Reviewed ToolType flags, active/available tool state, static/instance initialization, 500 ms Steam timer, keyboard shortcuts, undo/redo, new/open/save/export, settings dialogs, trigger replacement, status-bar hit testing, extension/game detection, plugin construction/disposal, tool/dialog construction, theatre filters, layer visibility, developer preview, Steam publish and form close/save prompting.
+- Source-derived findings: PromptSaveMap treats Yes as success without checking whether Save/Save As actually completed; failed non-DEVELOPER LoadFile returns false after disposing the old plugin but does not dispose the newly constructed failed plugin; SaveFile warns on MaxMapSize but still clears Dirty and returns true; MEG export ignores plugin.Save's bool; developer batch preview lacks per-file finally/disposal protection; publish always invokes Save after SteamDialog closes, regardless of DialogResult. These are source observations, not reproduced runtime failures.
+- Promoted `CnCTDRAMapEditor/MainForm.cs` from Partially reviewed to Body reviewed. MainForm.Designer.cs, resources and UI runtime validation remain separate.
+- Updated the MainForm guide, inventory, roadmap and root/MAP_EDITOR indexes. Status counts recomputed from all 1,331 inventory path rows: Inventory only 1,089; Partially reviewed 118; Header reviewed 21; Body reviewed 75; Resource reviewed 12; Legacy Reviewed 16; Rust-mapped 0; Tested 0; Complete 0.
+- No Rust code changed; no C# UI, Rust build/test or Steam runtime validation was executed.
+
+## Next priority — 6U-A: MainForm designer and resource audit
+
+1. Fetch pinned `MainForm.Designer.cs` and `MainForm.resx`; inspect every control field, InitializeComponent construction, layout/property values, event hookup, component disposal and resource-manager lookup.
+2. Parse .resx XML exactly: resheaders, data names, types, mimetypes, payload sizes/encoding, metadata and linked designer use. Do not infer resource content from keys.
+3. Trace each generated event hookup back to the now Body-reviewed MainForm.cs handlers; identify designer-only events and controls with no code-behind behavior.
+4. Reconcile the MainForm inventory rows and status counts from all 1,331 path rows. Keep designer Header reviewed/Body reviewed and Resource reviewed separate.
+5. Continue Settings.Designer/Settings.resx and remaining dialogs/controls in bounded batches, then Steamworks/native integration and shared libraries.
