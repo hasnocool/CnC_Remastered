@@ -23,11 +23,11 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1089 |
+| Inventory only | 1085 |
 | Partially reviewed | 118 |
-| Header reviewed | 21 |
-| Body reviewed | 75 |
-| Resource reviewed | 12 |
+| Header reviewed | 22 |
+| Body reviewed | 76 |
+| Resource reviewed | 14 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
@@ -98,9 +98,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Interface/ITool.cs` — Partially reviewed (first-pass declarations and behavior; exhaustive call-site audit pending)
 - `CnCTDRAMapEditor/Interface/IWidget.cs` — Inventory only
 - `CnCTDRAMapEditor/License.txt` — Inventory only
-- `CnCTDRAMapEditor/MainForm.Designer.cs` — Inventory only
+- `CnCTDRAMapEditor/MainForm.Designer.cs` — Header reviewed (complete generated control tree, properties, event hookups, and disposal inspected)
 - `CnCTDRAMapEditor/MainForm.cs` — Body reviewed (complete 1,416-line coordinator body; plugin lifecycle, file detection/load/save, tool routing, undo/redo, developer preview, Steam publishing and close/save prompt paths inspected; designer/resources remain separate)
-- `CnCTDRAMapEditor/MainForm.resx` — Inventory only
+- `CnCTDRAMapEditor/MainForm.resx` — Resource reviewed (4 resheaders, 12 data entries: 11 toolbar PNGs and form icon; 4 tray-location metadata entries; designer lookups traced)
 - `CnCTDRAMapEditor/Model/BasicSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/BriefingSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/Building.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
@@ -137,8 +137,8 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Properties/AssemblyInfo.cs` — Inventory only
 - `CnCTDRAMapEditor/Properties/Resources.Designer.cs` — Header reviewed (generated ResourceManager/Culture accessors and bitmap property inspected)
 - `CnCTDRAMapEditor/Properties/Resources.resx` — Resource reviewed (five XML entries; embedded 512×512 Workshop banner traced to runtime use)
-- `CnCTDRAMapEditor/Properties/Settings.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Properties/Settings.settings` — Inventory only
+- `CnCTDRAMapEditor/Properties/Settings.Designer.cs` — Body reviewed (generated synchronized singleton and all three typed settings accessors inspected)
+- `CnCTDRAMapEditor/Properties/Settings.settings` — Resource reviewed (3 settings, scopes/defaults/types reconciled with generated accessors and consumers; no Settings.resx exists)
 - `CnCTDRAMapEditor/RedAlert/ActionDataTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/ActionTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/BasicSection.cs` — Inventory only

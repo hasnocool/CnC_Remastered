@@ -296,3 +296,14 @@ TD declaration enumeration is complete, but both inventory rows remain Partially
 | CnCTDRAMapEditor/Model/Terrain.cs | Occupier + overlapper, type-derived masks/bounds, trigger, tint, change notifications and clone. | CellLayers has only optional numeric terrain ID; no typed trigger/occupancy/overlap object. |
 
 The complete INI implementation guide is [Utility/INI.cs.md](MAP_EDITOR/Utility/INI.cs.md). Terrain behavior is documented in [Terrain.cs.md](MAP_EDITOR/Terrain.cs.md). Other compact model records were read in this pass but their inventory status was not advanced beyond their existing Body reviewed state.
+
+
+## MainForm host UI and application settings — 6U-A
+
+| Original file | Contract established | Rust mapping status |
+|---|---|---|
+| `CnCTDRAMapEditor/MainForm.Designer.cs` | Generated menu/toolbar/status/map-panel containment, command/event wiring, layer toggles, form properties and active-tool/component disposal. | No equivalent Rust desktop host; preserve semantic commands and state, not WinForms generated layout. Header reviewed only. |
+| `CnCTDRAMapEditor/MainForm.resx` | Eleven toolbar bitmap payloads, form icon, four tray-position metadata entries and four ResX headers. | UI assets require extraction/verification and explicit lifetime; not runtime map assets. Resource reviewed only. |
+| `CnCTDRAMapEditor/Properties/Settings.Designer.cs` + `Settings.settings` | Synchronized settings singleton; Quality=2 app-scoped, ToolDialogPosition=(0,0) user-scoped, ShowInviteWarning=true user-scoped. | No equivalent settings adapter yet. Use typed preferences and debounced asynchronous persistence. |
+
+See [MainForm designer guide](MAP_EDITOR/MainForm.Designer.cs.md), [MainForm resource guide](MAP_EDITOR/MainForm.resx.md) and [settings contract](MAP_EDITOR/Settings-Contract.md). MapPanel reads Quality; GenericToolDialog writes ToolDialogPosition and calls Save synchronously on each move. ShowInviteWarning consumer remains unlocated. No Rust mapping or tests claimed.

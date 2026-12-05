@@ -41,3 +41,8 @@ This directory explains the original Electronic Arts / Westwood Command & Conque
 ## Important
 
 This is a living reverse-engineering reference, not a claim that every original file has already been exhaustively explained. The inventory records every upstream path. Detailed pages are added only after inspecting the corresponding source, so unknown functions are not guessed. Tiberian Dawn and Red Alert are documented independently where their behavior differs.
+
+
+## MainForm generated UI and preferences — 6U-A
+
+The MainForm designer, embedded resources and generated settings have been audited separately from the coordinator code-behind: [designer control/event contract](MAP_EDITOR/MainForm.Designer.cs.md), [embedded resource inventory](MAP_EDITOR/MainForm.resx.md), [application settings contract](MAP_EDITOR/Settings-Contract.md). The designer is Header reviewed, ResX is Resource reviewed, Settings accessors are Body reviewed and Settings.settings is Resource reviewed. No Rust UI/preferences parity is claimed.

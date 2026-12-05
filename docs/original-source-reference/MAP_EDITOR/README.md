@@ -210,3 +210,12 @@ The Rust RA MapPack decoder preserves raw `0xFFFF/0xFF` null sentinels and valid
 ## Shared INI codec and placed records — 6T-C-A
 
 [Utility/INI.cs.md](Utility/INI.cs.md) covers the complete ordered INI parser, reflection section codec and diff model. [Terrain.cs.md](Terrain.cs.md) records the typed terrain occupier/overlapper contract. The Rust document model currently stores numeric layer IDs, not equivalent typed placed records or the INI codec. See the [cross-reference](../03-rust-port-cross-reference.md) and [serialization contract](Serialization-Contract.md).
+
+
+## MainForm designer, resources and settings — 6U-A
+
+- [MainForm.Designer.cs](MainForm.Designer.cs.md): complete generated control tree, properties, event wiring and disposal; Header reviewed.
+- [MainForm.resx](MainForm.resx.md): 11 toolbar bitmaps, form icon, four tray metadata records; Resource reviewed. Payload decoding/visual comparison remains open.
+- [Settings contract](Settings-Contract.md): Quality, ToolDialogPosition and ShowInviteWarning; generated accessors Body reviewed, settings XML Resource reviewed. GenericToolDialog persists position synchronously on every move; Rust should debounce and write asynchronously.
+
+Next: finish paired dialog/control designer and ResX audits, then Steamworks/native integration.

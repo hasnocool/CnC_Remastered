@@ -235,3 +235,23 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 3. Trace each generated event hookup back to the now Body-reviewed MainForm.cs handlers; identify designer-only events and controls with no code-behind behavior.
 4. Reconcile the MainForm inventory rows and status counts from all 1,331 path rows. Keep designer Header reviewed/Body reviewed and Resource reviewed separate.
 5. Continue Settings.Designer/Settings.resx and remaining dialogs/controls in bounded batches, then Steamworks/native integration and shared libraries.
+
+
+## Tranche 6U-A — MainForm designer, resources and settings (completed)
+
+- Refreshed actual target `main`: `11c1ff5c9dcac56c67e6ec98998265539c90ff7c`; commit tree `e8891be6ca3da3da1c1f817232b06f418a9f0410`. Recursive target tree: 570 entries, `truncated=false`. Pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`, tree `04a18029c7f15ec50860ec4a01848904500d7f3c`; recursive upstream tree: 1,375 entries, `truncated=false`.
+- Re-fetched inventory, Rust cross-reference, roadmap and both indexes. Inspected pinned MainForm.Designer.cs (blob `b82bbdef4aac97ba84efcfd3fa7f37768f279072`, 661 lines), MainForm.resx (blob `91a5d50614cc766c0d5f5214ae838d3dc75a3892`), Settings.Designer.cs (blob `82df2e01a334bf61cac61bfc030865689fc66469`) and Settings.settings (blob `68b48b45cc08678ea33806e2d47ef40f91309bf4`).
+- MainForm designer: documented generated component lifecycle, full menu/toolbar/status/map-panel control tree, properties, all event hooks and disposal. MainForm remains Header reviewed; code-behind is separately Body reviewed.
+- MainForm.resx: four actual resheaders, one System.Drawing assembly alias, four Point tray-location metadata records and twelve actual data payloads: eleven toolbar Bitmap payloads and one form Icon. The four generic Name1/Color1/Bitmap1/Icon1 examples occur only inside an XML comment and are not resources. Toolbar payload values are 832 base64 characters each; form icon payload is 524,308 characters. All twelve designer lookups traced. Payloads were not decoded or visually verified.
+- Settings: generated synchronized singleton exposes Quality (Int32, application scope, default 2), ToolDialogPosition (Point, user scope, default 0,0), ShowInviteWarning (Boolean, user scope, default true). Settings XML matches. MapPanel reads Quality; GenericToolDialog restores position and synchronously calls Settings.Save() on every move. ShowInviteWarning call site remains unresolved in this bounded pass. No Settings.resx exists in the pinned tree.
+- Rust requirement: typed preference storage and serialized/debounced asynchronous writes; do not persist every pointer-move synchronously. Keep UI layout semantics separate from format/model code. No Rust source changed and no UI/resource/settings tests were executed.
+- Inventory promotions: MainForm.Designer.cs Inventory only → Header reviewed; MainForm.resx Inventory only → Resource reviewed; Settings.Designer.cs Inventory only → Body reviewed; Settings.settings Inventory only → Resource reviewed. Recomputed totals from 1,331 path rows: Inventory only 1,085; Partially reviewed 118; Header reviewed 22; Body reviewed 76; Resource reviewed 14; Legacy Reviewed 16; Rust-mapped/Tested/Complete 0.
+- Added MainForm designer, MainForm resource and settings contract guides; updated inventory, Rust cross-reference, this roadmap and both indexes. MainForm.resx binary assets were not decoded/visually compared; ShowInviteWarning consumer remains open.
+
+## Next priority — 6U-B: dialog/control designer and resource tranches
+
+1. Refresh main/tree and pinned upstream tree, inventory, roadmap and indexes.
+2. Finish paired designer + resx passes for ErrorMessageBox, InviteMessageBox, MapSettingsDialog, NewMapDialog, TeamTypesDialog and TriggersDialog; inspect control trees, property values, event hooks and Dispose paths, then parse actual XML data/metadata and trace every resource lookup.
+3. Resolve ShowInviteWarning consumer with whole-tree source tracing; inspect SteamworksUGC and Steam publishing callers.
+4. Continue BasicSettings, BriefingSettings and PlayerSettings designer/resource/code-behind as complete units; distinguish shared identical resx files from unique resources.
+5. Then continue remaining tool dialogs, Steamworks.NET/native interop, project/build files and shared libraries. Keep generated designer Header reviewed, resource Resource reviewed, and code-behind Body reviewed as separate evidence states.
