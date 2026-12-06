@@ -219,3 +219,12 @@ The Rust RA MapPack decoder preserves raw `0xFFFF/0xFF` null sentinels and valid
 - [Settings contract](Settings-Contract.md): Quality, ToolDialogPosition and ShowInviteWarning; generated accessors Body reviewed, settings XML Resource reviewed. GenericToolDialog persists position synchronously on every move; Rust should debounce and write asynchronously.
 
 Next: finish paired dialog/control designer and ResX audits, then Steamworks/native integration.
+
+
+## Scenario settings controls — 6U-B-A
+
+- [BasicSettings](BasicSettings.md): typed BasicSection bindings, TD/RA field split, movie selectors and SinglePlayer enablement.
+- [BriefingSettings](BriefingSettings.md): Briefing text binding and single-control designer.
+- [PlayerSettings](PlayerSettings.md): PropertyTracker-backed House settings and AlliesMask list-index semantics.
+
+All three code-behind files are Body reviewed; all three designers are Header reviewed; all three ResX files are Resource reviewed (four headers, zero actual payload elements each). No Rust UI mapping or runtime test is claimed.

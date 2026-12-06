@@ -307,3 +307,14 @@ The complete INI implementation guide is [Utility/INI.cs.md](MAP_EDITOR/Utility/
 | `CnCTDRAMapEditor/Properties/Settings.Designer.cs` + `Settings.settings` | Synchronized settings singleton; Quality=2 app-scoped, ToolDialogPosition=(0,0) user-scoped, ShowInviteWarning=true user-scoped. | No equivalent settings adapter yet. Use typed preferences and debounced asynchronous persistence. |
 
 See [MainForm designer guide](MAP_EDITOR/MainForm.Designer.cs.md), [MainForm resource guide](MAP_EDITOR/MainForm.resx.md) and [settings contract](MAP_EDITOR/Settings-Contract.md). MapPanel reads Quality; GenericToolDialog writes ToolDialogPosition and calls Save synchronously on each move. ShowInviteWarning consumer remains unlocated. No Rust mapping or tests claimed.
+
+
+## Scenario settings controls — 6U-B-A
+
+| Original file family | Contract established from pinned source | Rust mapping / outstanding work |
+|---|---|---|
+| `Controls/BasicSettings.cs` + designer + ResX | BasicSection bindings, house/movie selectors, TD BuildLevel vs RA BasePlayer/Win2–Win4, SoloMission-dependent control enablement; designer is a 2-column/17-row control; ResX has four headers and no payload entries. | No typed UI adapter. Implement variant-aware typed fields; disabled fields must retain stored values. |
+| `Controls/BriefingSettings.cs` + designer + ResX | One TextBox binds directly to `BriefingSection.Briefing`; plugin argument is unused; no local validation; designer contains one text box; ResX has no actual data. | No briefing editor adapter. Preserve text and defer encoding/length rules to audited format/model contracts. |
+| `Controls/PlayerSettings.cs` + designer + ResX | PropertyTracker-backed House fields; TD hides RA-only properties; RA binds infantry/vessel/tech/IQ/player-control; AlliesMask is reconstructed from selected house-list indices. | No equivalent property-tracked panel. Add validated canonical house-order bitset editing and explicit transaction/dirty semantics. |
+
+All three ResX files are the same blob and contain zero actual data/metadata/assembly elements once XML comments are excluded. Do not treat schema examples inside comments as embedded assets. Guides: [BasicSettings](MAP_EDITOR/BasicSettings.md), [BriefingSettings](MAP_EDITOR/BriefingSettings.md), [PlayerSettings](MAP_EDITOR/PlayerSettings.md). No Rust mapping or test evidence is claimed.

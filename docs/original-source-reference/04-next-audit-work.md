@@ -255,3 +255,24 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 3. Resolve ShowInviteWarning consumer with whole-tree source tracing; inspect SteamworksUGC and Steam publishing callers.
 4. Continue BasicSettings, BriefingSettings and PlayerSettings designer/resource/code-behind as complete units; distinguish shared identical resx files from unique resources.
 5. Then continue remaining tool dialogs, Steamworks.NET/native interop, project/build files and shared libraries. Keep generated designer Header reviewed, resource Resource reviewed, and code-behind Body reviewed as separate evidence states.
+
+
+## Tranche 6U-B-A — BasicSettings, BriefingSettings and PlayerSettings (completed)
+
+- Run-start `main`: `b7aae0d2bf439c57726a58e172afc446d35ea5de`; commit tree `08976498e59aeb4131f8b54369753365859dc809`. The current target recursive tree and pinned upstream recursive tree were fetched before the batch; pinned upstream is `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`.
+- Fetched the inventory, Rust cross-reference, roadmap, both indexes, and all nine exact source/designer/ResX paths from the pinned upstream commit. Code and designer blob SHAs were captured in the three per-family guides.
+- Body-reviewed BasicSettings.cs (81 lines): house/movie selector population, dynamic BasicSection bindings, TD BuildLevel versus RA BasePlayer/Win2–Win4 branches, and SinglePlayer enablement. Disabled fields retain values; no clearing/normalization is done.
+- Body-reviewed BriefingSettings.cs (30 lines): the constructor binds briefingTxt.Text to Briefing; plugin parameter is unused; no local validation or text normalization exists.
+- Body-reviewed PlayerSettings.cs (87 lines): PropertyTracker<House> bindings, variant-specific TD/RA controls, canonical map-house list ordering, initialization of existing AlliesMask selection before event subscription, and selection-index-to-bitmask handler. Found unused selectedIndices allocation and no explicit guard around legacy ally indices/bit width.
+- Header-reviewed all three generated designers: BasicSettings (519 lines, two-column 17-row layout, single CheckedChanged event); BriefingSettings (76 lines, single text box); PlayerSettings (376 lines, ten-row player controls, MultiSimple allies list and Int32-max numeric limits). Designer disposal paths inspected.
+- Parsed each ResX after removing XML comments. All three files are byte-identical (blob `1af7de150c99c12dd67a509fe57c10d63e4eeb04`); each has exactly four actual headers and zero actual data, metadata or assembly entries. The apparent Name1/Color1/Bitmap1/Icon1 records are examples inside the comment and are not resources. This corrects the common counting trap when scanning ResX with regex without stripping comments.
+- Added three per-family guides and updated inventory, cross-reference, roadmap and both indexes. Inventory remains exactly 1,331 paths; recomputed status totals: Inventory only 1,079; Partially reviewed 115; Header reviewed 25; Body reviewed 79; Resource reviewed 17; Legacy Reviewed 16; Rust-mapped/Tested/Complete 0.
+- Rust mapping remains absent for these UI controls. Port requirements: typed settings view models; variant capability gates; preserve disabled values; model allies as validated house-order bitsets; separate UI bindings from scenario serialization. No Rust code or tests changed/executed.
+
+## Next priority — 6U-B-B: ErrorMessageBox and InviteMessageBox
+
+1. Refresh `main`, target/upstream recursive trees, inventory, cross-reference, roadmap and indexes.
+2. Audit each dialog code-behind and designer completely; inspect modal result/owner behavior, button event paths, copy/clipboard or exception display behavior, and component disposal.
+3. Parse actual ResX XML after removing comments; trace all resource-manager lookups.
+4. Then continue MapSettingsDialog and NewMapDialog as paired code/designer/resource families, followed by TeamTypesDialog and TriggersDialog.
+5. Trace ShowInviteWarning through the whole pinned tree and finish Steamworks callback/publish ownership.

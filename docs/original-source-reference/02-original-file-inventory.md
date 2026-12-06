@@ -23,11 +23,11 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1085 |
-| Partially reviewed | 118 |
-| Header reviewed | 22 |
-| Body reviewed | 76 |
-| Resource reviewed | 14 |
+| Inventory only | 1079 |
+| Partially reviewed | 115 |
+| Header reviewed | 25 |
+| Body reviewed | 79 |
+| Resource reviewed | 17 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
@@ -39,12 +39,12 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
 - `CnCTDRAMapEditor/CnCTDRAMapEditor.csproj` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Controls/BasicSettings.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Controls/BasicSettings.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Controls/BasicSettings.resx` — Inventory only
-- `CnCTDRAMapEditor/Controls/BriefingSettings.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Controls/BriefingSettings.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Controls/BriefingSettings.resx` — Inventory only
+- `CnCTDRAMapEditor/Controls/BasicSettings.Designer.cs` — Header reviewed (complete generated 2-column/17-row control tree, properties, single-player event hookup and disposal inspected; see MAP_EDITOR/BasicSettings.md)
+- `CnCTDRAMapEditor/Controls/BasicSettings.cs` — Body reviewed (complete game-variant bindings, selector population and single-player enablement handler inspected; see MAP_EDITOR/BasicSettings.md)
+- `CnCTDRAMapEditor/Controls/BasicSettings.resx` — Resource reviewed (4 actual ResX headers, 0 data/metadata/assembly entries; illustrative XML examples are comments; see MAP_EDITOR/BasicSettings.md)
+- `CnCTDRAMapEditor/Controls/BriefingSettings.Designer.cs` — Header reviewed (single briefing text-box control tree and component disposal inspected; see MAP_EDITOR/BriefingSettings.md)
+- `CnCTDRAMapEditor/Controls/BriefingSettings.cs` — Body reviewed (complete constructor and Briefing text binding inspected; plugin parameter unused; see MAP_EDITOR/BriefingSettings.md)
+- `CnCTDRAMapEditor/Controls/BriefingSettings.resx` — Resource reviewed (4 actual ResX headers, 0 data/metadata/assembly entries; shared comment-only schema; see MAP_EDITOR/BriefingSettings.md)
 - `CnCTDRAMapEditor/Controls/ImageTooltip.Designer.cs` — Header reviewed (component-container-only designer; no child controls or resource file)
 - `CnCTDRAMapEditor/Controls/ImageTooltip.cs` — Body reviewed (owner-drawn image tooltip sizing, popup cancellation, draw callback, and MaxSize behavior inspected)
 - `CnCTDRAMapEditor/Controls/MapPanel.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
@@ -55,9 +55,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Controls/ObjectProperties.Designer.cs` — Header reviewed (property control layout, NumericUpDown ranges, and all change-event wiring inspected)
 - `CnCTDRAMapEditor/Controls/ObjectProperties.cs` — Inventory only
 - `CnCTDRAMapEditor/Controls/ObjectProperties.resx` — Resource reviewed (4 resheaders, 0 data entries, 0 metadata entries)
-- `CnCTDRAMapEditor/Controls/PlayerSettings.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Controls/PlayerSettings.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Controls/PlayerSettings.resx` — Inventory only
+- `CnCTDRAMapEditor/Controls/PlayerSettings.Designer.cs` — Header reviewed (complete player settings control tree, numeric limits, multi-select allies list and disposal inspected; see MAP_EDITOR/PlayerSettings.md)
+- `CnCTDRAMapEditor/Controls/PlayerSettings.cs` — Body reviewed (complete PropertyTracker bindings, TD/RA visibility, AlliesMask initialization and selection handler inspected; see MAP_EDITOR/PlayerSettings.md)
+- `CnCTDRAMapEditor/Controls/PlayerSettings.resx` — Resource reviewed (4 actual ResX headers, 0 data/metadata/assembly entries; identical shared blob; see MAP_EDITOR/PlayerSettings.md)
 - `CnCTDRAMapEditor/Controls/PropertiesComboBox.Designer.cs` — Header reviewed (component-container-only designer and disposal inspected; no resource file exists)
 - `CnCTDRAMapEditor/Controls/PropertiesComboBox.cs` — Inventory only
 - `CnCTDRAMapEditor/Controls/TerrainProperties.Designer.cs` — Header reviewed (one-row Trigger label/PropertiesComboBox layout and SelectedIndexChanged wiring inspected)

@@ -46,3 +46,8 @@ This is a living reverse-engineering reference, not a claim that every original 
 ## MainForm generated UI and preferences — 6U-A
 
 The MainForm designer, embedded resources and generated settings have been audited separately from the coordinator code-behind: [designer control/event contract](MAP_EDITOR/MainForm.Designer.cs.md), [embedded resource inventory](MAP_EDITOR/MainForm.resx.md), [application settings contract](MAP_EDITOR/Settings-Contract.md). The designer is Header reviewed, ResX is Resource reviewed, Settings accessors are Body reviewed and Settings.settings is Resource reviewed. No Rust UI/preferences parity is claimed.
+
+
+## Scenario settings controls — 6U-B-A
+
+The first settings-control family is documented per source family: [BasicSettings](MAP_EDITOR/BasicSettings.md), [BriefingSettings](MAP_EDITOR/BriefingSettings.md) and [PlayerSettings](MAP_EDITOR/PlayerSettings.md). Each guide covers code-behind, generated designer and ResX separately. The three ResX files are identical and have no actual payload entries; XML examples in comments are not resources. These controls are source-reviewed only; no Rust UI parity or tests are claimed.
