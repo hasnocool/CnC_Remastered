@@ -16,7 +16,7 @@ The `plugin` parameter is not read in this implementation. It remains part of th
 
 ## Designer control tree
 
-The designer creates a single text box named `briefingTxt` as the child of the user control. The designer's component container is nullable and disposed conditionally before calling the base disposal method. No additional controls or event handlers are declared. The text box is the sole editable surface; the actual multiline/scroll/accept-return and sizing flags are designer properties and should remain represented in a UI-specific adapter rather than scenario model semantics.
+The designer creates a single text box named `briefingTxt` as the child of the user control. The designer's component container is nullable and disposed conditionally before calling the base disposal method. No additional controls or event handlers are declared. The text box is the sole editable surface. The designer explicitly sets `Multiline = true`, `Dock = Fill`, and a 600×400 size. It does not explicitly assign ScrollBars, MaxLength or AcceptsReturn; framework defaults therefore remain in effect. Preserve the explicit multiline behavior in the UI adapter, not as a scenario-model transformation.
 
 ## ResX XML audit
 
