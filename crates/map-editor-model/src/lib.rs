@@ -3,11 +3,16 @@
 pub mod cell_metrics;
 pub mod new_map;
 pub mod team_types;
+pub mod triggers;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
 pub use team_types::{
     HouseTypeRef, TeamType, TeamTypeClass, TeamTypeMission, TeamTypesEdit,
     TechnoTypeKind, TechnoTypeRef,
+};
+pub use triggers::{
+    Trigger, TriggerAction, TriggerCollectionChange, TriggerCollectionDelta, TriggerEvent,
+    TriggerMultiStyleType, TriggerPersistantType, TriggersEdit,
 };
 
 use serde::{Deserialize, Serialize};
@@ -41,6 +46,10 @@ pub struct MapDocument {
     cells: Vec<CellLayers>,
     waypoints: BTreeMap<u16, CellCoord>,
     team_types: Vec<TeamType>,
+    triggers: Vec<Trigger>,
+    /// Stable identities let a removal target the original entry even after additions.
+    trigger_ids: Vec<u64>,
+    next_trigger_id: u64,
 }
 
 impl MapDocument {
@@ -62,6 +71,9 @@ impl MapDocument {
             cells: vec![CellLayers::default(); dimensions.cell_count()],
             waypoints: BTreeMap::new(),
             team_types: Vec::new(),
+            triggers: Vec::new(),
+            trigger_ids: Vec::new(),
+            next_trigger_id: 0,
         })
     }
 
@@ -158,6 +170,66 @@ impl MapDocument {
     /// ownership belongs to the future application/plugin host, not MapDocument.
     pub fn commit_team_types_edit(&mut self, edit: TeamTypesEdit) {
         self.team_types = edit.into_staged();
+    }
+
+    /// Current ordered trigger collection.
+    pub fn triggers(&self) -> &[Trigger] {
+        &self.triggers
+    }
+
+    /// Adds a trigger to the document and assigns it a stable collection identity.
+    pub fn add_trigger(&mut self, trigger: Trigger) {
+        self.triggers.push(trigger);
+        self.trigger_ids.push(self.next_trigger_id);
+        self.next_trigger_id = self.next_trigger_id.wrapping_add(1);
+    }
+
+    /// Begins a dialog-style trigger edit using deep-cloned records.
+    pub fn begin_triggers_edit(&self) -> TriggersEdit {
+        TriggersEdit::from_source(&self.triggers)
+    }
+
+    /// Applies the original MainForm three-pass delta and returns the ordered
+    /// collection notifications for hosts that maintain trigger references.
+    pub fn commit_triggers_edit(&mut self, edit: TriggersEdit) -> Vec<TriggerCollectionChange> {
+        let mut notifications = Vec::new();
+        self.commit_triggers_edit_with(edit, |change, _current| {
+            notifications.push(change.clone());
+        });
+        notifications
+    }
+
+    /// Applies one collection change at a time and synchronously notifies the
+    /// host after each mutation. The host receives the post-change collection
+    /// snapshot and can mirror Map.Triggers_CollectionChanged, e.g. clearing
+    /// dangling Building.Trigger links. Same-name replacements notify Added
+    /// before Removed, so the matching name remains present during removal.
+    pub fn commit_triggers_edit_with<F>(&mut self, edit: TriggersEdit, mut on_change: F)
+    where
+        F: FnMut(&TriggerCollectionChange, &[Trigger]),
+    {
+        let staged = edit.into_staged();
+        let delta = TriggerCollectionDelta::between(&self.triggers, &staged);
+        let original_ids = self.trigger_ids.clone();
+
+        for change in delta.changes().iter().cloned() {
+            match &change {
+                TriggerCollectionChange::Added(trigger) => {
+                    self.triggers.push(trigger.clone());
+                    self.trigger_ids.push(self.next_trigger_id);
+                    self.next_trigger_id = self.next_trigger_id.wrapping_add(1);
+                }
+                TriggerCollectionChange::Removed { original_index, .. } => {
+                    if let Some(original_id) = original_ids.get(*original_index) {
+                        if let Some(position) = self.trigger_ids.iter().position(|id| id == original_id) {
+                            self.trigger_ids.remove(position);
+                            self.triggers.remove(position);
+                        }
+                    }
+                }
+            }
+            on_change(&change, &self.triggers);
+        }
     }
 }
 
