@@ -182,6 +182,24 @@ impl MapDocument {
         self.team_types = edit.into_staged();
     }
 
+    /// Encodes this document's TeamTypes using its own game variant's wire schema.
+    ///
+    /// TD uses direct mission names and separate booleans. RA uses packed flags,
+    /// mission/trigger catalog indexes, and its origin offset. The catalogs are
+    /// supplied by the game plugin because their order is part of the file format.
+    pub fn encode_team_types(
+        &self,
+        team_mission_names: &[String],
+        triggers: &[Trigger],
+    ) -> Result<EncodedTeamTypeRecords, TeamTypeEncodeError> {
+        match self.variant {
+            GameVariant::TiberianDawn => encode_tiberian_dawn_team_types(&self.team_types),
+            GameVariant::RedAlert => {
+                encode_red_alert_team_types(&self.team_types, team_mission_names, triggers)
+            }
+        }
+    }
+
     /// Current ordered trigger collection.
     pub fn triggers(&self) -> &[Trigger] {
         &self.triggers
