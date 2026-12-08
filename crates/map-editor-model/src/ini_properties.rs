@@ -29,6 +29,8 @@ impl fmt::Display for IniConversionError {
 impl std::error::Error for IniConversionError {}
 
 pub trait IniValueCodec: Sized + Send + Sync + 'static {
+    fn can_parse_ini(_context: &IniConversionContext) -> bool { true }
+    fn can_format_ini(_context: &IniConversionContext) -> bool { true }
     fn parse_ini(value: &str, context: &IniConversionContext) -> Result<Self, IniConversionError>;
     fn format_ini(&self, context: &IniConversionContext) -> Result<String, IniConversionError>;
 }
@@ -105,11 +107,17 @@ impl<T: 'static> IniProperty<T> {
             name,
             serialized: true,
             parser: Some(Arc::new(move |target, value, context| {
-                setter(target, V::parse_ini(value, context)?);
+                if V::can_parse_ini(context) {
+                    setter(target, V::parse_ini(value, context)?);
+                }
                 Ok(())
             })),
             writer: Some(Arc::new(move |target, context| {
-                Ok(Some(getter(target).format_ini(context)?))
+                if V::can_format_ini(context) {
+                    Ok(Some(getter(target).format_ini(context)?))
+                } else {
+                    Ok(None)
+                }
             })),
         }
     }
@@ -123,10 +131,15 @@ impl<T: 'static> IniProperty<T> {
             name,
             serialized: true,
             parser: Some(Arc::new(move |target, value, context| {
-                setter(target, V::parse_ini(value, context)?);
+                if V::can_parse_ini(context) {
+                    setter(target, V::parse_ini(value, context)?);
+                }
                 Ok(())
             })),
             writer: Some(Arc::new(move |target, context| {
+                if !V::can_format_ini(context) {
+                    return Ok(None);
+                }
                 getter(target).map(|value| value.format_ini(context)).transpose()
             })),
         }
@@ -143,7 +156,11 @@ impl<T: 'static> IniProperty<T> {
             serialized: true,
             parser: None,
             writer: Some(Arc::new(move |target, context| {
-                Ok(Some(getter(target).format_ini(context)?))
+                if V::can_format_ini(context) {
+                    Ok(Some(getter(target).format_ini(context)?))
+                } else {
+                    Ok(None)
+                }
             })),
         }
     }
@@ -153,7 +170,9 @@ impl<T: 'static> IniProperty<T> {
             name,
             serialized: true,
             parser: Some(Arc::new(move |target, value, context| {
-                setter(target, V::parse_ini(value, context)?);
+                if V::can_parse_ini(context) {
+                    setter(target, V::parse_ini(value, context)?);
+                }
                 Ok(())
             })),
             writer: None,
