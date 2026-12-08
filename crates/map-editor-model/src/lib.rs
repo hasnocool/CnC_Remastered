@@ -2,8 +2,13 @@
 
 pub mod cell_metrics;
 pub mod new_map;
+pub mod team_types;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
+pub use team_types::{
+    HouseTypeRef, TeamType, TeamTypeClass, TeamTypeMission, TeamTypesEdit,
+    TechnoTypeKind, TechnoTypeRef,
+};
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -29,12 +34,13 @@ pub enum MapDocumentError {
     DuplicateWaypoint(u16),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MapDocument {
     variant: GameVariant,
     dimensions: MapDimensions,
     cells: Vec<CellLayers>,
     waypoints: BTreeMap<u16, CellCoord>,
+    team_types: Vec<TeamType>,
 }
 
 impl MapDocument {
@@ -55,6 +61,7 @@ impl MapDocument {
             dimensions,
             cells: vec![CellLayers::default(); dimensions.cell_count()],
             waypoints: BTreeMap::new(),
+            team_types: Vec::new(),
         })
     }
 
@@ -130,6 +137,27 @@ impl MapDocument {
 
     pub fn waypoints(&self) -> &BTreeMap<u16, CellCoord> {
         &self.waypoints
+    }
+
+    /// Current ordered TeamTypes collection.
+    pub fn team_types(&self) -> &[TeamType] {
+        &self.team_types
+    }
+
+    /// Begins a dialog-style edit using a deep clone of the complete collection.
+    ///
+    /// Changes are isolated until commit_team_types_edit is called. Dropping the
+    /// returned transaction is equivalent to cancelling the original dialog.
+    pub fn begin_team_types_edit(&self) -> TeamTypesEdit {
+        TeamTypesEdit::from_source(&self.team_types)
+    }
+
+    /// Replaces the entire TeamTypes collection with the accepted staged copy.
+    ///
+    /// This mirrors MainForm's accepted TeamTypesDialog path. Dirty-state
+    /// ownership belongs to the future application/plugin host, not MapDocument.
+    pub fn commit_team_types_edit(&mut self, edit: TeamTypesEdit) {
+        self.team_types = edit.into_staged();
     }
 }
 
@@ -213,5 +241,50 @@ mod tests {
             Err(MapDocumentError::DuplicateWaypoint(3))
         );
         assert_eq!(map.waypoint(3), Some(coordinate));
+    }
+
+    #[test]
+    fn team_type_edit_commit_replaces_the_entire_collection() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut initial = TeamType::default();
+        initial.name = Some("OLD".to_owned());
+        map.team_types = vec![initial];
+
+        let mut edit = map.begin_team_types_edit();
+        edit.team_types_mut().clear();
+        let mut replacement = TeamType::default();
+        replacement.name = Some("NEW".to_owned());
+        edit.team_types_mut().push(replacement);
+        map.commit_team_types_edit(edit);
+
+        assert_eq!(map.team_types().len(), 1);
+        assert_eq!(map.team_types()[0].name.as_deref(), Some("NEW"));
+    }
+
+    #[test]
+    fn cancelling_team_type_edit_preserves_original_collection_and_nested_data() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut original = TeamType::default();
+        original.name = Some("ALPHA".to_owned());
+        original.classes.push(TeamTypeClass {
+            techno_type: Some(TechnoTypeRef {
+                kind: TechnoTypeKind::Unit,
+                id: 3,
+                name: "1TNK".to_owned(),
+            }),
+            count: 2,
+        });
+        map.team_types.push(original);
+
+        {
+            let mut edit = map.begin_team_types_edit();
+            edit.team_types_mut()[0].name = Some("BETA".to_owned());
+            edit.team_types_mut()[0].classes[0].count = 9;
+        }
+
+        assert_eq!(map.team_types()[0].name.as_deref(), Some("ALPHA"));
+        assert_eq!(map.team_types()[0].classes[0].count, 2);
     }
 }
