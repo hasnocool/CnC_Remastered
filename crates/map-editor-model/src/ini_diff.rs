@@ -4,7 +4,7 @@
 //! though INI section/key collections themselves are case-insensitive.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-#[repr(u8)]
+#[repr(i32)]
 pub enum IniDiffType {
     #[default]
     None = 0,
@@ -159,13 +159,13 @@ impl IniDiff {
     pub fn contains(&self, section: &str) -> bool {
         self.sections
             .iter()
-            .any(|entry| entry.section.eq_ignore_ascii_case(section))
+            .any(|entry| entry.section == section)
     }
 
     pub fn get(&self, section: &str) -> Option<&IniSectionDiff> {
         self.sections
             .iter()
-            .find(|entry| entry.section.eq_ignore_ascii_case(section))
+            .find(|entry| entry.section == section)
             .map(|entry| &entry.diff)
     }
 
@@ -207,11 +207,11 @@ mod tests {
 
     #[test]
     fn diff_type_preserves_source_flag_values_and_composite() {
-        assert_eq!(IniDiffType::None as u8, 0);
-        assert_eq!(IniDiffType::Added as u8, 1);
-        assert_eq!(IniDiffType::Removed as u8, 2);
-        assert_eq!(IniDiffType::Updated as u8, 4);
-        assert_eq!(IniDiffType::AddedOrUpdated as u8, 5);
+        assert_eq!(IniDiffType::None as i32, 0);
+        assert_eq!(IniDiffType::Added as i32, 1);
+        assert_eq!(IniDiffType::Removed as i32, 2);
+        assert_eq!(IniDiffType::Updated as i32, 4);
+        assert_eq!(IniDiffType::AddedOrUpdated as i32, 5);
     }
 
     #[test]
@@ -234,10 +234,10 @@ mod tests {
         let right = document("[New]\nB=2\n");
         let diff = IniDiff::new(&left, &right);
         assert_eq!(diff.sections().len(), 2);
-        assert_eq!(diff.get("OLD").unwrap().diff_type(), IniDiffType::Removed);
-        assert_eq!(diff.get("new").unwrap().diff_type(), IniDiffType::Added);
-        assert_eq!(diff.get("old").unwrap().get("A"), IniDiffType::Removed);
-        assert_eq!(diff.get("NEW").unwrap().get("B"), IniDiffType::Added);
+        assert_eq!(diff.get("Old").unwrap().diff_type(), IniDiffType::Removed);
+        assert_eq!(diff.get("New").unwrap().diff_type(), IniDiffType::Added);
+        assert_eq!(diff.get("Old").unwrap().get("A"), IniDiffType::Removed);
+        assert_eq!(diff.get("New").unwrap().get("B"), IniDiffType::Added);
     }
 
     #[test]
@@ -263,6 +263,17 @@ mod tests {
         let section = IniDiff::new(&left, &right).get("Basic").unwrap();
         assert_eq!(section.get("Name"), IniDiffType::Removed);
         assert_eq!(section.get("name"), IniDiffType::Added);
+    }
+
+    #[test]
+    fn section_lookup_is_case_sensitive_after_source_todictionary_rebuild() {
+        let left = document("[Basic]\\nA=1\\n");
+        let right = document("[Basic]\\nA=2\\n");
+        let diff = IniDiff::new(&left, &right);
+        assert!(diff.contains("Basic"));
+        assert!(!diff.contains("basic"));
+        assert!(diff.get("Basic").is_some());
+        assert!(diff.get("basic").is_none());
     }
 
     #[test]
