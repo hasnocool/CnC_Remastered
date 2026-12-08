@@ -870,6 +870,27 @@ mod tests {
     }
 
     #[test]
+    fn red_alert_load_preserves_unmodeled_sections_and_uses_trigs_name() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let source = IniDocument::parse(
+            "[Basic]\\nName=RedAlert\\n\\n[TeamTypes]\\n\\n[Trigs]\\n\\n[Triggers]\\nLegacy=Preserve\\n\\n[ThirdParty]\\nPayload=KeepMe\\n",
+        );
+        map.load_team_and_trigger_sections(&source, &[], &[], &[], &[], &[]).unwrap();
+        assert_eq!(
+            map.preserved_ini_sections().iter().map(IniSection::name).collect::<Vec<_>>(),
+            vec!["Basic", "Triggers", "ThirdParty"],
+        );
+
+        let mut output = IniDocument::new();
+        map.save_team_and_trigger_sections(&mut output, &[], &[], &[], &[]).unwrap();
+        assert!(output.section("Trigs").is_some());
+        assert!(output.section("Triggers").is_some());
+        assert_eq!(output.section("Triggers").unwrap().get("Legacy"), Some("Preserve"));
+        assert_eq!(output.section("ThirdParty").unwrap().get("Payload"), Some("KeepMe"));
+    }
+
+    #[test]
     fn red_alert_section_load_resolves_cross_section_indexes_in_source_order() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
