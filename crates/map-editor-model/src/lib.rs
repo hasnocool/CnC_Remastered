@@ -205,6 +205,32 @@ impl MapDocument {
         self.team_types = edit.into_staged();
     }
 
+    /// Decodes a TeamTypes INI section using the selected game's record schema.
+    pub fn decode_team_types_section(
+        &self,
+        section: &IniSection,
+        houses: &[HouseTypeRef],
+        techno_types: &[TechnoTypeRef],
+        team_mission_names: &[String],
+    ) -> Result<DecodedTeamTypes, TeamTypeDecodeError> {
+        self.decode_team_types(
+            &section.records(),
+            houses,
+            techno_types,
+            team_mission_names,
+        )
+    }
+
+    /// Builds the TeamTypes INI section with the selected game's wire schema.
+    pub fn encode_team_types_section(
+        &self,
+        team_mission_names: &[String],
+        triggers: &[Trigger],
+    ) -> Result<IniSection, TeamTypeEncodeError> {
+        let records = self.encode_team_types(team_mission_names, triggers)?;
+        Ok(IniSection::from_records("TeamTypes", records))
+    }
+
     /// Decodes TeamTypes records using this document's variant-specific schema.
     ///
     /// RA mission and trigger catalogs must be supplied in source order. The
@@ -246,6 +272,41 @@ impl MapDocument {
                 encode_red_alert_team_types(&self.team_types, team_mission_names, triggers)
             }
         }
+    }
+
+    /// Decodes the variant-specific trigger INI section. RA uses the pinned
+    /// legacy union-fix identifier sets; TD uses the compact [Triggers] reader.
+    pub fn decode_triggers_section(
+        &self,
+        section: &IniSection,
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> Result<DecodedTriggers, TriggerDecodeError> {
+        self.decode_triggers_source_compatible(
+            &section.records(),
+            houses,
+            event_types,
+            action_types,
+        )
+    }
+
+    /// Builds the correct variant-specific trigger section name and records:
+    /// TD [Triggers], RA [Trigs].
+    pub fn encode_triggers_section(
+        &self,
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> IniSection {
+        let name = match self.variant {
+            GameVariant::TiberianDawn => "Triggers",
+            GameVariant::RedAlert => "Trigs",
+        };
+        IniSection::from_records(
+            name,
+            self.encode_triggers(houses, event_types, action_types),
+        )
     }
 
     /// Decodes trigger records using this document's variant-specific schema.
