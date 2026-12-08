@@ -484,6 +484,8 @@ mod tests {
         let mut ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
         let mut trigger = Trigger::default();
         trigger.name = Some("ALPHA".to_owned());
+        trigger.house = Some("GoodGuy".to_owned());
+        trigger.action1.team = Some("TEAM".to_owned());
         td.add_trigger(trigger.clone());
         ra.add_trigger(trigger);
 
