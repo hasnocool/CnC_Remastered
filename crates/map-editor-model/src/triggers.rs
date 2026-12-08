@@ -38,6 +38,10 @@ pub struct TriggerEvent {
     pub data: i64,
 }
 
+impl TriggerEvent {
+    pub const NONE: &'static str = "None";
+}
+
 impl Default for TriggerEvent {
     fn default() -> Self {
         Self {
@@ -55,6 +59,10 @@ pub struct TriggerAction {
     pub trigger: Option<String>,
     pub team: Option<String>,
     pub data: i64,
+}
+
+impl TriggerAction {
+    pub const NONE: &'static str = "None";
 }
 
 impl Default for TriggerAction {
@@ -79,6 +87,10 @@ pub struct Trigger {
     pub event2: TriggerEvent,
     pub action1: TriggerAction,
     pub action2: TriggerAction,
+}
+
+impl Trigger {
+    pub const NONE: &'static str = "None";
 }
 
 impl Default for Trigger {
