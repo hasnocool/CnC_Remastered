@@ -14,6 +14,7 @@ pub struct IniConversionContext {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum IniConversionError {
     Format(String),
+    MissingKey(String),
     Unsupported(String),
     Other(String),
 }
@@ -21,7 +22,7 @@ pub enum IniConversionError {
 impl fmt::Display for IniConversionError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Format(s) | Self::Unsupported(s) | Self::Other(s) => f.write_str(s),
+            Self::Format(s) | Self::MissingKey(s) | Self::Unsupported(s) | Self::Other(s) => f.write_str(s),
         }
     }
 }
