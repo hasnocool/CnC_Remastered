@@ -23,11 +23,11 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1077 |
-| Partially reviewed | 111 |
-| Header reviewed | 27 |
-| Body reviewed | 81 |
-| Resource reviewed | 19 |
+| Inventory only | 1073 |
+| Partially reviewed | 109 |
+| Header reviewed | 29 |
+| Body reviewed | 83 |
+| Resource reviewed | 21 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
@@ -80,12 +80,12 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.Designer.cs` — Header reviewed (control fields, event hooks, and resource lookup; full layout audit pending)
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.cs` — Partially reviewed (code-behind method bodies and MainForm callback path inspected; UI/Steam integration tests pending)
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.resx` — Resource reviewed (five XML data entries; label5.Text lookup traced to generated designer)
-- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.resx` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/TriggersDialog.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/TriggersDialog.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Dialogs/TriggersDialog.resx` — Inventory only
+- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.Designer.cs` — Header reviewed (complete team/mission control tree, virtual-grid configuration, event hookups and disposal inspected; see MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md)
+- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.cs` — Body reviewed (staged team clones, variant controls, name validation, virtual class/mission grids and row commit/cancel paths inspected; see MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md)
+- `CnCTDRAMapEditor/Dialogs/TeamTypesDialog.resx` — Resource reviewed (four headers, zero data entries, five typed metadata entries; see MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md)
+- `CnCTDRAMapEditor/Dialogs/TriggersDialog.Designer.cs` — Header reviewed (complete trigger control tree, variant event/action controls, event hookups and disposal inspected; see MAP_EDITOR/Dialogs/TriggersDialog.cs.md)
+- `CnCTDRAMapEditor/Dialogs/TriggersDialog.cs` — Body reviewed (staged trigger clones, variant schemas, dynamic event/action value editors and bindings inspected; see MAP_EDITOR/Dialogs/TriggersDialog.cs.md)
+- `CnCTDRAMapEditor/Dialogs/TriggersDialog.resx` — Resource reviewed (four headers, zero data entries, one typed tray-location metadata entry; see MAP_EDITOR/Dialogs/TriggersDialog.cs.md)
 - `CnCTDRAMapEditor/Event/RenderEventArgs.cs` — Inventory only
 - `CnCTDRAMapEditor/Event/UndoRedoEventArgs.cs` — Inventory only
 - `CnCTDRAMapEditor/Globals.cs` — Inventory only

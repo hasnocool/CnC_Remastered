@@ -233,3 +233,12 @@ All three code-behind files are Body reviewed; all three designers are Header re
 ## Map setup dialogs — 6U-B-C
 
 See Dialogs/MapSettingsDialog.cs.md for tree/panel, House.Enabled and Win32 checkbox behavior; see Dialogs/NewMapDialog.cs.md for TD/RA theater selection. NewMapDialog's selection state is implemented in map-editor-model/src/new_map.rs. The frontend and MainForm plugin lifecycle remain unported.
+
+
+## Team and trigger scenario editing
+
+- [TeamTypesDialog](Dialogs/TeamTypesDialog.cs.md) — staged team clones, virtual composition/mission grids, variant controls, designer and ResX.
+- [TriggersDialog](Dialogs/TriggersDialog.cs.md) — TD/RA event/action editor, payload-specific selectors, designer and ResX.
+- [Team/trigger transaction comparison](Dialogs/Team-Trigger-Dialog-Comparison.md) — MainForm OK/Cancel behavior, collection replacement ordering, name comparison and Rust gaps.
+
+These are source reviews only. Rust team/trigger models, transaction integration, serializer round trips and runtime UI validation remain open.

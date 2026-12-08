@@ -289,3 +289,25 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 - cargo, rustc and rustfmt are absent. Tests are authored but not executed; formatting, compilation, Clippy, GUI tests and retail validation are not claimed.
 
 Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and MainForm callers; compare transaction/commit semantics with Rust records and port a bounded model slice where source behavior is fully established.
+
+
+## Tranche 6U-B-D — TeamTypesDialog and TriggersDialog (completed)
+
+- Run-start main refreshed to f8821cbcb45dffc71220b122f4bb5474a8bceb54; commit tree 63f90b8e2d60bd4c1eff575f7b0fb32ee807930d; complete recursive target tree 577 entries, truncated=false. Pinned upstream f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae; recursive upstream tree 1,375 entries, truncated=false.
+- Re-fetched inventory, cross-reference, roadmap, indexes, complete dialog code-behind/designers/ResX, TeamType.cs, Trigger.cs, IGamePlugin.cs and MainForm.cs. Six dialog blobs match the pinned upstream recursive tree.
+- Read complete TeamTypesDialog.cs (505 lines), TriggersDialog.cs (511), both designers (713 and 687), and both ResX files after stripping XML comments. TeamType.cs and Trigger.cs were cross-checked; their inventory rows were already Body reviewed.
+- TeamTypesDialog stages cloned TeamType graphs. Scalar bindings target clones; virtual class/mission grids use mock rows and RowValidated/CancelRowEdit/Delete handlers. TD hides trigger/waypoint/learning/mercenary controls; RA hides learning/mercenary. Name limits: TD 8, RA 23. Class counts clamp to byte 0..255; mission arguments parse Int32 or become zero. MainForm replaces Map.TeamTypes only after OK.
+- TriggersDialog stages deep-cloned triggers. TD has one event/action and Action1.Team; RA has EventControl and two event/action pairs, with payload selectors for teams, houses, buildings, units, infantry, aircraft, triggers, waypoints and enum-backed media/weapon values. Name limits: TD 4, RA 23. RA Text Trigger action is constrained to 1..209.
+- MainForm caller: TeamTypes OK clears and repopulates the map list with clones. Triggers OK computes old/new/same sets by exact Name joins; same-name replacement adds the new clone before removing the old object, raising ObservableCollection notifications in that order. Cancel leaves live collections unchanged. Dirty is set after OK. The join is case-sensitive despite Trigger.Equals(string) being case-insensitive.
+- TeamTypes ResX: four headers, no data, five metadata entries (four Boolean UserAddedColumn=True and one Point tray location 17,17). Triggers ResX: four headers, no data, one Point tray location 17,17. Comment examples are not payloads. Designer trees, event hookups and component disposal inspected.
+- Advanced six inventory rows: two code-behind Partially reviewed to Body reviewed; two designers Inventory only to Header reviewed; two ResX Inventory only to Resource reviewed. TeamType.cs and Trigger.cs remain Body reviewed. Recomputed from all 1,331 rows: Inventory only 1073; Partially reviewed 109; Header reviewed 29; Body reviewed 83; Resource reviewed 21; Legacy Reviewed 16; Rust-mapped 0; Tested 0; Complete 0.
+- No Rust source changed. map-editor-model has no typed team/trigger records, staged edit transaction or variant trigger schema. Cargo/rustc/rustfmt and runtime validation were not executed; no tests are claimed.
+- Port requirements: preserve nested clone isolation and order; model byte counts and signed 32-bit mission arguments; retain variant-specific trigger payloads and unknown codes; stage until OK; specify case-sensitive host diff and add-before-remove notifications. Empty catalogs can trigger First() failures, name-generator exhaustion is not rejected, and trigger action selectors use original-map snapshots; these are source risks, not reproduced failures.
+
+## Next priority — 6U-B-E
+
+1. Refresh both trees and all documentation inputs.
+2. Audit ErrorMessageBox and InviteMessageBox code-behind, designers, ResX and callers; resolve ShowInviteWarning and clipboard/error display behavior.
+3. Compare TeamTypes/Triggers UI fields with TD six-field and RA 18-token serializers using source fixtures; do not infer serializer parity from controls.
+4. Continue remaining dialogs, controls, model records, Steamworks/native bindings, project/build files and shared libraries.
+5. Start Rust typed scenario records only after field widths, variant semantics, mutation transactions and serializer round trips are specified.

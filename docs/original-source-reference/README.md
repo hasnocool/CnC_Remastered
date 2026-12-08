@@ -56,3 +56,8 @@ The first settings-control family is documented per source family: [BasicSetting
 ## Map editor dialog tranche 6U-B-C
 
 MapSettingsDialog and NewMapDialog source audits are in MAP_EDITOR/Dialogs/MapSettingsDialog.cs.md and MAP_EDITOR/Dialogs/NewMapDialog.cs.md. NewMapDialog selection state is implemented in map-editor-model/src/new_map.rs; UI and host lifecycle remain open.
+
+
+## Team and trigger editor dialogs — 6U-B-D
+
+The TeamTypesDialog and TriggersDialog code-behind, generated designers, resource XML and MainForm commit paths are audited in [TeamTypesDialog](MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md), [TriggersDialog](MAP_EDITOR/Dialogs/TriggersDialog.cs.md), and [transaction comparison](MAP_EDITOR/Dialogs/Team-Trigger-Dialog-Comparison.md). Code-behind is Body reviewed, designers Header reviewed and ResX Resource reviewed. No Rust team/trigger mapping or executed parity test is claimed.

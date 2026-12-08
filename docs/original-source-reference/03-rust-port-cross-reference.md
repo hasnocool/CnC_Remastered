@@ -323,3 +323,15 @@ All three ResX files are the same blob and contain zero actual data/metadata/ass
 ## New-map selection model
 
 CnCTDRAMapEditor/Dialogs/NewMapDialog.cs selection semantics map to crates/map-editor-model/src/new_map.rs. NewMapSelection preserves the TD default, three ordered radio slots, exact TD/RA labels, slot retention across variant changes, and the no-selection/null state. Four tests are authored but not executed. The frontend and MainForm post-accept plugin/asset lifecycle remain unported. MapSettingsDialog has no Rust UI mapping; its tree, tracker bindings and native Win32 checkbox behavior remain frontend work.
+
+
+## Team and trigger dialog/model mapping — 6U-B-D
+
+| Original source | Responsibility established from pinned source | Current Rust location / status |
+|---|---|---|
+| CnCTDRAMapEditor/Dialogs/TeamTypesDialog.cs and designer | Staged team clone editor for metadata, techno composition and ordered missions; TD/RA controls differ. MainForm replaces TeamTypes only after OK. | No TeamType, TeamTypeClass, TeamTypeMission model or editor dialog in map-editor-model. |
+| CnCTDRAMapEditor/Dialogs/TriggersDialog.cs and designer | Staged trigger editor with TD single event/action and RA two event/action pairs plus payload-specific selectors. MainForm applies a name-keyed collection diff after OK. | No Trigger, TriggerEvent, TriggerAction model or trigger editor in map-editor-model. |
+| CnCTDRAMapEditor/Model/TeamType.cs | Team flags, house, origin/trigger, byte-sized limits, ordered class and mission lists; nested rows deep-cloned, HouseType shared. | Not mapped. |
+| CnCTDRAMapEditor/Model/Trigger.cs | Persistence/event-control enums, two event/action records, None defaults and deep nested clone. | Not mapped. |
+
+The existing new_map.rs covers only NewMapDialog selection semantics. See [TeamTypesDialog](MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md), [TriggersDialog](MAP_EDITOR/Dialogs/TriggersDialog.cs.md), and [transaction comparison](MAP_EDITOR/Dialogs/Team-Trigger-Dialog-Comparison.md).
