@@ -23,6 +23,7 @@ pub use trigger_codec::{
 pub use team_type_decode::{
     decode_red_alert_team_types, decode_tiberian_dawn_team_types, DecodedTeamTypes,
     TeamTypeDecodeDiagnostic, TeamTypeDecodeDiagnosticCode, TeamTypeDecodeError,
+    resolve_red_alert_team_type_trigger_references,
     MAX_TEAM_CLASSES, MAX_TEAM_MISSIONS,
 };
 pub use team_type_codec::{
@@ -213,7 +214,6 @@ impl MapDocument {
         houses: &[HouseTypeRef],
         techno_types: &[TechnoTypeRef],
         team_mission_names: &[String],
-        triggers: &[Trigger],
     ) -> Result<DecodedTeamTypes, TeamTypeDecodeError> {
         match self.variant {
             GameVariant::TiberianDawn => {
@@ -224,7 +224,6 @@ impl MapDocument {
                 houses,
                 techno_types,
                 team_mission_names,
-                triggers,
             ),
         }
     }
@@ -317,6 +316,20 @@ impl MapDocument {
                 action_types,
             ),
         }
+    }
+
+    /// Resolves numeric RA TeamType.Trigger references after trigger records load.
+    /// TD stores no TeamType trigger index in its schema and is left unchanged.
+    pub fn resolve_team_type_trigger_references(
+        &mut self,
+    ) -> Result<(), TeamTypeDecodeError> {
+        if self.variant == GameVariant::RedAlert {
+            resolve_red_alert_team_type_trigger_references(
+                &mut self.team_types,
+                &self.triggers,
+            )?;
+        }
+        Ok(())
     }
 
     /// Current ordered trigger collection.
