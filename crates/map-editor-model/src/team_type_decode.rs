@@ -61,23 +61,18 @@ pub fn decode_tiberian_dawn_team_types(
     for (record_index, (name, value)) in records.iter().enumerate() {
         let tokens = value.split(',').collect::<Vec<_>>();
         let mut cursor = 0_usize;
-        let mut next = || {
-            let token = tokens.get(cursor).copied();
-            cursor += usize::from(token.is_some());
-            token
-        };
 
-        let Some(house_name) = next() else { continue };
-        let Some(round_about) = next() else { continue };
-        let Some(learning) = next() else { continue };
-        let Some(suicide) = next() else { continue };
-        let Some(autocreate) = next() else { continue };
-        let Some(mercenary) = next() else { continue };
-        let Some(recruit_priority) = next() else { continue };
-        let Some(max_allowed) = next() else { continue };
-        let Some(init_num) = next() else { continue };
-        let Some(fear) = next() else { continue };
-        let Some(class_count) = next() else { continue };
+        let Some(house_name) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(round_about) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(learning) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(suicide) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(autocreate) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(mercenary) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(recruit_priority) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(max_allowed) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(init_num) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(fear) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(class_count) = next_token(&tokens, &mut cursor) else { continue };
 
         let house = houses
             .iter()
@@ -100,7 +95,7 @@ pub fn decode_tiberian_dawn_team_types(
 
         let class_count = parse_i32(class_count, record_index, cursor - 1)?;
         for item_index in 0..class_count.min(MAX_TEAM_CLASSES as i32).max(0) as usize {
-            let Some(class_token) = next() else { break };
+            let Some(class_token) = next_token(&tokens, &mut cursor) else { break };
             let parts = class_token.split(':').collect::<Vec<_>>();
             if parts.len() != 2 {
                 diagnostics.push(TeamTypeDecodeDiagnostic {
@@ -127,11 +122,11 @@ pub fn decode_tiberian_dawn_team_types(
             }
         }
 
-        let Some(mission_count) = next() else { continue };
+        let Some(mission_count) = next_token(&tokens, &mut cursor) else { continue };
         let mission_count = parse_i32(mission_count, record_index, cursor - 1)?;
         let mut truncated = false;
         for item_index in 0..mission_count.min(MAX_TEAM_MISSIONS as i32).max(0) as usize {
-            let Some(mission_token) = next() else {
+            let Some(mission_token) = next_token(&tokens, &mut cursor) else {
                 truncated = true;
                 break;
             };
@@ -154,10 +149,10 @@ pub fn decode_tiberian_dawn_team_types(
             continue;
         }
 
-        if let Some(value) = next() {
+        if let Some(value) = next_token(&tokens, &mut cursor) {
             team.is_reinforcable = parse_i32(value, record_index, cursor - 1)? != 0;
         }
-        if let Some(value) = next() {
+        if let Some(value) = next_token(&tokens, &mut cursor) {
             team.is_prebuilt = parse_i32(value, record_index, cursor - 1)? != 0;
         }
 
@@ -186,20 +181,15 @@ pub fn decode_red_alert_team_types(
     for (record_index, (name, value)) in records.iter().enumerate() {
         let tokens = value.split(',').collect::<Vec<_>>();
         let mut cursor = 0_usize;
-        let mut next = || {
-            let token = tokens.get(cursor).copied();
-            cursor += usize::from(token.is_some());
-            token
-        };
 
-        let Some(house_id) = next() else { continue };
-        let Some(flags) = next() else { continue };
-        let Some(recruit_priority) = next() else { continue };
-        let Some(init_num) = next() else { continue };
-        let Some(max_allowed) = next() else { continue };
-        let Some(origin) = next() else { continue };
-        let Some(trigger_index) = next() else { continue };
-        let Some(class_count) = next() else { continue };
+        let Some(house_id) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(flags) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(recruit_priority) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(init_num) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(max_allowed) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(origin) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(trigger_index) = next_token(&tokens, &mut cursor) else { continue };
+        let Some(class_count) = next_token(&tokens, &mut cursor) else { continue };
 
         let house_id = parse_i8(house_id, record_index, cursor - 8)?;
         let flags = parse_i32(flags, record_index, cursor - 7)?;
@@ -221,7 +211,7 @@ pub fn decode_red_alert_team_types(
 
         let class_count = parse_i32(class_count, record_index, cursor - 1)?;
         for item_index in 0..class_count.min(MAX_TEAM_CLASSES as i32).max(0) as usize {
-            let Some(class_token) = next() else { break };
+            let Some(class_token) = next_token(&tokens, &mut cursor) else { break };
             let parts = class_token.split(':').collect::<Vec<_>>();
             if parts.len() != 2 {
                 diagnostics.push(TeamTypeDecodeDiagnostic {
@@ -248,11 +238,11 @@ pub fn decode_red_alert_team_types(
             }
         }
 
-        let Some(mission_count) = next() else { continue };
+        let Some(mission_count) = next_token(&tokens, &mut cursor) else { continue };
         let mission_count = parse_i32(mission_count, record_index, cursor - 1)?;
         let mut truncated = false;
         for item_index in 0..mission_count.min(MAX_TEAM_MISSIONS as i32).max(0) as usize {
-            let Some(mission_token) = next() else {
+            let Some(mission_token) = next_token(&tokens, &mut cursor) else {
                 truncated = true;
                 break;
             };
@@ -300,6 +290,12 @@ pub fn decode_red_alert_team_types(
         team_types,
         diagnostics,
     })
+}
+
+fn next_token<'a>(tokens: &'a [&'a str], cursor: &mut usize) -> Option<&'a str> {
+    let token = tokens.get(*cursor).copied();
+    *cursor += usize::from(token.is_some());
+    token
 }
 
 fn find_techno_type<'a>(
