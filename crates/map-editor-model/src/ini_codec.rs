@@ -87,7 +87,7 @@ impl IniSection {
     pub fn to_ini_string_with_newline(&self, newline: &str) -> String {
         self.entries
             .iter()
-            .map(|entry| format!("{}={} ", entry.key, entry.value).trim_end().to_owned())
+            .map(|entry| format!("{}={}", entry.key, entry.value))
             .collect::<Vec<_>>()
             .join(newline)
     }
@@ -155,20 +155,20 @@ impl IniDocument {
 
     /// Adds a named section or returns the existing case-insensitive section.
     /// Duplicate section headers therefore merge into the first section.
-    pub fn add_section(&mut self, name: impl Into<String>) -> IniSectionHandle<'_> {
+    pub fn add_section(&mut self, name: impl Into<String>) -> &mut IniSection {
         let name = name.into();
-        let index = self
+        let index = match self
             .sections
             .iter()
             .position(|section| section.name.eq_ignore_ascii_case(&name))
-            .unwrap_or_else(|| {
+        {
+            Some(index) => index,
+            None => {
                 self.sections.push(IniSection::new(name));
                 self.sections.len() - 1
-            });
-        IniSectionHandle {
-            index,
-            section: &mut self.sections[index],
-        }
+            }
+        };
+        &mut self.sections[index]
     }
 
     /// Adds an existing section only if its name is not already present.
@@ -226,13 +226,6 @@ impl IniDocument {
             .collect::<Vec<_>>();
         format!("{}{newline}", sections.join(&separator))
     }
-}
-
-/// A short-lived mutable handle returned by add_section. The index is exposed
-/// for callers that need stable access after subsequent document operations.
-pub struct IniSectionHandle<'a> {
-    pub index: usize,
-    pub section: &'a mut IniSection,
 }
 
 fn parse_section_header(line: &str) -> Option<&str> {
@@ -298,8 +291,8 @@ mod tests {
     #[test]
     fn section_add_extract_and_remove_are_case_insensitive() {
         let mut document = IniDocument::new();
-        document.add_section("TeamTypes").section.set("ALPHA", "record");
-        document.add_section("teamtypes").section.set("BETA", "record");
+        document.add_section("TeamTypes").set("ALPHA", "record");
+        document.add_section("teamtypes").set("BETA", "record");
         assert_eq!(document.len(), 1);
         assert_eq!(document.section("TEAMTYPES").unwrap().len(), 2);
 
@@ -315,7 +308,7 @@ mod tests {
     #[test]
     fn serialization_preserves_order_empty_sections_and_final_newline() {
         let mut document = IniDocument::new();
-        document.add_section("Basic").section.set("Name", "Map");
+        document.add_section("Basic").set("Name", "Map");
         document.add_section("Empty");
         assert_eq!(
             document.to_ini_string_with_newline("\n"),
