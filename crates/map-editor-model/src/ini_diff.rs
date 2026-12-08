@@ -247,6 +247,15 @@ mod tests {
     }
 
     #[test]
+    fn changed_key_casing_is_a_remove_plus_add_like_the_source_dictionary() {
+        let left = document("[Basic]\nName=Map\n");
+        let right = document("[Basic]\nname=Map\n");
+        let section = IniDiff::new(&left, &right).get("Basic").unwrap();
+        assert_eq!(section.get("Name"), IniDiffType::Removed);
+        assert_eq!(section.get("name"), IniDiffType::Added);
+    }
+
+    #[test]
     fn diff_report_uses_source_prefixes_tabs_and_trailing_newlines() {
         let left = document("[Basic]\nOld=1\n");
         let right = document("[Basic]\nNew=2\n");
