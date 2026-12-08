@@ -36,6 +36,7 @@ pub use team_types::{
 pub use triggers::{
     Trigger, TriggerAction, TriggerCollectionChange, TriggerCollectionDelta, TriggerEvent,
     TriggerMultiStyleType, TriggerPersistantType, TriggersEdit,
+    clear_dangling_building_trigger_references,
 };
 pub use validation::{
     validate_team_types, validate_triggers, EditorRecordKind, EditorValidationCode,
@@ -343,6 +344,22 @@ impl MapDocument {
         notifications
     }
 
+    /// Commits a trigger edit while mirroring the source map's building-link
+    /// cleanup after every ObservableCollection-style mutation. The supplied
+    /// slice contains the current Building.Trigger properties in map order.
+    pub fn commit_triggers_edit_with_building_refs(
+        &mut self,
+        edit: TriggersEdit,
+        building_trigger_refs: &mut [String],
+    ) -> Vec<TriggerCollectionChange> {
+        let mut notifications = Vec::new();
+        self.commit_triggers_edit_with(edit, |change, current| {
+            clear_dangling_building_trigger_references(building_trigger_refs, current);
+            notifications.push(change.clone());
+        });
+        notifications
+    }
+
     /// Applies one collection change at a time and synchronously notifies the
     /// host after each mutation. The host receives the post-change collection
     /// snapshot and can mirror Map.Triggers_CollectionChanged, e.g. clearing
@@ -503,6 +520,40 @@ mod tests {
         assert_eq!(observed[1], (false, 1, vec![2]));
         assert_eq!(map.triggers().len(), 1);
         assert_eq!(map.triggers()[0].event1.data, 2);
+    }
+
+    #[test]
+    fn replacement_keeps_building_trigger_reference_through_add_before_remove() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut original = Trigger::default();
+        original.name = Some("ALPHA".to_owned());
+        original.event1.data = 1;
+        map.add_trigger(original);
+
+        let mut building_refs = vec!["ALPHA".to_owned()];
+        let mut edit = map.begin_triggers_edit();
+        edit.triggers_mut()[0].event1.data = 2;
+        let notifications = map.commit_triggers_edit_with_building_refs(edit, &mut building_refs);
+
+        assert_eq!(notifications.len(), 2);
+        assert_eq!(building_refs, vec!["ALPHA".to_owned()]);
+        assert_eq!(map.triggers()[0].event1.data, 2);
+    }
+
+    #[test]
+    fn deleting_trigger_clears_building_reference_to_none() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut original = Trigger::default();
+        original.name = Some("ALPHA".to_owned());
+        map.add_trigger(original);
+
+        let mut building_refs = vec!["ALPHA".to_owned()];
+        let mut edit = map.begin_triggers_edit();
+        edit.triggers_mut().clear();
+        map.commit_triggers_edit_with_building_refs(edit, &mut building_refs);
+        assert_eq!(building_refs, vec![Trigger::NONE.to_owned()]);
     }
 
     #[test]
