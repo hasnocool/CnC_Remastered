@@ -51,3 +51,8 @@ The MainForm designer, embedded resources and generated settings have been audit
 ## Scenario settings controls — 6U-B-A
 
 The first settings-control family is documented per source family: [BasicSettings](MAP_EDITOR/BasicSettings.md), [BriefingSettings](MAP_EDITOR/BriefingSettings.md) and [PlayerSettings](MAP_EDITOR/PlayerSettings.md). Each guide covers code-behind, generated designer and ResX separately. The three ResX files are identical and have no actual payload entries; XML examples in comments are not resources. These controls are source-reviewed only; no Rust UI parity or tests are claimed.
+
+
+## Map editor dialog tranche 6U-B-C
+
+MapSettingsDialog and NewMapDialog source audits are in MAP_EDITOR/Dialogs/MapSettingsDialog.cs.md and MAP_EDITOR/Dialogs/NewMapDialog.cs.md. NewMapDialog selection state is implemented in map-editor-model/src/new_map.rs; UI and host lifecycle remain open.

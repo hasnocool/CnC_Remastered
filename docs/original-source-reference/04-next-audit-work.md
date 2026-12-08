@@ -276,3 +276,16 @@ Inventory exact: 1,331 upstream paths. Statuses: Reviewed17, Partially reviewed1
 3. Parse actual ResX XML after removing comments; trace all resource-manager lookups.
 4. Then continue MapSettingsDialog and NewMapDialog as paired code/designer/resource families, followed by TeamTypesDialog and TriggersDialog.
 5. Trace ShowInviteWarning through the whole pinned tree and finish Steamworks callback/publish ownership.
+
+
+## Tranche 6U-B-C — MapSettingsDialog and NewMapDialog
+
+- Target main at run start: 529f39f54dd7cbd429e5562a55b34fe7f4e3fc51; tree 2f125694ebb811316a3ec319207231ebfea318b2. Complete target recursive tree: 576 entries, not truncated. Pinned upstream f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae; tree 04a18029c7f15ec50860ec4a01848904500d7f3c; upstream recursive tree: 1,375 entries, not truncated.
+- Audited full code-behind/designers: MapSettingsDialog.cs 48f35d3f51edc56c0226aaa6d11d4ce6157f1376, designer 1ff91b85c7c236e1b787c13e7c4af50c8a68c5d7; NewMapDialog.cs b433837270c2d1ba04d37b30b60083bbcd9d0904, designer 8c13b32a9be006cd82eaa789876538faf00b6ed9. Both ResX blobs are 1af7de150c99c12dd67a509fe57c10d63e4eeb04, four headers and no actual payload entries.
+- MapSettingsDialog builds BASIC/BRIEFING and per-house nodes, initializes checks from House.Enabled, dynamically replaces the right panel and writes AfterCheck to the corresponding tracker. Non-player checkbox glyphs are hidden via TVITEM/TVM_SETITEM. Source leaks HGlobal memory in HideCheckBox and does not dispose the SolidBrush in DrawNode; Rust must not reproduce these leaks.
+- NewMapDialog defaults to TD/slot 1. TD labels Desert/Temperate/Winter; RA labels Temperate/Snow/Interior. Variant changes relabel controls without resetting the selected slot. Getter returns selected label or null. MainForm caller blob 9ad747826f6641ef3075462ba259e7788d59559d shows OK-only flow: dispose old plugin, reset tile/texture managers, load variant team colors, construct TD/RA plugin, call New(theaterName), optionally set Author from Steam persona.
+- Implemented NewMapSelection and TheaterSlot in map-editor-model/src/new_map.rs with four unit tests authored. Only selection semantics are mapped; frontend and MainForm lifecycle are not.
+- Six inventory rows advanced: two code-behind Body reviewed, two designers Header reviewed, two ResX Resource reviewed. Totals: Inventory only 1,077; Partially reviewed 111; Header reviewed 27; Body reviewed 81; Resource reviewed 19; Legacy Reviewed 16; Rust-mapped/Tested/Complete 0.
+- cargo, rustc and rustfmt are absent. Tests are authored but not executed; formatting, compilation, Clippy, GUI tests and retail validation are not claimed.
+
+Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and MainForm callers; compare transaction/commit semantics with Rust records and port a bounded model slice where source behavior is fully established.

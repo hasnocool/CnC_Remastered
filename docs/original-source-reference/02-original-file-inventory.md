@@ -23,18 +23,18 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1081 |
-| Partially reviewed | 113 |
-| Header reviewed | 25 |
-| Body reviewed | 79 |
-| Resource reviewed | 17 |
+| Inventory only | 1077 |
+| Partially reviewed | 111 |
+| Header reviewed | 27 |
+| Body reviewed | 81 |
+| Resource reviewed | 19 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
 | Complete | 0 |
 | **Total** | **1331** |
 
-> Counts are recomputed from all 1,331 individual path rows. Tranche 6S-C-M completes declaration enumeration (TD216/216, RA401/401) and promotes both complete TemplateTypes source bodies to Body reviewed. Consumers, Rust mapping, tests and retail validation remain separate.
+> Recomputed from all 1,331 inventory rows. Documentation review, concrete Rust mapping and executed testing are separate states.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
@@ -71,12 +71,12 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Dialogs/InviteMessageBox.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
 - `CnCTDRAMapEditor/Dialogs/InviteMessageBox.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
 - `CnCTDRAMapEditor/Dialogs/InviteMessageBox.resx` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.resx` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/NewMapDialog.Designer.cs` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/NewMapDialog.cs` — Partially reviewed (principal behavior and declarations; full handler/designer audit pending)
-- `CnCTDRAMapEditor/Dialogs/NewMapDialog.resx` — Inventory only
+- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.Designer.cs` — Header reviewed (tree/panel layout, event wiring, modal buttons and disposal inspected)
+- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.cs` — Body reviewed (tree construction, panel selection, player enablement and native checkbox behavior inspected)
+- `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.resx` — Resource reviewed (four headers; no actual data, metadata or assembly entries)
+- `CnCTDRAMapEditor/Dialogs/NewMapDialog.Designer.cs` — Header reviewed (radio groups, defaults, event wiring, modal buttons and disposal inspected)
+- `CnCTDRAMapEditor/Dialogs/NewMapDialog.cs` — Body reviewed (variant setter, theater labels, selected-radio getter and handler inspected; selection model added)
+- `CnCTDRAMapEditor/Dialogs/NewMapDialog.resx` — Resource reviewed (four headers; no actual data, metadata or assembly entries)
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.Designer.cs` — Header reviewed (control fields, event hooks, and resource lookup; full layout audit pending)
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.cs` — Partially reviewed (code-behind method bodies and MainForm callback path inspected; UI/Steam integration tests pending)
 - `CnCTDRAMapEditor/Dialogs/SteamDialog.resx` — Resource reviewed (five XML data entries; label5.Text lookup traced to generated designer)

@@ -1,41 +1,9 @@
-# NewMapDialog.cs — editor UI source guide
+# NewMapDialog.cs — source audit
 
-> **Audit status: partially reviewed.** The pinned C# source has been inspected for its principal responsibilities, imports, type names, and method declaration lines. Designer-generated control definitions and complete method-by-method explanations remain separate work.
+Pinned upstream commit: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae. Code-behind blob b433837270c2d1ba04d37b30b60083bbcd9d0904; designer 8c13b32a9be006cd82eaa789876538faf00b6ed9; ResX 1af7de150c99c12dd67a509fe57c10d63e4eeb04.
 
-- Upstream: [CnCTDRAMapEditor/Dialogs/NewMapDialog.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Dialogs/NewMapDialog.cs)
-- Pinned commit: f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae
-- Source size: 2748 characters.
+The dialog defaults to Tiberian Dawn and theater radio slot 1. TD labels are Desert/Temperate/Winter; RA labels are Temperate/Snow/Interior. Changing game type rewrites the three labels but preserves the selected radio slot. TheaterName returns the selected label in slot order or null if no radio is selected. The game radio buttons share CheckedChanged. The designer is a 356×324 fixed centered dialog with two game radios, three theater radios, and OK/Cancel DialogResults. ResX contains four actual headers and no data, metadata or assembly entries after comments are excluded.
 
-## Plain-English purpose
+MainForm caller blob 9ad747826f6641ef3075462ba259e7788d59559d proceeds only on OK, then disposes the old plugin, resets tile/texture managers, loads variant team-color XML, constructs the TD/RA plugin and calls New(TheaterName); Steam persona is optionally copied to map Author.
 
-Collects game type and theatre choice for a new map. GameType changes the three theatre labels; TheaterName returns the selected label or null.
-
-## Imports and dependencies
-
-- MobiusEditor.Interface
-- System
-- System.Windows.Forms
-
-## Type declarations found
-
-- NewMapDialog
-
-## Method declaration lines found
-
-- private void UpdateGameType()
-- private void radioGameType_CheckedChanged(object sender, EventArgs e)
-
-## Important integration behavior
-
-The control uses WinForms data binding and game-specific branches; the model remains the source of truth, and event handlers can trigger map dirty-state changes.
-
-## Rust mapping
-No Rust implementation path is claimed here. Map UI behavior to a future editor frontend separately from game-format model semantics; verify serialization and undo/redo contracts before declaring parity.
-
-## Outstanding audit
-- [ ] Exact private fields, event handlers, method signatures, and all branches.
-- [ ] Designer controls and resource dependencies.
-- [ ] Complete user interaction sequence and cancellation/commit semantics.
-- [ ] Disposal, event unsubscription, timers, native/Steam resource lifetime.
-- [ ] TD/RA schema comparison and serialization mapping.
-- [ ] Rust module and behavioral-test evidence.
+Rust selection semantics are implemented in crates/map-editor-model/src/new_map.rs as NewMapSelection and TheaterSlot. Four tests are authored but not executed because cargo/rustc/rustfmt are unavailable. The portable frontend and MainForm host lifecycle remain unported.

@@ -318,3 +318,8 @@ See [MainForm designer guide](MAP_EDITOR/MainForm.Designer.cs.md), [MainForm res
 | `Controls/PlayerSettings.cs` + designer + ResX | PropertyTracker-backed House fields; TD hides RA-only properties; RA binds infantry/vessel/tech/IQ/player-control; AlliesMask is reconstructed from selected house-list indices. | No equivalent property-tracked panel. Add validated canonical house-order bitset editing and explicit transaction/dirty semantics. |
 
 All three ResX files are the same blob and contain zero actual data/metadata/assembly elements once XML comments are excluded. Do not treat schema examples inside comments as embedded assets. Guides: [BasicSettings](MAP_EDITOR/BasicSettings.md), [BriefingSettings](MAP_EDITOR/BriefingSettings.md), [PlayerSettings](MAP_EDITOR/PlayerSettings.md). No Rust mapping or test evidence is claimed.
+
+
+## New-map selection model
+
+CnCTDRAMapEditor/Dialogs/NewMapDialog.cs selection semantics map to crates/map-editor-model/src/new_map.rs. NewMapSelection preserves the TD default, three ordered radio slots, exact TD/RA labels, slot retention across variant changes, and the no-selection/null state. Four tests are authored but not executed. The frontend and MainForm post-accept plugin/asset lifecycle remain unported. MapSettingsDialog has no Rust UI mapping; its tree, tracker bindings and native Win32 checkbox behavior remain frontend work.

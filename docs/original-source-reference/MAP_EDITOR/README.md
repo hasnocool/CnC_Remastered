@@ -228,3 +228,8 @@ Next: finish paired dialog/control designer and ResX audits, then Steamworks/nat
 - [PlayerSettings](PlayerSettings.md): PropertyTracker-backed House settings and AlliesMask list-index semantics.
 
 All three code-behind files are Body reviewed; all three designers are Header reviewed; all three ResX files are Resource reviewed (four headers, zero actual payload elements each). No Rust UI mapping or runtime test is claimed.
+
+
+## Map setup dialogs — 6U-B-C
+
+See Dialogs/MapSettingsDialog.cs.md for tree/panel, House.Enabled and Win32 checkbox behavior; see Dialogs/NewMapDialog.cs.md for TD/RA theater selection. NewMapDialog's selection state is implemented in map-editor-model/src/new_map.rs. The frontend and MainForm plugin lifecycle remain unported.
