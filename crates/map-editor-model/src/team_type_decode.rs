@@ -212,7 +212,8 @@ pub fn decode_red_alert_team_types(
         };
 
         let class_count = parse_i32(class_count, record_index, cursor - 1)?;
-        for item_index in 0..class_count.min(MAX_TEAM_CLASSES as i32).max(0) as usize {
+        let class_items = class_count.max(0).min(MAX_TEAM_CLASSES as i32) as usize;
+        for item_index in 0..class_items {
             let Some(class_token) = next_token(&tokens, &mut cursor) else { break };
             let parts = class_token.split(':').collect::<Vec<_>>();
             if parts.len() != 2 {
@@ -243,7 +244,8 @@ pub fn decode_red_alert_team_types(
         let Some(mission_count) = next_token(&tokens, &mut cursor) else { continue };
         let mission_count = parse_i32(mission_count, record_index, cursor - 1)?;
         let mut truncated = false;
-        for item_index in 0..mission_count.min(MAX_TEAM_MISSIONS as i32).max(0) as usize {
+        let mission_items = mission_count.max(0).min(MAX_TEAM_MISSIONS as i32) as usize;
+        for item_index in 0..mission_items {
             let Some(mission_token) = next_token(&tokens, &mut cursor) else {
                 truncated = true;
                 break;
