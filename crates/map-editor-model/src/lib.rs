@@ -530,6 +530,37 @@ mod tests {
     }
 
     #[test]
+    fn map_document_selects_trigger_decoder_by_variant() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let houses = vec![HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        }];
+        let td_records = vec![(
+            "ALPHA".to_owned(),
+            "EVENT,ACTION,12,goodguy,TEAM,2".to_owned(),
+        )];
+        let ra_records = vec![(
+            "ALPHA".to_owned(),
+            "2,2,3,0,0,-1,12,0,-1,0,0,-1,-1,0,0,-1,-1,0".to_owned(),
+        )];
+        let events = vec!["EVENT".to_owned()];
+        let actions = vec!["ACTION".to_owned()];
+
+        let td_decoded = td
+            .decode_triggers(&td_records, &houses, &events, &actions, &[], &[], "TEXT")
+            .unwrap();
+        let ra_decoded = ra
+            .decode_triggers(&ra_records, &houses, &events, &actions, &[], &[], "TEXT")
+            .unwrap();
+        assert_eq!(td_decoded.triggers[0].event1.data, 12);
+        assert_eq!(ra_decoded.triggers[0].event1.data, 12);
+        assert_eq!(ra_decoded.triggers[0].event_control, TriggerMultiStyleType::Linked);
+    }
+
+    #[test]
     fn staged_team_and_trigger_edits_expose_variant_validation() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
