@@ -175,7 +175,6 @@ pub fn decode_red_alert_team_types(
     houses: &[HouseTypeRef],
     techno_types: &[TechnoTypeRef],
     team_mission_names: &[String],
-    triggers: &[Trigger],
 ) -> Result<DecodedTeamTypes, TeamTypeDecodeError> {
     let mut team_types = Vec::new();
     let mut diagnostics = Vec::new();
@@ -279,13 +278,7 @@ pub fn decode_red_alert_team_types(
             continue;
         }
 
-        // The source resolves TeamType.Trigger after the trigger collection loads.
-        let trigger_index = parse_i32(&team.trigger, record_index, 6)?;
-        team.trigger = usize::try_from(trigger_index)
-            .ok()
-            .and_then(|index| triggers.get(index))
-            .and_then(|trigger| trigger.name.clone())
-            .unwrap_or_else(|| "None".to_owned());
+        // Keep the numeric trigger index until the later post-load resolution pass.
 
         team_types.push(team);
     }
@@ -294,6 +287,23 @@ pub fn decode_red_alert_team_types(
         team_types,
         diagnostics,
     })
+}
+
+/// Resolves RA TeamType.Trigger numeric indexes after the trigger collection
+/// has been loaded, matching GamePlugin's post-section reference-resolution pass.
+pub fn resolve_red_alert_team_type_trigger_references(
+    team_types: &mut [TeamType],
+    triggers: &[Trigger],
+) -> Result<(), TeamTypeDecodeError> {
+    for (record_index, team) in team_types.iter_mut().enumerate() {
+        let trigger_index = parse_i32(&team.trigger, record_index, 6)?;
+        team.trigger = usize::try_from(trigger_index)
+            .ok()
+            .and_then(|index| triggers.get(index))
+            .and_then(|trigger| trigger.name.clone())
+            .unwrap_or_else(|| "None".to_owned());
+    }
+    Ok(())
 }
 
 fn next_token<'a>(tokens: &'a [&'a str], cursor: &mut usize) -> Option<&'a str> {
@@ -384,14 +394,16 @@ mod tests {
             &houses(),
             &techno(),
             &["Attack".to_owned()],
-            &triggers,
         )
         .unwrap();
         let team = &decoded.team_types[0];
         assert!(team.is_round_about && team.is_suicide && team.is_autocreate);
         assert!(team.is_prebuilt && team.is_reinforcable);
         assert_eq!(team.origin, 10);
-        assert_eq!(team.trigger, "TRIG1");
+        assert_eq!(team.trigger, "0");
+        let mut resolved = decoded.team_types.clone();
+        resolve_red_alert_team_type_trigger_references(&mut resolved, &triggers).unwrap();
+        assert_eq!(resolved[0].trigger, "TRIG1");
         assert_eq!(team.missions[0].mission.as_deref(), Some("Attack"));
     }
 
