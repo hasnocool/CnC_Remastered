@@ -97,7 +97,7 @@ impl Default for TeamType {
             is_reinforcable: false,
             is_prebuilt: false,
             origin: 0,
-            trigger: "None".to_owned(),
+            trigger: Self::NONE.to_owned(),
             classes: Vec::new(),
             missions: Vec::new(),
         }
@@ -105,6 +105,8 @@ impl Default for TeamType {
 }
 
 impl TeamType {
+    pub const NONE: &'static str = "None";
+
     /// Returns whether this record has the supplied name, ignoring ASCII case.
     ///
     /// The source dialog uses case-insensitive name equality for duplicate checks.
