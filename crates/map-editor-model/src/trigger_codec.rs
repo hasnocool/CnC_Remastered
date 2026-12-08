@@ -80,7 +80,7 @@ pub fn encode_red_alert_triggers(
                 .map_or(-1_i32, |house| i32::from(house.id));
 
             let tokens = [
-                (trigger.persistant_type as i32).to_string(),
+                trigger.persistant_type.raw().to_string(),
                 house_id.to_string(),
                 trigger.event_control.raw().to_string(),
                 action_control.raw().to_string(),
