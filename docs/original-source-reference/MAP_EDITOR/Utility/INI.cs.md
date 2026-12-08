@@ -35,7 +35,7 @@ INI.Parse(string) wraps and disposes a StringReader. Enumeration follows section
 
 INIDiffType is a flags enum: None=0, Added=1, Removed=2, Updated=4, AddedOrUpdated=5. INISectionDiff stores a key-to-diff-kind dictionary. Comparing two sections initially marks all left keys Removed, then removes identical right keys, marks differing common keys Updated, and marks right-only keys Added. Its final Type is Updated whenever any key difference remains; an empty difference is None. Its string output uses the helper prefix per key.
 
-INIDiff compares left/right section collections, records removed/changed/added sections, then filters None entries. Confirmed source inconsistency: its field starts as an OrdinalIgnoreCase Dictionary but the final LINQ ToDictionary assignment creates a new dictionary without passing that comparer. Later lookup can therefore become case-sensitive. This should be covered by a regression test before changing compatibility behavior.
+INIDiff compares left/right section collections, records removed/changed/added sections, then filters None entries. Confirmed source inconsistency: its field starts as an OrdinalIgnoreCase Dictionary but the final LINQ ToDictionary assignment creates a new dictionary without passing that comparer. Later lookup is therefore case-sensitive. The Rust mapping reproduces this behavior and has an authored regression test (not executed).
 
 ## Reflection codec
 
