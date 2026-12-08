@@ -222,6 +222,18 @@ mod tests {
     }
 
     #[test]
+    fn writers_preserve_unknown_enum_discriminants() {
+        let mut trigger = sample_trigger();
+        trigger.persistant_type = TriggerPersistantType::Other(77);
+        trigger.event_control = TriggerMultiStyleType::Other(-8);
+        let td = encode_tiberian_dawn_triggers(&[trigger.clone()]);
+        let ra = encode_red_alert_triggers(&[trigger], &[], &[], &[], &[]);
+        assert!(td[0].1.ends_with(",77"));
+        assert_eq!(ra[0].1.split(',').nth(0), Some("77"));
+        assert_eq!(ra[0].1.split(',').nth(2), Some("-8"));
+    }
+
+    #[test]
     fn ra_writer_uses_only_when_action_two_is_first_or_missing() {
         let mut trigger = sample_trigger();
         trigger.action2.action_type = Some("ACTION_A".to_owned());
