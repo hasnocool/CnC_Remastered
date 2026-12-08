@@ -210,6 +210,21 @@ impl IniDocument {
         true
     }
 
+    /// Adds a sequence of existing sections, skipping duplicate names like
+    /// INISectionCollection.AddRange.
+    pub fn insert_sections(
+        &mut self,
+        sections: impl IntoIterator<Item = IniSection>,
+    ) -> usize {
+        let mut inserted = 0;
+        for section in sections {
+            if self.insert_section(section) {
+                inserted += 1;
+            }
+        }
+        inserted
+    }
+
     pub fn remove_section(&mut self, name: &str) -> bool {
         let Some(index) = self
             .sections
@@ -337,6 +352,22 @@ mod tests {
         document.add_section("Trigs");
         assert!(document.remove_section("trigs"));
         assert!(!document.remove_section("TRIGS"));
+    }
+
+    #[test]
+    fn insert_sections_skips_duplicate_names_and_preserves_order() {
+        let mut document = IniDocument::new();
+        document.add_section("First");
+        let inserted = document.insert_sections(vec![
+            IniSection::new("Second"),
+            IniSection::new("first"),
+            IniSection::new("Third"),
+        ]);
+        assert_eq!(inserted, 2);
+        assert_eq!(
+            document.sections().map(IniSection::name).collect::<Vec<_>>(),
+            vec!["First", "Second", "Third"],
+        );
     }
 
     #[test]
