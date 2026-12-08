@@ -21,7 +21,7 @@ Unsupported values throw NotSupportedException. FileType is not a universal exte
 
 ## INI lexical and reflection rules
 
-The shared parser stores sections and keys in insertion-ordered, case-insensitive OrderedDictionary instances. Section headers use a bracket regex; comment lines beginning with # or ; are ignored; key/value parsing stops at the first semicolon. INISectionCollection.Extract removes a section from the source collection.
+The shared parser stores sections and keys in insertion-ordered, case-insensitive OrderedDictionary instances. Section headers use a bracket regex; comment lines beginning with # or ; are ignored; key/value parsing stops at the first semicolon. INISectionCollection.Extract removes a section from the source collection. The Rust `map-editor-model::ini_codec` now models these lexical and ordered-collection behaviors for the ASCII scenario identifier alphabet, including duplicate section merge, duplicate key overwrite-in-place, extraction/removal, empty-section preservation, and CRLF formatting. Exact .NET Unicode OrdinalIgnoreCase behavior remains open.
 
 ParseSection and WriteSection use reflection plus TypeDescriptor converters. Public writable properties are parsed, public readable properties are written, NonSerializedINIKey properties are excluded, and converters are selected from descriptors or the property type. ParseSection has a bool-only yes/no fallback when a converter throws FormatException. WriteSection emits value types and non-null reference types. MapContext supplies game/map context to converters.
 
@@ -193,3 +193,10 @@ The readers take ordered catalog slices from the plugin host and return records 
 ## Building.Trigger reference cleanup integration
 
 The trigger transaction now has `commit_triggers_edit_with_building_refs`, which mirrors the original ObservableCollection event path after each individual change. It applies `clear_dangling_building_trigger_references` to the host-supplied building-trigger property slice. The helper uses exact case-sensitive trigger-name matching and replaces non-empty references without a current trigger with `Trigger.None`. Because same-name replacement emits Added before Removed, a building reference remains valid throughout replacement. The Rust map model still does not own the full placed-building model; the application host supplies the live building properties.
+
+
+## Rust shared INI and section integration tranche
+
+The feature branch now includes `map-editor-model::ini_codec`. `IniDocument` and `IniSection` preserve insertion order, merge duplicate section headers case-insensitively, overwrite duplicate keys without moving or renaming the original key, ignore pre-section content and full-line comments, apply the source's first-semicolon value truncation, and serialize empty sections with the final newline and Windows CRLF default. `extract_section` and removal are available to the plugin host.
+
+`MapDocument` now has section-level TeamTypes and Triggers decode/encode entry points. TD uses `[TeamTypes]` and `[Triggers]`; RA uses `[TeamTypes]` and `[Trigs]`. These call the previously added variant-specific record codecs and use the source-compatible RA trigger union-fix set. This is not yet the full `INI.cs` port: TypeDescriptor/reflection ParseSection/WriteSection, INIDiff, converter context/culture behavior, and automatic preservation/reinsertion of unknown sections remain open. Six INI codec tests and a MapDocument section-name integration test are authored but not executed.
