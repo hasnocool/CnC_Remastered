@@ -7,6 +7,7 @@ use crate::{TeamType, Trigger};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TeamTypeEncodeError {
+    MissingName { team_index: usize },
     MissingHouse { team_index: usize },
     MissingTechnoType { team_index: usize, class_index: usize },
 }
@@ -21,6 +22,7 @@ pub fn encode_tiberian_dawn_team_types(
     let mut records = Vec::with_capacity(teams.len());
 
     for (team_index, team) in teams.iter().enumerate() {
+        let name = team.name.clone().ok_or(TeamTypeEncodeError::MissingName { team_index })?;
         let house = team
             .house
             .as_ref()
@@ -76,7 +78,7 @@ pub fn encode_tiberian_dawn_team_types(
         // The C# writer removes empty tokens before joining. This matters for
         // empty class/mission payload fields and is intentionally retained.
         records.push((
-            team.name.clone().unwrap_or_default(),
+            name,
             tokens
                 .into_iter()
                 .filter(|token| !token.is_empty())
@@ -263,6 +265,13 @@ mod tests {
     #[test]
     fn writers_reject_missing_catalog_references_instead_of_panicking() {
         let mut team = sample_team();
+        team.name = None;
+        assert_eq!(
+            encode_tiberian_dawn_team_types(&[team.clone()]),
+            Err(TeamTypeEncodeError::MissingName { team_index: 0 })
+        );
+
+        team.name = Some("ALPHA".to_owned());
         team.house = None;
         assert_eq!(
             encode_tiberian_dawn_team_types(&[team.clone()]),
