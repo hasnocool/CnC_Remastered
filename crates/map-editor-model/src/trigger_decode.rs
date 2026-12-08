@@ -36,6 +36,83 @@ pub struct DecodedTriggers {
     pub diagnostics: Vec<TriggerDecodeDiagnostic>,
 }
 
+/// RA event types whose legacy union payload is masked to one byte.
+pub const RA_LEGACY_EVENT_LOW_BYTE_TYPES: &[&str] = &[
+    "TEVENT_THIEVED",
+    "TEVENT_PLAYER_ENTERED",
+    "TEVENT_CROSS_HORIZONTAL",
+    "TEVENT_CROSS_VERTICAL",
+    "TEVENT_ENTERS_ZONE",
+    "TEVENT_HOUSE_DISCOVERED",
+    "TEVENT_BUILDINGS_DESTROYED",
+    "TEVENT_UNITS_DESTROYED",
+    "TEVENT_ALL_DESTROYED",
+    "TEVENT_LOW_POWER",
+    "TEVENT_BUILDING_EXISTS",
+    "TEVENT_BUILD",
+    "TEVENT_BUILD_UNIT",
+    "TEVENT_BUILD_INFANTRY",
+    "TEVENT_BUILD_AIRCRAFT",
+];
+
+/// RA action types whose legacy union payload is masked to one byte.
+pub const RA_LEGACY_ACTION_LOW_BYTE_TYPES: &[&str] = &[
+    "TACTION_1_SPECIAL",
+    "TACTION_FULL_SPECIAL",
+    "TACTION_FIRE_SALE",
+    "TACTION_WIN",
+    "TACTION_LOSE",
+    "TACTION_ALL_HUNT",
+    "TACTION_BEGIN_PRODUCTION",
+    "TACTION_AUTOCREATE",
+    "TACTION_BASE_BUILDING",
+    "TACTION_CREATE_TEAM",
+    "TACTION_DESTROY_TEAM",
+    "TACTION_REINFORCEMENTS",
+    "TACTION_FORCE_TRIGGER",
+    "TACTION_DESTROY_TRIGGER",
+    "TACTION_DZ",
+    "TACTION_REVEAL_SOME",
+    "TACTION_REVEAL_ZONE",
+    "TACTION_PLAY_MUSIC",
+    "TACTION_PLAY_MOVIE",
+    "TACTION_PLAY_SOUND",
+    "TACTION_PLAY_SPEECH",
+    "TACTION_PREFERRED_TARGET",
+];
+
+pub const RA_TEXT_TRIGGER_ACTION_TYPE: &str = "TACTION_TEXT_TRIGGER";
+
+/// RA reader with the exact legacy union-fix identifier sets from the pinned
+/// GamePlugin source. The supplied event/action catalogs still preserve the
+/// variant's source order for positional index resolution.
+pub fn decode_red_alert_triggers_source_compatible(
+    records: &[(String, String)],
+    houses: &[HouseTypeRef],
+    teams: &[TeamType],
+    event_types: &[String],
+    action_types: &[String],
+) -> Result<DecodedTriggers, TriggerDecodeError> {
+    let event_fix = RA_LEGACY_EVENT_LOW_BYTE_TYPES
+        .iter()
+        .map(|name| (*name).to_owned())
+        .collect::<Vec<_>>();
+    let action_fix = RA_LEGACY_ACTION_LOW_BYTE_TYPES
+        .iter()
+        .map(|name| (*name).to_owned())
+        .collect::<Vec<_>>();
+    decode_red_alert_triggers(
+        records,
+        houses,
+        teams,
+        event_types,
+        action_types,
+        &event_fix,
+        &action_fix,
+        RA_TEXT_TRIGGER_ACTION_TYPE,
+    )
+}
+
 /// Reads TD's compact [Triggers] values. Records with fewer than five tokens
 /// are diagnosed and skipped; extra tokens are ignored. Persistence defaults
 /// to Volatile when the optional sixth token is absent.
@@ -413,6 +490,24 @@ mod tests {
         .unwrap();
         assert_eq!(decoded.triggers[0].persistant_type.raw(), 77);
         assert_eq!(decoded.triggers[0].event_control.raw(), -8);
+    }
+
+    #[test]
+    fn ra_source_compatible_reader_applies_pinned_union_fix_sets() {
+        let records = vec![(
+            "ALPHA".to_owned(),
+            "0,-1,0,0,0,-1,511,0,-1,0,0,-1,-1,300,0,-1,-1,0".to_owned(),
+        )];
+        let decoded = decode_red_alert_triggers_source_compatible(
+            &records,
+            &[],
+            &[],
+            &["TEVENT_BUILD".to_owned()],
+            &["TACTION_TEXT_TRIGGER".to_owned()],
+        )
+        .unwrap();
+        assert_eq!(decoded.triggers[0].event1.data, 255);
+        assert_eq!(decoded.triggers[0].action1.data, 209);
     }
 
     #[test]
