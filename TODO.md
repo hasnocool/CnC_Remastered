@@ -476,3 +476,12 @@
 - [x] Add `TemplateAssetProvider::build_ra_terrain_atlas`: collect the unique template types referenced by a decoded RA map, load their theater-specific ICON sets from MIX archives, then call the catalog-validated renderer atlas builder with each cell's (template type, logical icon) reference.
 
 - [x] Add `RaTemplateMap::decode_ini_section` so callers can pass the concatenated INI Base64 value directly; it bounds decoded compressed bytes before LCW chunk parsing.
+
+
+## Map editor dialog tranche 6U-B-C
+
+- [x] Add portable NewMapDialog selection state (variant, theater slot and exact TD/RA labels) in map-editor-model::new_map; deterministic tests authored.
+- [ ] Execute new-map tests, workspace formatting and Clippy when a Rust toolchain is available.
+- [ ] Port MainForm post-accept plugin lifecycle, variant-specific team-color loading, map initialization and author propagation through explicit host services.
+- [ ] Implement MapSettingsDialog tree/panel workflow in the portable editor frontend, replacing Win32 TreeView checkbox messaging with owned cross-platform state.
+- [ ] Audit and port TeamTypesDialog and TriggersDialog after complete source/designer/resource/caller review.

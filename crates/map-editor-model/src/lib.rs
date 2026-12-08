@@ -1,6 +1,8 @@
 //! Initial portable map-editor document model.
 
 pub mod cell_metrics;
+pub mod new_map;
+pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
 
 use serde::{Deserialize, Serialize};
