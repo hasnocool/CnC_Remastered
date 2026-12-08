@@ -73,6 +73,18 @@ pub enum MapDocumentError {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub enum MapEditorSectionLoadError {
+    TeamTypes(TeamTypeDecodeError),
+    Triggers(TriggerDecodeError),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct MapEditorSectionLoadDiagnostics {
+    pub team_types: Vec<TeamTypeDecodeDiagnostic>,
+    pub triggers: Vec<TriggerDecodeDiagnostic>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MapDocument {
     variant: GameVariant,
     dimensions: MapDimensions,
@@ -228,6 +240,102 @@ impl MapDocument {
     ) -> Result<IniSection, TeamTypeEncodeError> {
         let records = self.encode_team_types(team_mission_names)?;
         Ok(IniSection::from_records("TeamTypes", records))
+    }
+
+    /// Loads the TeamTypes and trigger sections as one staged operation.
+    ///
+    /// RA's TeamTypes trigger indexes are retained until Trigs has been decoded;
+    /// then trigger event/action references and TeamType trigger references are
+    /// resolved against the complete collections. The document is only mutated
+    /// after every parse and reference-resolution step succeeds.
+    pub fn load_team_and_trigger_sections(
+        &mut self,
+        ini: &IniDocument,
+        houses: &[HouseTypeRef],
+        techno_types: &[TechnoTypeRef],
+        team_mission_names: &[String],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> Result<MapEditorSectionLoadDiagnostics, MapEditorSectionLoadError> {
+        let team_records = ini
+            .section("TeamTypes")
+            .map(IniSection::records)
+            .unwrap_or_default();
+
+        let decoded_teams = match self.variant {
+            GameVariant::TiberianDawn => {
+                decode_tiberian_dawn_team_types(&team_records, houses, techno_types)
+            }
+            GameVariant::RedAlert => {
+                decode_red_alert_team_types(
+                    &team_records,
+                    houses,
+                    techno_types,
+                    team_mission_names,
+                )
+            }
+        }
+        .map_err(MapEditorSectionLoadError::TeamTypes)?;
+
+        let trigger_section_name = match self.variant {
+            GameVariant::TiberianDawn => "Triggers",
+            GameVariant::RedAlert => "Trigs",
+        };
+        let trigger_records = ini
+            .section(trigger_section_name)
+            .map(IniSection::records)
+            .unwrap_or_default();
+
+        let decoded_triggers = match self.variant {
+            GameVariant::TiberianDawn => {
+                decode_tiberian_dawn_triggers(&trigger_records, houses)
+            }
+            GameVariant::RedAlert => decode_red_alert_triggers_source_compatible(
+                &trigger_records,
+                houses,
+                &decoded_teams.team_types,
+                event_types,
+                action_types,
+            ),
+        }
+        .map_err(MapEditorSectionLoadError::Triggers)?;
+
+        let mut staged_team_types = decoded_teams.team_types;
+        if self.variant == GameVariant::RedAlert {
+            resolve_red_alert_team_type_trigger_references(
+                &mut staged_team_types,
+                &decoded_triggers.triggers,
+            )
+            .map_err(MapEditorSectionLoadError::TeamTypes)?;
+        }
+
+        let next_trigger_id = decoded_triggers.triggers.len() as u64;
+        let trigger_ids = (0..decoded_triggers.triggers.len())
+            .map(|index| index as u64)
+            .collect();
+
+        self.team_types = staged_team_types;
+        self.triggers = decoded_triggers.triggers;
+        self.trigger_ids = trigger_ids;
+        self.next_trigger_id = next_trigger_id;
+
+        Ok(MapEditorSectionLoadDiagnostics {
+            team_types: decoded_teams.diagnostics,
+            triggers: decoded_triggers.diagnostics,
+        })
+    }
+
+    /// Builds both record sections using the selected game's names and schemas.
+    pub fn encode_team_and_trigger_sections(
+        &self,
+        team_mission_names: &[String],
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> Result<(IniSection, IniSection), TeamTypeEncodeError> {
+        let team_types = self.encode_team_types_section(team_mission_names)?;
+        let triggers = self.encode_triggers_section(houses, event_types, action_types);
+        Ok((team_types, triggers))
     }
 
     /// Decodes TeamTypes records using this document's variant-specific schema.
