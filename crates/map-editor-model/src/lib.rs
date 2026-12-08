@@ -4,6 +4,7 @@ pub mod cell_metrics;
 pub mod new_map;
 pub mod team_types;
 pub mod triggers;
+pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
 pub use team_types::{
@@ -13,6 +14,10 @@ pub use team_types::{
 pub use triggers::{
     Trigger, TriggerAction, TriggerCollectionChange, TriggerCollectionDelta, TriggerEvent,
     TriggerMultiStyleType, TriggerPersistantType, TriggersEdit,
+};
+pub use validation::{
+    validate_team_types, validate_triggers, EditorRecordKind, EditorValidationCode,
+    EditorValidationIssue,
 };
 
 use serde::{Deserialize, Serialize};
