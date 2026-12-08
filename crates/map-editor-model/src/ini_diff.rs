@@ -81,11 +81,11 @@ impl IniSectionDiff {
             .collect::<Vec<_>>();
 
         for (right_key, right_value) in right.iter() {
-            if let Some(existing) = keys.iter_mut().find(|entry| entry.key == right_key) {
+            if let Some(index) = keys.iter().position(|entry| entry.key == right_key) {
                 if left.get(right_key) == Some(right_value) {
-                    keys.retain(|entry| entry.key != right_key);
+                    keys.remove(index);
                 } else {
-                    existing.diff_type = IniDiffType::Updated;
+                    keys[index].diff_type = IniDiffType::Updated;
                 }
             } else {
                 keys.push(IniKeyDiff {
