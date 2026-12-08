@@ -72,6 +72,7 @@ pub fn encode_red_alert_triggers(
             let house_id = trigger
                 .house
                 .as_deref()
+                .filter(|name| !name.is_empty())
                 .and_then(|name| {
                     houses
                         .iter()
