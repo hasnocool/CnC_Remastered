@@ -311,3 +311,5 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Compare TeamTypes/Triggers UI fields with TD six-field and RA 18-token serializers using source fixtures; do not infer serializer parity from controls.
 4. Continue remaining dialogs, controls, model records, Steamworks/native bindings, project/build files and shared libraries.
 5. Start Rust typed scenario records only after field widths, variant semantics, mutation transactions and serializer round trips are specified.
+
+- Follow-up detail from the complete caller/subscriber trace: Map.Triggers.CollectionChanged scans placed Buildings and clears unresolved Building.Trigger names (Map.cs line 667); MainForm's subscriber refreshes available tools (MainForm.cs line 1148). A case-only trigger rename can clear building references because the host diff removes the old name before adding the new spelling. Preserve and test this source behavior explicitly.

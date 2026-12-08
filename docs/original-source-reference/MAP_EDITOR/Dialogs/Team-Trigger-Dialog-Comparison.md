@@ -31,3 +31,8 @@ TD uses one event/action pair and Action1.Team; RA uses EventControl and two pai
 Implement typed TeamType/TeamTypeClass/TeamTypeMission records with exact widths and ordered vectors; typed Trigger/TriggerEvent/TriggerAction with both variant schemas and unknown raw payload preservation; deep draft isolation; explicit commit/cancel; documented name comparison; and deterministic trigger collection notifications. Add TD/RA serializer fixtures independently from UI-model tests.
 
 No Rust code or tests changed/executed in this audit. NewMapSelection is unrelated to these records.
+
+
+## Trigger collection subscribers
+
+Map.Triggers.CollectionChanged scans placed Buildings and resets a nonempty Building.Trigger to Trigger.None when no remaining trigger has an exactly matching Name (Model/Map.cs line 667). MainForm's subscriber refreshes available tools (MainForm.cs line 1148). Same-name replacement adds the new clone before removing the old object, preserving the name during notifications. A case-only rename is treated as old+new by the case-sensitive LINQ join; the old removal can clear Building.Trigger before the new spelling is added. This order must be covered by Rust transaction tests.

@@ -65,3 +65,8 @@ MainForm.cs 531–592 computes old, new and same trigger sets by exact Name stri
 No Trigger/TriggerEvent/TriggerAction types, variant trigger schema, staged transaction or observable replacement operation exists in map-editor-model. No Rust source changed and no tests were executed. Port requirements include typed variant payloads while retaining unknown raw codes, wide signed payload storage, explicit name comparison, draft/commit/cancel, and deterministic collection notifications. Serializer parity is a separate TD/RA fixture gate.
 
 Source anchors: constructor/catalog setup 32–105; selection and bindings 107–178; add/remove/name validation 180–250; dynamic event/action value mapping 252–511; MainForm transaction 531–592.
+
+
+## Collection-change side effects
+
+Map subscribes to Map.Triggers.CollectionChanged. Its handler (Model/Map.cs line 667) scans every placed Building; if a nonempty building.Trigger no longer matches any remaining trigger Name using case-sensitive string equality, it rewrites the building reference to Trigger.None. MainForm also subscribes and refreshes available tools (MainForm.cs line 1148). The host detaches/re-attaches its handler around plugin replacement/load. Therefore the trigger commit's add/remove order is not cosmetic: same-name replacement adds first, so the reference remains resolvable during both notifications. A case-only rename follows old-remove then new-add and can clear existing building references before the new spelling is inserted. This is source-derived behavior, not a reproduced runtime test.
