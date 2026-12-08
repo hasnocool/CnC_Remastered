@@ -335,6 +335,74 @@ mod tests {
     }
 
     #[test]
+    fn trigger_edit_replacement_notifies_add_before_remove() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut original = Trigger::default();
+        original.name = Some("ALPHA".to_owned());
+        original.event1.data = 1;
+        map.add_trigger(original);
+
+        let mut edit = map.begin_triggers_edit();
+        edit.triggers_mut()[0].event1.data = 2;
+        let mut observed = Vec::new();
+        map.commit_triggers_edit_with(edit, |change, current| {
+            observed.push((
+                change.is_addition(),
+                change.trigger().event1.data,
+                current.iter().map(|trigger| trigger.event1.data).collect::<Vec<_>>(),
+            ));
+        });
+
+        assert_eq!(observed.len(), 2);
+        assert_eq!(observed[0], (true, 2, vec![1, 2]));
+        assert_eq!(observed[1], (false, 1, vec![2]));
+        assert_eq!(map.triggers().len(), 1);
+        assert_eq!(map.triggers()[0].event1.data, 2);
+    }
+
+    #[test]
+    fn trigger_edit_removes_deleted_records_and_adds_new_records() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut old = Trigger::default();
+        old.name = Some("OLD".to_owned());
+        map.add_trigger(old);
+
+        let mut edit = map.begin_triggers_edit();
+        edit.triggers_mut().clear();
+        let mut new = Trigger::default();
+        new.name = Some("NEW".to_owned());
+        edit.triggers_mut().push(new);
+
+        let notifications = map.commit_triggers_edit(edit);
+        assert_eq!(notifications.len(), 2);
+        assert!(matches!(&notifications[0], TriggerCollectionChange::Removed { .. }));
+        assert!(matches!(&notifications[1], TriggerCollectionChange::Added(_)));
+        assert_eq!(map.triggers().len(), 1);
+        assert_eq!(map.triggers()[0].name.as_deref(), Some("NEW"));
+    }
+
+    #[test]
+    fn trigger_edit_cancel_preserves_original_records() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut original = Trigger::default();
+        original.name = Some("ALPHA".to_owned());
+        original.action1.data = 7;
+        map.add_trigger(original);
+
+        {
+            let mut edit = map.begin_triggers_edit();
+            edit.triggers_mut()[0].name = Some("BETA".to_owned());
+            edit.triggers_mut()[0].action1.data = 99;
+        }
+
+        assert_eq!(map.triggers()[0].name.as_deref(), Some("ALPHA"));
+        assert_eq!(map.triggers()[0].action1.data, 7);
+    }
+
+    #[test]
     fn cancelling_team_type_edit_preserves_original_collection_and_nested_data() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
