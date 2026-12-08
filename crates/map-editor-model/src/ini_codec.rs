@@ -221,6 +221,30 @@ impl IniDocument {
         &mut self.sections[index]
     }
 
+    /// Replaces a matching section in place or appends it when absent.
+    /// Unrelated sections remain untouched, which lets plugin serializers update
+    /// modeled sections without dropping sections they do not understand.
+    pub fn upsert_section_preserving_unknown(&mut self, section: IniSection) {
+        if let Some(index) = self
+            .sections
+            .iter()
+            .position(|existing| existing.name.eq_ignore_ascii_case(&section.name))
+        {
+            self.sections[index] = section;
+        } else {
+            self.sections.push(section);
+        }
+    }
+
+    pub fn upsert_sections_preserving_unknown(
+        &mut self,
+        sections: impl IntoIterator<Item = IniSection>,
+    ) {
+        for section in sections {
+            self.upsert_section_preserving_unknown(section);
+        }
+    }
+
     /// Adds an existing section only if its name is not already present.
     pub fn insert_section(&mut self, section: IniSection) -> bool {
         if self
@@ -423,6 +447,24 @@ mod tests {
         document.add_section("Trigs");
         assert!(document.remove_section("trigs"));
         assert!(!document.remove_section("TRIGS"));
+    }
+
+    #[test]
+    fn upsert_preserves_unmodeled_sections_and_their_order() {
+        let mut document = IniDocument::parse(
+            "[Basic]\nName=Old\n\n[ThirdParty]\nOpaque=Keep\n\n[Map]\nWidth=64\n",
+        );
+        document.upsert_sections_preserving_unknown(vec![
+            IniSection::from_records("Basic", vec![("Name".into(), "New".into())]),
+            IniSection::from_records("Triggers", vec![("TRIG1".into(), "record".into())]),
+        ]);
+        assert_eq!(
+            document.sections().map(IniSection::name).collect::<Vec<_>>(),
+            vec!["Basic", "ThirdParty", "Map", "Triggers"],
+        );
+        assert_eq!(document.section("Basic").unwrap().get("Name"), Some("New"));
+        assert_eq!(document.section("ThirdParty").unwrap().get("Opaque"), Some("Keep"));
+        assert_eq!(document.section("Map").unwrap().get("Width"), Some("64"));
     }
 
     #[test]
