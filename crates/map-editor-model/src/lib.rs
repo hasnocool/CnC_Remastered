@@ -342,6 +342,27 @@ impl MapDocument {
         Ok((team_types, triggers))
     }
 
+    /// Saves the TeamTypes and trigger sections into an existing INI document.
+    /// Sections unknown to this model are retained, and existing section positions
+    /// are kept while newly introduced sections are appended.
+    pub fn save_team_and_trigger_sections(
+        &self,
+        ini: &mut IniDocument,
+        team_mission_names: &[String],
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> Result<(), TeamTypeEncodeError> {
+        let (team_types, triggers) = self.encode_team_and_trigger_sections(
+            team_mission_names,
+            houses,
+            event_types,
+            action_types,
+        )?;
+        ini.upsert_sections_preserving_unknown([team_types, triggers]);
+        Ok(())
+    }
+
     /// Decodes TeamTypes records using this document's variant-specific schema.
     ///
     /// The RA mission catalog must be supplied in source order. Numeric trigger
@@ -784,6 +805,24 @@ mod tests {
 
         assert_eq!(map.triggers()[0].name.as_deref(), Some("ALPHA"));
         assert_eq!(map.triggers()[0].action1.data, 7);
+    }
+
+    #[test]
+    fn map_document_save_updates_known_sections_without_dropping_unknown_sections() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut ini = IniDocument::parse(
+            "[Basic]\nName=Map\n\n[ThirdParty]\nOpaque=Keep\n",
+        );
+        map.save_team_and_trigger_sections(&mut ini, &[], &[], &[], &[]).unwrap();
+        assert_eq!(ini.section("Basic").unwrap().get("Name"), Some("Map"));
+        assert_eq!(ini.section("ThirdParty").unwrap().get("Opaque"), Some("Keep"));
+        assert!(ini.section("TeamTypes").is_some());
+        assert!(ini.section("Triggers").is_some());
+        assert_eq!(
+            ini.sections().map(IniSection::name).collect::<Vec<_>>(),
+            vec!["Basic", "ThirdParty", "TeamTypes", "Triggers"],
+        );
     }
 
     #[test]
