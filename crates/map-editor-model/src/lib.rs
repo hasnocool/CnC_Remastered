@@ -225,9 +225,8 @@ impl MapDocument {
     pub fn encode_team_types_section(
         &self,
         team_mission_names: &[String],
-        triggers: &[Trigger],
     ) -> Result<IniSection, TeamTypeEncodeError> {
-        let records = self.encode_team_types(team_mission_names, triggers)?;
+        let records = self.encode_team_types(team_mission_names)?;
         Ok(IniSection::from_records("TeamTypes", records))
     }
 
@@ -264,12 +263,11 @@ impl MapDocument {
     pub fn encode_team_types(
         &self,
         team_mission_names: &[String],
-        triggers: &[Trigger],
     ) -> Result<EncodedTeamTypeRecords, TeamTypeEncodeError> {
         match self.variant {
             GameVariant::TiberianDawn => encode_tiberian_dawn_team_types(&self.team_types),
             GameVariant::RedAlert => {
-                encode_red_alert_team_types(&self.team_types, team_mission_names, triggers)
+                encode_red_alert_team_types(&self.team_types, team_mission_names, &self.triggers)
             }
         }
     }
@@ -681,8 +679,8 @@ mod tests {
         let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
         let ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
 
-        let td_team_types = td.encode_team_types_section(&[], &[]).unwrap();
-        let ra_team_types = ra.encode_team_types_section(&[], &[]).unwrap();
+        let td_team_types = td.encode_team_types_section(&[]).unwrap();
+        let ra_team_types = ra.encode_team_types_section(&[]).unwrap();
         let td_triggers = td.encode_triggers_section(&[], &[], &[]);
         let ra_triggers = ra.encode_triggers_section(&[], &[], &[]);
 
@@ -706,8 +704,8 @@ mod tests {
         td.team_types.push(team.clone());
         ra.team_types.push(team);
 
-        let td_record = td.encode_team_types(&[], &[]).unwrap();
-        let ra_record = ra.encode_team_types(&[], &[]).unwrap();
+        let td_record = td.encode_team_types(&[]).unwrap();
+        let ra_record = ra.encode_team_types(&[]).unwrap();
         assert!(td_record[0].1.starts_with("GoodGuy,"));
         assert!(ra_record[0].1.starts_with("2,"));
         assert_ne!(td_record[0].1, ra_record[0].1);
