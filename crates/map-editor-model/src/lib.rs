@@ -3,10 +3,15 @@
 pub mod cell_metrics;
 pub mod new_map;
 pub mod team_types;
+pub mod team_type_codec;
 pub mod triggers;
 pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
+pub use team_type_codec::{
+    encode_red_alert_team_types, encode_tiberian_dawn_team_types, EncodedTeamTypeRecords,
+    TeamTypeEncodeError,
+};
 pub use team_types::{
     HouseTypeRef, TeamType, TeamTypeClass, TeamTypeMission, TeamTypesEdit,
     TechnoTypeKind, TechnoTypeRef,
