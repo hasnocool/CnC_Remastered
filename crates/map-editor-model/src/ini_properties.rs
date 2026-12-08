@@ -291,6 +291,38 @@ mod tests {
     }
 
     #[test]
+    fn unsupported_converter_capabilities_are_skipped_like_type_descriptor() {
+        struct UnsupportedValue;
+        impl IniValueCodec for UnsupportedValue {
+            fn can_parse_ini(_: &IniConversionContext) -> bool { false }
+            fn can_format_ini(_: &IniConversionContext) -> bool { false }
+            fn parse_ini(_: &str, _: &IniConversionContext) -> Result<Self, IniConversionError> {
+                unreachable!("unsupported converters are not invoked")
+            }
+            fn format_ini(&self, _: &IniConversionContext) -> Result<String, IniConversionError> {
+                unreachable!("unsupported converters are not invoked")
+            }
+        }
+        #[derive(Default)]
+        struct Model { value: bool }
+        fn get(_: &Model) -> UnsupportedValue { UnsupportedValue }
+        fn set(model: &mut Model, _: UnsupportedValue) { model.value = true; }
+        let schema = IniSectionSchema::new([
+            IniProperty::field("Unsupported", get, set),
+        ]);
+        let input = IniSection::from_records(
+            "Model",
+            vec![("Unsupported".into(), "anything".into())],
+        );
+        let mut model = Model::default();
+        schema.parse_section(&IniConversionContext::default(), &input, &mut model).unwrap();
+        assert!(!model.value);
+        let mut output = IniSection::new("Model");
+        schema.write_section(&IniConversionContext::default(), &mut output, &model).unwrap();
+        assert!(!output.contains("Unsupported"));
+    }
+
+    #[test]
     fn read_only_and_write_only_properties_are_supported() {
         #[derive(Default)]
         struct Partial { read: i32, write: i32 }
