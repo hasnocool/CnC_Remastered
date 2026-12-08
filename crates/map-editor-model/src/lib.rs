@@ -431,6 +431,27 @@ mod tests {
     }
 
     #[test]
+    fn map_document_selects_team_type_wire_schema_by_variant() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut team = TeamType::default();
+        team.name = Some("ALPHA".to_owned());
+        team.house = Some(HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        });
+        td.team_types.push(team.clone());
+        ra.team_types.push(team);
+
+        let td_record = td.encode_team_types(&[], &[]).unwrap();
+        let ra_record = ra.encode_team_types(&[], &[]).unwrap();
+        assert!(td_record[0].1.starts_with("GoodGuy,"));
+        assert!(ra_record[0].1.starts_with("2,"));
+        assert_ne!(td_record[0].1, ra_record[0].1);
+    }
+
+    #[test]
     fn staged_team_and_trigger_edits_expose_variant_validation() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
