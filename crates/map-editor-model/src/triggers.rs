@@ -168,6 +168,27 @@ impl Trigger {
     }
 }
 
+/// Applies Map.Triggers_CollectionChanged cleanup to a batch of building
+/// trigger-name properties. The source compares names case-sensitively and
+/// replaces every non-empty dangling reference with Trigger.None.
+pub fn clear_dangling_building_trigger_references(
+    building_triggers: &mut [String],
+    current_triggers: &[Trigger],
+) -> usize {
+    let mut cleared = 0;
+    for building_trigger in building_triggers {
+        if !building_trigger.is_empty()
+            && !current_triggers
+                .iter()
+                .any(|trigger| trigger.name.as_deref() == Some(building_trigger.as_str()))
+        {
+            *building_trigger = Trigger::NONE.to_owned();
+            cleared += 1;
+        }
+    }
+    cleared
+}
+
 /// Private working copy for a TriggersDialog-style edit session.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TriggersEdit {
@@ -294,6 +315,28 @@ mod tests {
         value.event1.data = data;
         value.action1.data = data + 1;
         value
+    }
+
+    #[test]
+    fn building_trigger_cleanup_uses_exact_name_matching_and_none_fallback() {
+        let current = vec![trigger("Alpha", 0)];
+        let mut references = vec![
+            "Alpha".to_owned(),
+            "ALPHA".to_owned(),
+            "MISSING".to_owned(),
+            String::new(),
+        ];
+        let cleared = clear_dangling_building_trigger_references(&mut references, &current);
+        assert_eq!(cleared, 2);
+        assert_eq!(
+            references,
+            vec![
+                "Alpha".to_owned(),
+                Trigger::NONE.to_owned(),
+                Trigger::NONE.to_owned(),
+                String::new(),
+            ]
+        );
     }
 
     #[test]
