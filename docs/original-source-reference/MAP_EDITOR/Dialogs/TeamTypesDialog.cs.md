@@ -58,7 +58,9 @@ Edits a working copy of map team-type definitions. It builds available techno ty
 The dialog edits cloned collections rather than mutating the map's live list during editing; callers must apply the returned collection on acceptance and discard it on cancellation. TD and RA expose different schemas.
 
 ## Rust mapping
-No Rust implementation path is claimed here. Map UI behavior to a future editor frontend separately from game-format model semantics; verify serialization and undo/redo contracts before declaring parity.
+The feature branch now contains `map-editor-model::team_types`, deep-cloned `TeamTypesEdit` transactions, explicit variant-aware name/count/row validation, and separate TD/RA TeamTypes record readers/writers. The model preserves source scalar widths, nullable catalog references, mission order, and the TD/RA wire-schema differences. The MapDocument transaction mirrors accepted-dialog replace-all behavior; dropping the edit is cancel.
+
+This is not a Rust UI port. WinForms layout/designer/resources, virtual DataGridView edit-row state, selector binding, keyboard/context-menu behavior, add/remove interaction details, MainForm dirty-state integration, and exact catalog object identity remain open. The dialog's six source inventory entries remain at their existing review statuses and are not promoted to Rust-mapped, Tested, or Complete.
 
 ## Outstanding audit
 - [ ] Exact private fields, event handlers, method signatures, and all branches.
