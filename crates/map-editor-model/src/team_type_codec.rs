@@ -288,6 +288,6 @@ mod tests {
         let td = encode_tiberian_dawn_team_types(&[team.clone()]).unwrap();
         let ra = encode_red_alert_team_types(&[team], &[], &[]).unwrap();
         assert!(td[0].1.starts_with("GoodGuy,1,0,1,1,0,"));
-        assert!(ra[0].1.starts_with("2,29,"));
+        assert!(ra[0].1.starts_with("2,31,"));
     }
 }
