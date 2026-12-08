@@ -267,8 +267,8 @@ mod tests {
 
     #[test]
     fn section_lookup_is_case_sensitive_after_source_todictionary_rebuild() {
-        let left = document("[Basic]\\nA=1\\n");
-        let right = document("[Basic]\\nA=2\\n");
+        let left = document("[Basic]\nA=1\n");
+        let right = document("[Basic]\nA=2\n");
         let diff = IniDiff::new(&left, &right);
         assert!(diff.contains("Basic"));
         assert!(!diff.contains("basic"));
