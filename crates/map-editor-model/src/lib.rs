@@ -782,6 +782,88 @@ mod tests {
     }
 
     #[test]
+    fn red_alert_section_load_resolves_cross_section_indexes_in_source_order() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let ini = IniDocument::parse(
+            "[TeamTypes]\nRATEAM=2,31,7,3,8,9,0,1,1TNK:2,1,0:-4\n\n[Trigs]\nTRIG1=2,2,3,1,0,0,511,0,-1,-2,0,0,1,900,1,0,1,800\nTRIG2=0,-1,0,0,0,-1,0,0,-1,0,0,-1,-1,0,0,-1,-1,0\n",
+        );
+        let houses = vec![HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        }];
+        let techno_types = vec![TechnoTypeRef {
+            kind: TechnoTypeKind::Unit,
+            id: 1,
+            name: "1TNK".to_owned(),
+        }];
+        let diagnostics = map
+            .load_team_and_trigger_sections(
+                &ini,
+                &houses,
+                &techno_types,
+                &["Attack".to_owned()],
+                &["TEVENT_BUILD".to_owned()],
+                &[
+                    "TACTION_FIRE_SALE".to_owned(),
+                    "TACTION_TEXT_TRIGGER".to_owned(),
+                ],
+            )
+            .unwrap();
+
+        assert!(diagnostics.team_types.is_empty());
+        assert!(diagnostics.triggers.is_empty());
+        assert_eq!(map.team_types().len(), 1);
+        assert_eq!(map.team_types()[0].trigger, "TRIG1");
+        assert_eq!(map.team_types()[0].missions[0].mission.as_deref(), Some("Attack"));
+        assert_eq!(map.triggers().len(), 2);
+        assert_eq!(map.triggers()[0].event1.team.as_deref(), Some("RATEAM"));
+        assert_eq!(map.triggers()[0].event1.data, 255);
+        assert_eq!(map.triggers()[0].action1.trigger.as_deref(), Some("TRIG2"));
+        assert_eq!(map.triggers()[0].action1.data, 132);
+        assert_eq!(map.triggers()[0].action2.data, 209);
+        assert_eq!(map.triggers()[0].event_control, TriggerMultiStyleType::Linked);
+    }
+
+    #[test]
+    fn section_load_is_atomic_when_trigger_decode_fails() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut original_team = TeamType::default();
+        original_team.name = Some("OLDTEAM".to_owned());
+        let mut edit = map.begin_team_types_edit();
+        edit.team_types_mut().push(original_team);
+        map.commit_team_types_edit(edit);
+        let mut original_trigger = Trigger::default();
+        original_trigger.name = Some("OLDTRIG".to_owned());
+        map.add_trigger(original_trigger);
+
+        let ini = IniDocument::parse(
+            "[TeamTypes]\nNEWTEAM=2,0,0,0,0,0,0,0,0,0,0,0\n[Trigs]\nBROKEN=nope,-1,0,0,0,-1,0,0,-1,0,0,-1,-1,0,0,-1,-1,0\n",
+        );
+        let houses = vec![HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        }];
+        let result = map.load_team_and_trigger_sections(
+            &ini,
+            &houses,
+            &[],
+            &[],
+            &["EVENT".to_owned()],
+            &["ACTION".to_owned()],
+        );
+        assert!(matches!(
+            result,
+            Err(MapEditorSectionLoadError::Triggers(
+                TriggerDecodeError::InvalidNumber { token_index: 0, .. }
+            ))
+        ));
+        assert_eq!(map.team_types()[0].name.as_deref(), Some("OLDTEAM"));
+        assert_eq!(map.triggers()[0].name.as_deref(), Some("OLDTRIG"));
+    }
+
+    #[test]
     fn ini_sections_round_trip_through_td_team_and_trigger_codecs() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
