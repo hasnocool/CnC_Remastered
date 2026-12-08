@@ -144,7 +144,7 @@ The reflection codec enumerates public instance properties. Parse requires a pub
 
 The diff implementation compares section/key values and suppresses unchanged entries. A source inconsistency is now covered by a regression test: INIDiff initializes its section dictionary with OrdinalIgnoreCase, then replaces it with a LINQ ToDictionary result that uses the default comparer. The resulting final lookup is case-sensitive. The Rust implementation preserves that behavior; the regression test is authored but not executed.
 
-Rust has no equivalent editor INI parser/writer. rts-core/src/inibin.rs is not this codec. Required tests: whitespace and malformed headers, comments before/inside sections, semicolon truncation, duplicate section/key order, culture-sensitive converters, yes/no booleans, NonSerializedINIKey, unknown section preservation, and case-variant INIDiff lookup.
+The feature branch now contains `map-editor-model::ini_codec`, `ini_properties`, and `ini_diff`. The ordered parser/formatter, typed explicit property schemas, diff model, and opaque-section retention are partial mappings; runtime TypeDescriptor discovery, exact .NET Unicode OrdinalIgnoreCase behavior, culture-sensitive conversion, and full plugin load/save orchestration remain open. `rts-core/src/inibin.rs` is not this codec. Eleven INI codec tests, five property-schema tests, and eight INI diff tests are authored but not executed. Remaining parity coverage includes exact converter exception behavior, non-ASCII comparer cases, and full TD/RA plugin lifecycle round trips.
 
 ## Shared placed-model boundary
 
