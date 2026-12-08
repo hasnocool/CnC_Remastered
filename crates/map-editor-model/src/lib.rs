@@ -340,9 +340,9 @@ impl MapDocument {
 
     /// Decodes TeamTypes records using this document's variant-specific schema.
     ///
-    /// RA mission and trigger catalogs must be supplied in source order. The
-    /// resulting records are returned separately so the host can apply them
-    /// within its own load/update transaction.
+    /// The RA mission catalog must be supplied in source order. Numeric trigger
+    /// references remain unresolved until Trigs has loaded and the document's
+    /// post-load resolver is called.
     pub fn decode_team_types(
         &self,
         records: &[(String, String)],
@@ -366,8 +366,9 @@ impl MapDocument {
     /// Encodes this document's TeamTypes using its own game variant's wire schema.
     ///
     /// TD uses direct mission names and separate booleans. RA uses packed flags,
-    /// mission/trigger catalog indexes, and its origin offset. The catalogs are
-    /// supplied by the game plugin because their order is part of the file format.
+    /// mission/trigger catalog indexes, and its origin offset. The RA mission
+    /// catalog is supplied by the plugin; trigger indexes use this document's
+    /// ordered trigger collection.
     pub fn encode_team_types(
         &self,
         team_mission_names: &[String],
