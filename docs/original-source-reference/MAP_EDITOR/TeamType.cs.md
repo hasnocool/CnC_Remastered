@@ -1,6 +1,6 @@
 # TeamType.cs — editor team composition and mission sequence
 
-> **Source status: Body reviewed. Rust mapping: none.** Complete source body inspected at the pinned upstream commit.
+> **Source status: Body reviewed. Rust mapping: partial (records and staged collection transaction); serializer/UI integration and source object-equality semantics remain open.** Complete source body inspected at the pinned upstream commit.
 
 - Upstream: [CnCTDRAMapEditor/Model/TeamType.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Model/TeamType.cs)
 - Upstream blob: 9cbb2cf5d0a574290c3113b06b7bcb12ad3096c4
@@ -25,6 +25,8 @@ Equals(object) returns this == obj for another TeamType; no operator overload is
 
 ## Map and serializer boundary
 
-Map owns List<TeamType>. The game-specific GamePlugin implementations serialize team records and mission entries; this shared editor model does not establish identical TD and RA wire/INI schemas. The current Rust map-editor-model has no TeamType, TeamTypeClass, or TeamTypeMission model, no typed House/ITechnoType links, and no team clone behavior.
+Map owns List<TeamType>. The game-specific GamePlugin implementations serialize team records and mission entries; this shared editor model does not establish identical TD and RA wire/INI schemas. The Rust branch `feat/team-types-model-transaction` now contains `map-editor-model::team_types` with TeamType, TeamTypeClass, TeamTypeMission, HouseTypeRef, and category-qualified TechnoTypeRef records. The scalar widths and nullable source properties are represented explicitly: HouseType/ITechnoType IDs are signed bytes, class Count is u8, mission Argument and RecruitPriority/Origin are i32, and MaxAllowed/InitNum/Fear are u8. The TeamType default preserves Trigger.None as "None".
 
-No C# runtime tests or Rust parity tests were executed.
+MapDocument now owns an ordered TeamTypes vector and exposes a staged edit: begin deep-clones the collection and nested class/mission records; commit replaces the entire collection; dropping the staged value leaves the map unchanged. This follows TeamTypesDialog's clone-and-replace caller behavior. It does not yet implement the original TeamType.Equals/GetHashCode/ToString object semantics, catalog object identity, TeamTypesDialog UI behavior, MainForm dirty-state integration, or TD/RA serializer schemas. The lightweight references preserve catalog kind/ID/name, not the complete HouseType/InfantryType/UnitType objects.
+
+Four model-level and two aggregate transaction tests were authored. They have not been executed; no Rust build, formatting, Clippy, or retail validation is claimed. The six TeamTypesDialog/TriggersDialog code-behind, designer, and ResX inventory entries remain unchanged and are not marked Rust-mapped, Tested, or Complete.
