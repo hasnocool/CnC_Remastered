@@ -247,6 +247,39 @@ impl IniDocument {
     }
 
     /// Reproduces the Windows editor's Environment.NewLine output.
+    /// Compares this document with another using source-compatible INIDiff rules.
+    pub fn diff(&self, other: &IniDocument) -> crate::IniDiff {
+        crate::IniDiff::new(self, other)
+    }
+
+    /// Applies a typed property schema to an existing named section.
+    /// Returns false when the section is absent; conversion errors are propagated.
+    pub fn parse_section_into<T: 'static>(
+        &self,
+        name: &str,
+        schema: &crate::IniSectionSchema<T>,
+        context: &crate::IniConversionContext,
+        target: &mut T,
+    ) -> Result<bool, crate::IniConversionError> {
+        let Some(section) = self.section(name) else {
+            return Ok(false);
+        };
+        schema.parse_section(context, section, target)?;
+        Ok(true)
+    }
+
+    /// Writes a typed property schema into a named section, creating the section
+    /// when necessary and preserving unrelated keys already present.
+    pub fn write_section_from<T: 'static>(
+        &mut self,
+        name: impl Into<String>,
+        schema: &crate::IniSectionSchema<T>,
+        context: &crate::IniConversionContext,
+        source: &T,
+    ) -> Result<(), crate::IniConversionError> {
+        schema.write_section(context, self.add_section(name), source)
+    }
+
     pub fn to_ini_string(&self) -> String {
         self.to_ini_string_with_newline("\r\n")
     }
@@ -368,6 +401,40 @@ mod tests {
             document.sections().map(IniSection::name).collect::<Vec<_>>(),
             vec!["First", "Second", "Third"],
         );
+    }
+
+    #[test]
+    fn typed_section_writer_creates_section_and_keeps_unrelated_values() {
+        #[derive(Default)]
+        struct Values { number: i32 }
+        fn get(value: &Values) -> i32 { value.number }
+        fn set(value: &mut Values, number: i32) { value.number = number; }
+        let schema = crate::IniSectionSchema::new([
+            crate::IniProperty::field("Number", get, set),
+        ]);
+        let mut document = IniDocument::new();
+        document.write_section_from(
+            "Basic",
+            &schema,
+            &crate::IniConversionContext::default(),
+            &Values { number: 12 },
+        ).unwrap();
+        assert_eq!(document.section("basic").unwrap().get("Number"), Some("12"));
+
+        let mut target = Values::default();
+        assert!(document.parse_section_into(
+            "BASIC",
+            &schema,
+            &crate::IniConversionContext::default(),
+            &mut target,
+        ).unwrap());
+        assert_eq!(target.number, 12);
+        assert!(!document.parse_section_into(
+            "Missing",
+            &schema,
+            &crate::IniConversionContext::default(),
+            &mut target,
+        ).unwrap());
     }
 
     #[test]
