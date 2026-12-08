@@ -655,7 +655,7 @@ mod tests {
     fn map_document_selects_team_type_decoder_by_variant() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
-        let ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
         let houses = vec![HouseTypeRef {
             id: 2,
             name: "GoodGuy".to_owned(),
@@ -673,12 +673,8 @@ mod tests {
             "RATEAM".to_owned(),
             "2,31,7,3,8,9,0,1,1TNK:2,1,0:-4".to_owned(),
         )];
-        let triggers = vec![Trigger {
-            name: Some("TRIG1".to_owned()),
-            ..Trigger::default()
-        }];
         let td_decoded = td
-            .decode_team_types(&td_records, &houses, &techno_types, &[], &[])
+            .decode_team_types(&td_records, &houses, &techno_types, &[])
             .unwrap();
         let ra_decoded = ra
             .decode_team_types(
@@ -686,13 +682,21 @@ mod tests {
                 &houses,
                 &techno_types,
                 &["Attack".to_owned()],
-                &triggers,
             )
             .unwrap();
         assert!(td_decoded.team_types[0].is_learning);
         assert!(td_decoded.team_types[0].is_prebuilt);
-        assert_eq!(ra_decoded.team_types[0].trigger, "TRIG1");
+        assert_eq!(ra_decoded.team_types[0].trigger, "0");
         assert_eq!(ra_decoded.team_types[0].missions[0].mission.as_deref(), Some("Attack"));
+
+        let mut edit = ra.begin_team_types_edit();
+        edit.team_types_mut().extend(ra_decoded.team_types);
+        ra.commit_team_types_edit(edit);
+        let mut trigger = Trigger::default();
+        trigger.name = Some("TRIG1".to_owned());
+        ra.add_trigger(trigger);
+        ra.resolve_team_type_trigger_references().unwrap();
+        assert_eq!(ra.team_types()[0].trigger, "TRIG1");
     }
 
     #[test]
