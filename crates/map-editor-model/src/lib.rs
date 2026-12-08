@@ -5,10 +5,15 @@ pub mod new_map;
 pub mod team_types;
 pub mod team_type_codec;
 pub mod trigger_codec;
+pub mod trigger_decode;
 pub mod triggers;
 pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
+pub use trigger_decode::{
+    decode_red_alert_triggers, decode_tiberian_dawn_triggers, DecodedTriggers,
+    TriggerDecodeDiagnostic, TriggerDecodeError,
+};
 pub use trigger_codec::{
     encode_red_alert_triggers, encode_tiberian_dawn_triggers, EncodedTriggerRecords,
 };
@@ -201,6 +206,35 @@ impl MapDocument {
             GameVariant::RedAlert => {
                 encode_red_alert_team_types(&self.team_types, team_mission_names, triggers)
             }
+        }
+    }
+
+    /// Decodes trigger records using this document's variant-specific schema.
+    ///
+    /// The caller supplies catalogs from the selected game plugin. RA reference
+    /// indexes and legacy union repairs are resolved in the same order as source.
+    pub fn decode_triggers(
+        &self,
+        records: &[(String, String)],
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+        legacy_event_low_byte_types: &[String],
+        legacy_action_low_byte_types: &[String],
+        text_trigger_action_type: &str,
+    ) -> Result<DecodedTriggers, TriggerDecodeError> {
+        match self.variant {
+            GameVariant::TiberianDawn => decode_tiberian_dawn_triggers(records, houses),
+            GameVariant::RedAlert => decode_red_alert_triggers(
+                records,
+                houses,
+                &self.team_types,
+                event_types,
+                action_types,
+                legacy_event_low_byte_types,
+                legacy_action_low_byte_types,
+                text_trigger_action_type,
+            ),
         }
     }
 
