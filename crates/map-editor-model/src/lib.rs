@@ -4,10 +4,14 @@ pub mod cell_metrics;
 pub mod new_map;
 pub mod team_types;
 pub mod team_type_codec;
+pub mod trigger_codec;
 pub mod triggers;
 pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
+pub use trigger_codec::{
+    encode_red_alert_triggers, encode_tiberian_dawn_triggers, EncodedTriggerRecords,
+};
 pub use team_type_codec::{
     encode_red_alert_team_types, encode_tiberian_dawn_team_types, EncodedTeamTypeRecords,
     TeamTypeEncodeError,
@@ -197,6 +201,28 @@ impl MapDocument {
             GameVariant::RedAlert => {
                 encode_red_alert_team_types(&self.team_types, team_mission_names, triggers)
             }
+        }
+    }
+
+    /// Encodes this document's triggers using the variant-specific INI schema.
+    ///
+    /// RA catalog slices must be supplied in the exact plugin order because the
+    /// serializer persists positional indexes rather than stable IDs.
+    pub fn encode_triggers(
+        &self,
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> EncodedTriggerRecords {
+        match self.variant {
+            GameVariant::TiberianDawn => encode_tiberian_dawn_triggers(&self.triggers),
+            GameVariant::RedAlert => encode_red_alert_triggers(
+                &self.triggers,
+                houses,
+                &self.team_types,
+                event_types,
+                action_types,
+            ),
         }
     }
 
