@@ -12,23 +12,67 @@ use serde::{Deserialize, Serialize};
 
 /// Original enum spelling and numeric values are retained for compatibility.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[repr(i32)]
 pub enum TriggerPersistantType {
     #[default]
-    Volatile = 0,
-    SemiPersistant = 1,
-    Persistant = 2,
+    Volatile,
+    SemiPersistant,
+    Persistant,
+    /// Preserves an unknown source enum value instead of normalizing it.
+    Other(i32),
+}
+
+impl TriggerPersistantType {
+    pub const fn from_raw(value: i32) -> Self {
+        match value {
+            0 => Self::Volatile,
+            1 => Self::SemiPersistant,
+            2 => Self::Persistant,
+            other => Self::Other(other),
+        }
+    }
+
+    pub const fn raw(self) -> i32 {
+        match self {
+            Self::Volatile => 0,
+            Self::SemiPersistant => 1,
+            Self::Persistant => 2,
+            Self::Other(value) => value,
+        }
+    }
 }
 
 /// Event-combination mode used by the original editor.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[repr(i32)]
 pub enum TriggerMultiStyleType {
     #[default]
-    Only = 0,
-    And = 1,
-    Or = 2,
-    Linked = 3,
+    Only,
+    And,
+    Or,
+    Linked,
+    /// Preserves an unknown source enum value instead of normalizing it.
+    Other(i32),
+}
+
+impl TriggerMultiStyleType {
+    pub const fn from_raw(value: i32) -> Self {
+        match value {
+            0 => Self::Only,
+            1 => Self::And,
+            2 => Self::Or,
+            3 => Self::Linked,
+            other => Self::Other(other),
+        }
+    }
+
+    pub const fn raw(self) -> i32 {
+        match self {
+            Self::Only => 0,
+            Self::And => 1,
+            Self::Or => 2,
+            Self::Linked => 3,
+            Self::Other(value) => value,
+        }
+    }
 }
 
 /// One trigger event record. The source uses a signed 64-bit data field.
