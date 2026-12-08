@@ -284,6 +284,18 @@ mod tests {
     }
 
     #[test]
+    fn red_alert_trigger_collection_limit_is_two_hundred() {
+        let values = (0..201)
+            .map(|index| trigger(&format!("TR{index:03}")))
+            .collect::<Vec<_>>();
+        assert!(has_issue(
+            &validate_triggers(GameVariant::RedAlert, &values),
+            None,
+            EditorValidationCode::CollectionLimitExceeded,
+        ));
+    }
+
+    #[test]
     fn trigger_empty_and_duplicate_names_are_rejected() {
         let values = vec![trigger("ALPHA"), trigger("alpha"), Trigger::default()];
         let issues = validate_triggers(GameVariant::RedAlert, &values);
