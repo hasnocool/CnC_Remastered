@@ -132,7 +132,11 @@ impl IniDocument {
 
         for line in input.lines() {
             if let Some(name) = parse_section_header(line) {
-                current_section = Some(document.add_section(name).index);
+                document.add_section(name);
+                current_section = document
+                    .sections
+                    .iter()
+                    .position(|section| section.name.eq_ignore_ascii_case(name));
             }
 
             let Some(section_index) = current_section else {
