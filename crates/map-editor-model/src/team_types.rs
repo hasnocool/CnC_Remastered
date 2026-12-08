@@ -5,6 +5,7 @@
 //! discards the private working copy. Game-specific INI serialization remains
 //! outside this shared model because TD and RA use different wire schemas.
 
+use rts_core::GameVariant;
 use serde::{Deserialize, Serialize};
 
 /// Identity category for the original ITechnoType reference.
@@ -138,6 +139,12 @@ impl TeamTypesEdit {
 
     pub fn team_types_mut(&mut self) -> &mut Vec<TeamType> {
         &mut self.staged
+    }
+
+    /// Checks the staged records against the source dialog's variant-specific limits.
+    /// The transaction remains editable; validation never mutates or rejects data.
+    pub fn validate(&self, variant: GameVariant) -> Vec<crate::EditorValidationIssue> {
+        crate::validate_team_types(variant, &self.staged)
     }
 
     pub(crate) fn into_staged(self) -> Vec<TeamType> {
