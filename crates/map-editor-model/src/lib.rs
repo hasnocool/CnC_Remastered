@@ -96,6 +96,9 @@ pub struct MapDocument {
     waypoints: BTreeMap<u16, CellCoord>,
     team_types: Vec<TeamType>,
     triggers: Vec<Trigger>,
+    /// Opaque sections retained because their domain models are not integrated yet.
+    /// The modeled TeamTypes and variant-specific trigger section are excluded.
+    preserved_ini_sections: Vec<IniSection>,
     /// Stable identities let a removal target the original entry even after additions.
     trigger_ids: Vec<u64>,
     next_trigger_id: u64,
@@ -121,6 +124,7 @@ impl MapDocument {
             waypoints: BTreeMap::new(),
             team_types: Vec::new(),
             triggers: Vec::new(),
+            preserved_ini_sections: Vec::new(),
             trigger_ids: Vec::new(),
             next_trigger_id: 0,
         })
@@ -313,6 +317,15 @@ impl MapDocument {
             .map_err(MapEditorSectionLoadError::TeamTypes)?;
         }
 
+        let preserved_ini_sections = ini
+            .sections()
+            .filter(|section| {
+                !section.name().eq_ignore_ascii_case("TeamTypes")
+                    && !section.name().eq_ignore_ascii_case(trigger_section_name)
+            })
+            .cloned()
+            .collect();
+
         let next_trigger_id = decoded_triggers.triggers.len() as u64;
         let trigger_ids = (0..decoded_triggers.triggers.len())
             .map(|index| index as u64)
@@ -320,6 +333,7 @@ impl MapDocument {
 
         self.team_types = staged_team_types;
         self.triggers = decoded_triggers.triggers;
+        self.preserved_ini_sections = preserved_ini_sections;
         self.trigger_ids = trigger_ids;
         self.next_trigger_id = next_trigger_id;
 
@@ -359,6 +373,9 @@ impl MapDocument {
             event_types,
             action_types,
         )?;
+        // Keep opaque sections from the loaded document even when the caller
+        // serializes into a fresh INI document. Existing section positions win.
+        ini.upsert_sections_preserving_unknown(self.preserved_ini_sections.iter().cloned());
         ini.upsert_sections_preserving_unknown([team_types, triggers]);
         Ok(())
     }
@@ -525,6 +542,12 @@ impl MapDocument {
             )?;
         }
         Ok(())
+    }
+
+    /// Opaque INI sections retained during section loading because their
+    /// domain models are not integrated yet. They remain in original order.
+    pub fn preserved_ini_sections(&self) -> &[IniSection] {
+        &self.preserved_ini_sections
     }
 
     /// Current ordered trigger collection.
@@ -823,6 +846,27 @@ mod tests {
             ini.sections().map(IniSection::name).collect::<Vec<_>>(),
             vec!["Basic", "ThirdParty", "TeamTypes", "Triggers"],
         );
+    }
+
+    #[test]
+    fn loaded_unmodeled_ini_sections_survive_save_to_a_fresh_document() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let source = IniDocument::parse(
+            "[Basic]\nName=OpaqueMap\n\n[TeamTypes]\n\n[Triggers]\n\n[ThirdParty]\nPayload=KeepMe\n",
+        );
+        map.load_team_and_trigger_sections(&source, &[], &[], &[], &[], &[]).unwrap();
+        assert_eq!(
+            map.preserved_ini_sections().iter().map(IniSection::name).collect::<Vec<_>>(),
+            vec!["Basic", "ThirdParty"],
+        );
+
+        let mut output = IniDocument::new();
+        map.save_team_and_trigger_sections(&mut output, &[], &[], &[], &[]).unwrap();
+        assert_eq!(output.section("Basic").unwrap().get("Name"), Some("OpaqueMap"));
+        assert_eq!(output.section("ThirdParty").unwrap().get("Payload"), Some("KeepMe"));
+        assert!(output.section("TeamTypes").is_some());
+        assert!(output.section("Triggers").is_some());
     }
 
     #[test]
