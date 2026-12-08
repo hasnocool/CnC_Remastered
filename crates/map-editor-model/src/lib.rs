@@ -12,8 +12,10 @@ pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
 pub use trigger_decode::{
-    decode_red_alert_triggers, decode_tiberian_dawn_triggers, DecodedTriggers,
-    TriggerDecodeDiagnostic, TriggerDecodeError,
+    decode_red_alert_triggers, decode_red_alert_triggers_source_compatible,
+    decode_tiberian_dawn_triggers, DecodedTriggers, TriggerDecodeDiagnostic,
+    TriggerDecodeError, RA_LEGACY_ACTION_LOW_BYTE_TYPES, RA_LEGACY_EVENT_LOW_BYTE_TYPES,
+    RA_TEXT_TRIGGER_ACTION_TYPE,
 };
 pub use trigger_codec::{
     encode_red_alert_triggers, encode_tiberian_dawn_triggers, EncodedTriggerRecords,
@@ -267,6 +269,27 @@ impl MapDocument {
                 legacy_event_low_byte_types,
                 legacy_action_low_byte_types,
                 text_trigger_action_type,
+            ),
+        }
+    }
+
+    /// Decodes triggers with the pinned RA union-fix set when this is a RA map.
+    /// TD uses its compact reader and does not apply the RA repair rules.
+    pub fn decode_triggers_source_compatible(
+        &self,
+        records: &[(String, String)],
+        houses: &[HouseTypeRef],
+        event_types: &[String],
+        action_types: &[String],
+    ) -> Result<DecodedTriggers, TriggerDecodeError> {
+        match self.variant {
+            GameVariant::TiberianDawn => decode_tiberian_dawn_triggers(records, houses),
+            GameVariant::RedAlert => decode_red_alert_triggers_source_compatible(
+                records,
+                houses,
+                &self.team_types,
+                event_types,
+                action_types,
             ),
         }
     }
