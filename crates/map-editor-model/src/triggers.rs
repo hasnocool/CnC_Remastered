@@ -141,13 +141,14 @@ impl TriggersEdit {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TriggerCollectionChange {
     Added(Trigger),
-    Removed(Trigger),
+    Removed { trigger: Trigger, original_index: usize },
 }
 
 impl TriggerCollectionChange {
     pub fn trigger(&self) -> &Trigger {
         match self {
-            Self::Added(trigger) | Self::Removed(trigger) => trigger,
+            Self::Added(trigger) => trigger,
+            Self::Removed { trigger, .. } => trigger,
         }
     }
 
@@ -171,7 +172,7 @@ impl TriggerCollectionDelta {
         self.changes.is_empty()
     }
 
-    fn between(current: &[Trigger], staged: &[Trigger]) -> Self {
+    pub(crate) fn between(current: &[Trigger], staged: &[Trigger]) -> Self {
         // Source uses LINQ joins over string names. Dialog validation prevents
         // duplicate names (case-insensitively); unnamed legacy records are
         // treated as unmatched because they are not valid dialog entries.
@@ -185,9 +186,12 @@ impl TriggerCollectionDelta {
         let mut changes = Vec::new();
 
         // Pass 1: remove old triggers whose exact names do not occur in staged.
-        for old in current {
+        for (original_index, old) in current.iter().enumerate() {
             if !staged.iter().any(|new| exact_match(old, new)) {
-                changes.push(TriggerCollectionChange::Removed(old.clone()));
+                changes.push(TriggerCollectionChange::Removed {
+                    trigger: old.clone(),
+                    original_index,
+                });
             }
         }
 
@@ -201,10 +205,13 @@ impl TriggerCollectionDelta {
         // Pass 3: same-name replacements. Add first, then remove the old item.
         // Map's collection-change observer consequently still sees a matching
         // name while processing the removal event and retains building links.
-        for old in current {
+        for (original_index, old) in current.iter().enumerate() {
             for new in staged.iter().filter(|new| exact_match(old, new)) {
                 changes.push(TriggerCollectionChange::Added(new.clone()));
-                changes.push(TriggerCollectionChange::Removed(old.clone()));
+                changes.push(TriggerCollectionChange::Removed {
+                    trigger: old.clone(),
+                    original_index,
+                });
             }
         }
 
@@ -264,7 +271,7 @@ mod tests {
 
         assert_eq!(delta.changes.len(), 2);
         assert!(matches!(delta.changes[0], TriggerCollectionChange::Added(_)));
-        assert!(matches!(delta.changes[1], TriggerCollectionChange::Removed(_)));
+        assert!(matches!(delta.changes[1], TriggerCollectionChange::Removed { .. }));
         assert_eq!(delta.changes[0].trigger().event1.data, 2);
         assert_eq!(delta.changes[1].trigger().event1.data, 1);
     }
@@ -276,10 +283,10 @@ mod tests {
         let delta = TriggerCollectionDelta::between(&current, &staged);
 
         assert_eq!(delta.changes.len(), 5);
-        assert!(matches!(&delta.changes[0], TriggerCollectionChange::Removed(t) if t.name.as_deref() == Some("DELETE")));
+        assert!(matches!(&delta.changes[0], TriggerCollectionChange::Removed { trigger: t, .. } if t.name.as_deref() == Some("DELETE")));
         assert!(matches!(&delta.changes[1], TriggerCollectionChange::Added(t) if t.name.as_deref() == Some("ADD")));
         assert!(matches!(&delta.changes[2], TriggerCollectionChange::Added(t) if t.name.as_deref() == Some("REPLACE")));
-        assert!(matches!(&delta.changes[3], TriggerCollectionChange::Removed(t) if t.name.as_deref() == Some("REPLACE")));
+        assert!(matches!(&delta.changes[3], TriggerCollectionChange::Removed { trigger: t, .. } if t.name.as_deref() == Some("REPLACE")));
         assert!(matches!(&delta.changes[4], TriggerCollectionChange::Added(t) if t.name.as_deref() == Some("KEEP")));
         assert!(matches!(&delta.changes[4], TriggerCollectionChange::Added(t) if t.event1.data == 6));
     }
@@ -291,7 +298,7 @@ mod tests {
         let delta = TriggerCollectionDelta::between(&current, &staged);
 
         assert_eq!(delta.changes.len(), 2);
-        assert!(matches!(delta.changes[0], TriggerCollectionChange::Removed(_)));
+        assert!(matches!(delta.changes[0], TriggerCollectionChange::Removed { .. }));
         assert!(matches!(delta.changes[1], TriggerCollectionChange::Added(_)));
     }
 }
