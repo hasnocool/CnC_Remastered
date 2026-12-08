@@ -7,6 +7,7 @@
 //! record. The order is significant because Map's collection-change handler
 //! clears dangling Building.Trigger references.
 
+use rts_core::GameVariant;
 use serde::{Deserialize, Serialize};
 
 /// Original enum spelling and numeric values are retained for compatibility.
@@ -142,6 +143,12 @@ impl TriggersEdit {
 
     pub fn triggers_mut(&mut self) -> &mut Vec<Trigger> {
         &mut self.staged
+    }
+
+    /// Checks the staged records against the source dialog's variant-specific limits.
+    /// The transaction remains editable; validation never mutates or rejects data.
+    pub fn validate(&self, variant: GameVariant) -> Vec<crate::EditorValidationIssue> {
+        crate::validate_triggers(variant, &self.staged)
     }
 
     pub(crate) fn into_staged(self) -> Vec<Trigger> {
