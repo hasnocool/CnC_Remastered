@@ -101,6 +101,7 @@ pub fn encode_red_alert_team_types(
     let mut records = Vec::with_capacity(teams.len());
 
     for (team_index, team) in teams.iter().enumerate() {
+        let name = team.name.clone().ok_or(TeamTypeEncodeError::MissingName { team_index })?;
         let house = team
             .house
             .as_ref()
@@ -171,7 +172,7 @@ pub fn encode_red_alert_team_types(
         ];
 
         records.push((
-            team.name.clone().unwrap_or_default(),
+            name,
             tokens
                 .into_iter()
                 .filter(|token| !token.is_empty())
