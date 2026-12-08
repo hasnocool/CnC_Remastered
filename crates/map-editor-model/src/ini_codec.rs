@@ -132,7 +132,7 @@ impl IniDocument {
 
         // StringReader.ReadLine accepts CR, LF, and CRLF; split on either
         // terminator (the empty segment between CRLF is harmless).
-        for line in input.split(|character| character == '\\r' || character == '\\n') {
+        for line in input.split(|character| character == '\r' || character == '\n') {
             if let Some(name) = parse_section_header(line) {
                 document.add_section(name);
                 current_section = document
