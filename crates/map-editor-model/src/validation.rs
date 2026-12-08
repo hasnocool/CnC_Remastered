@@ -85,7 +85,7 @@ pub fn validate_team_types(
                 .enumerate()
                 .any(|(other_index, other)| {
                     other_index != index
-                        && names_equal_ordinal_ignore_case(
+                        && names_equal_ascii_ignore_case(
                             team.name.as_deref(),
                             other.name.as_deref(),
                         )
@@ -186,10 +186,10 @@ fn validate_name(
     }
 }
 
-/// Game/editor identifiers are ASCII. This helper intentionally uses ASCII
-/// ordinal folding, matching the source's case-insensitive comparison for the
-/// supported identifier alphabet without applying locale-sensitive casing.
-fn names_equal_ordinal_ignore_case(left: Option<&str>, right: Option<&str>) -> bool {
+/// The source uses .NET OrdinalIgnoreCase. This implementation currently
+/// matches its behavior for the ASCII game/editor identifier alphabet; exact
+/// non-ASCII ordinal folding remains an explicit parity gap.
+fn names_equal_ascii_ignore_case(left: Option<&str>, right: Option<&str>) -> bool {
     match (left, right) {
         (Some(left), Some(right)) => left.eq_ignore_ascii_case(right),
         _ => false,
