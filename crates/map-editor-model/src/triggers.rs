@@ -310,6 +310,16 @@ mod tests {
     }
 
     #[test]
+    fn unknown_source_enum_values_round_trip_without_normalization() {
+        assert_eq!(TriggerPersistantType::from_raw(91).raw(), 91);
+        assert_eq!(TriggerMultiStyleType::from_raw(-7).raw(), -7);
+        assert_eq!(
+            TriggerPersistantType::from_raw(91),
+            TriggerPersistantType::Other(91),
+        );
+    }
+
+    #[test]
     fn trigger_name_validation_is_case_insensitive() {
         assert!(trigger("ALPHA", 0).name_eq_ignore_ascii_case("alpha"));
         assert!(!trigger("ALPHA", 0).name_eq_ignore_ascii_case("bravo"));
