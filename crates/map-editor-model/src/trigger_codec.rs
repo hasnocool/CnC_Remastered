@@ -24,7 +24,7 @@ pub fn encode_tiberian_dawn_triggers(triggers: &[Trigger]) -> EncodedTriggerReco
                 trigger.event1.data.to_string(),
                 trigger.house.as_deref().unwrap_or_default().to_owned(),
                 trigger.action1.team.as_deref().unwrap_or_default().to_owned(),
-                (trigger.persistant_type as i32).to_string(),
+                trigger.persistant_type.raw().to_string(),
             ];
             Some((
                 name.to_owned(),
@@ -82,8 +82,8 @@ pub fn encode_red_alert_triggers(
             let tokens = [
                 (trigger.persistant_type as i32).to_string(),
                 house_id.to_string(),
-                (trigger.event_control as i32).to_string(),
-                (action_control as i32).to_string(),
+                trigger.event_control.raw().to_string(),
+                action_control.raw().to_string(),
                 exact_index(event_types, trigger.event1.event_type.as_deref()).to_string(),
                 team_index(teams, trigger.event1.team.as_deref()).to_string(),
                 trigger.event1.data.to_string(),
