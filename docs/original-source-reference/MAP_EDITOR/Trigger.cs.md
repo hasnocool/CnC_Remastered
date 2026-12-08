@@ -1,6 +1,6 @@
 # Trigger.cs — scenario trigger, event, and action records
 
-> **Source status: Body reviewed. Rust mapping: none.** Complete source body inspected at the pinned upstream commit.
+> **Source status: Body reviewed. Rust mapping: partial (records, staged edit, ordered collection delta); serializer/UI integration and original object-equality semantics remain open.** Complete source body inspected at the pinned upstream commit.
 
 - Upstream: [CnCTDRAMapEditor/Model/Trigger.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Model/Trigger.cs)
 - Upstream blob: 90f8ddce8c087a8c24ff111602540bade1d0a60c
@@ -30,6 +30,10 @@ Clone constructs a new Trigger, copies Name/PersistantType/House/EventControl, a
 
 Map stores triggers in ObservableCollection<Trigger>. On any collection change, Map scans every Building and resets a non-empty Building.Trigger to Trigger.None when no current Trigger.Name matches it. That handler does not scan CellTrigger cells or TeamType.Trigger references. Trigger names are mutable, and cleanup is collection-change driven rather than property-change driven.
 
-Name is nullable at the type level in this source and has no initializer; GetHashCode throws if it is null. Nested event/action references are initialized and privately set, so callers mutate their public properties rather than replace the nested objects through the Trigger API. The current Rust map-editor-model has no Trigger/TriggerEvent/TriggerAction model, collection, name-reference reconciliation, or clone contract.
+Name is nullable at the type level in this source and has no initializer; GetHashCode throws if it is null. Nested event/action references are initialized and privately set, so callers mutate their public properties rather than replace the nested objects through the Trigger API. The Rust branch `feat/team-types-model-transaction` now contains `Trigger`, `TriggerEvent`, `TriggerAction`, the source-valued persistence/event-control enums, and a deep-cloned `TriggersEdit`. Event/action data uses signed 64-bit integers; nullable source strings remain optional; enum discriminants preserve the upstream numeric values and the original `Persistant` spelling. TD and RA serialization remains deliberately separate.
 
-TD and RA serializers use their own trigger schemas; this shared editor object is not proof that both games serialize identical fields. No runtime tests or Rust parity tests were executed.
+`MapDocument` owns an ordered trigger collection. Its staged edit computes the same three MainForm passes using exact, case-sensitive name joins: remove old names absent from the staged list; add genuinely new names; then process every same-name pair by adding the staged clone before removing the old record. Stable internal entry IDs ensure a removal targets the original record even after preceding additions. The callback form emits each collection notification synchronously after applying that change and supplies the post-change collection, allowing the application host to mirror Map.Triggers_CollectionChanged and clear dangling building references. Name validation remains case-insensitive as in TriggersDialog, intentionally distinct from MainForm's case-sensitive reconciliation.
+
+The Rust record currently derives value equality for Rust-side comparisons; this is not the original C# Trigger.Equals(object) reference-equality behavior. GetHashCode/ToString parity, catalog-backed event/action selectors, TriggersDialog controls/limits, MainForm dirty-state integration, and TD/RA serializer integration remain open.
+
+TD and RA serializers use their own trigger schemas; this shared editor object is not proof that both games serialize identical fields. Model and transaction tests have been authored for defaults, deep cloning, case-sensitive reconciliation, three-pass ordering, add-before-remove replacement, deletion/addition, and cancel isolation. They have not been executed; no Rust build, formatting, Clippy, or retail validation is claimed. The dialog code-behind, designer, and ResX inventory statuses remain unchanged.
