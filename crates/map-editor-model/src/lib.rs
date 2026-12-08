@@ -563,6 +563,50 @@ mod tests {
     }
 
     #[test]
+    fn map_document_selects_team_type_decoder_by_variant() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let houses = vec![HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        }];
+        let techno_types = vec![TechnoTypeRef {
+            kind: TechnoTypeKind::Unit,
+            id: 1,
+            name: "1TNK".to_owned(),
+        }];
+        let td_records = vec![(
+            "TDTEAM".to_owned(),
+            "GoodGuy,0,1,0,0,1,7,8,3,4,0,0,1,0".to_owned(),
+        )];
+        let ra_records = vec![(
+            "RATEAM".to_owned(),
+            "2,31,7,3,8,9,0,1,1TNK:2,1,0:-4".to_owned(),
+        )];
+        let triggers = vec![Trigger {
+            name: Some("TRIG1".to_owned()),
+            ..Trigger::default()
+        }];
+        let td_decoded = td
+            .decode_team_types(&td_records, &houses, &techno_types, &[], &[])
+            .unwrap();
+        let ra_decoded = ra
+            .decode_team_types(
+                &ra_records,
+                &houses,
+                &techno_types,
+                &["Attack".to_owned()],
+                &triggers,
+            )
+            .unwrap();
+        assert!(td_decoded.team_types[0].is_learning);
+        assert!(td_decoded.team_types[0].is_prebuilt);
+        assert_eq!(ra_decoded.team_types[0].trigger, "TRIG1");
+        assert_eq!(ra_decoded.team_types[0].missions[0].mission.as_deref(), Some("Attack"));
+    }
+
+    #[test]
     fn map_document_selects_trigger_decoder_by_variant() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
