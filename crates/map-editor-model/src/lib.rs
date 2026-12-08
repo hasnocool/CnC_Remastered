@@ -1,6 +1,7 @@
 //! Initial portable map-editor document model.
 
 pub mod cell_metrics;
+pub mod ini_codec;
 pub mod new_map;
 pub mod team_types;
 pub mod team_type_codec;
@@ -11,6 +12,7 @@ pub mod triggers;
 pub mod validation;
 pub use new_map::{NewMapSelection, TheaterSlot};
 pub use cell_metrics::CellMetrics;
+pub use ini_codec::{IniDocument, IniKeyValue, IniSection};
 pub use trigger_decode::{
     decode_red_alert_triggers, decode_red_alert_triggers_source_compatible,
     decode_tiberian_dawn_triggers, DecodedTriggers, TriggerDecodeDiagnostic,
