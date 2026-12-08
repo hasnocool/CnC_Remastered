@@ -478,6 +478,22 @@ mod tests {
     }
 
     #[test]
+    fn map_document_selects_trigger_wire_schema_by_variant() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let mut ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+        let mut trigger = Trigger::default();
+        trigger.name = Some("ALPHA".to_owned());
+        td.add_trigger(trigger.clone());
+        ra.add_trigger(trigger);
+
+        let td_records = td.encode_triggers(&[], &[], &[]);
+        let ra_records = ra.encode_triggers(&[], &[], &[]);
+        assert_eq!(td_records[0].1.split(',').count(), 6);
+        assert_eq!(ra_records[0].1.split(',').count(), 18);
+    }
+
+    #[test]
     fn staged_team_and_trigger_edits_expose_variant_validation() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
