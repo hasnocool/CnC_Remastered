@@ -43,7 +43,9 @@ Edits a cloned working set of map triggers. The dialog adapts its controls to TD
 The dialog edits cloned collections rather than mutating the map's live list during editing; callers must apply the returned collection on acceptance and discard it on cancellation. TD and RA expose different schemas.
 
 ## Rust mapping
-No Rust implementation path is claimed here. Map UI behavior to a future editor frontend separately from game-format model semantics; verify serialization and undo/redo contracts before declaring parity.
+The feature branch now contains `map-editor-model::triggers`, deep-cloned `TriggersEdit` transactions, exact three-pass MainForm collection deltas, building-trigger reference cleanup, explicit TD/RA validation, and separate TD/RA trigger record readers/writers. RA parsing preserves unknown enum discriminants, applies source-configured legacy union repair and Text Trigger clamping, and resolves forward team/trigger indexes after all records load. The transaction helper keeps building references valid through same-name replacement and clears dangling references to `Trigger.None` after deletion.
+
+This is not a Rust UI port. WinForms layout/designer/resources, catalog-bound event/action controls, numeric/dropdown editor behavior, keyboard/context-menu interaction, add/remove UI state, MainForm dirty-state integration, and exact C# reference-equality behavior remain open. The dialog's six source inventory entries remain at their existing review statuses and are not promoted to Rust-mapped, Tested, or Complete.
 
 ## Outstanding audit
 - [ ] Exact private fields, event handlers, method signatures, and all branches.
