@@ -167,3 +167,10 @@ The feature branch now includes `map-editor-model::team_type_codec` with separat
 `MapDocument::encode_team_types` dispatches by GameVariant and accepts the ordered RA mission/trigger catalogs from the plugin host. The implementation returns typed errors for missing required house/techno references rather than reproducing a null-reference crash. It is a TeamTypes value-record writer only: no INI parser/section collection, catalog resolver, diagnostics, full scenario save/load, or trigger writer is included. The TD and RA schemas remain deliberately separate.
 
 Validation and codec tests have been authored but not executed. No build, formatting, Clippy, UI, serializer round-trip, or retail validation is claimed.
+
+
+## Rust trigger writer tranche
+
+The feature branch now includes `map-editor-model::trigger_codec` with distinct TD and RA record writers. TD writes the source's compact six values (Event1 type, Action1 type, Event1 data, house, Action1 team, persistence) and filters empty fields before joining, preserving the original writer's positional compaction quirk. RA emits exactly 18 fields in source order, resolves house/team/trigger names with the source case-insensitive equality paths, resolves event/action catalog strings by exact match, and derives ActionControl from Action2's action index (>0 is And; index zero or missing is Only). `MapDocument::encode_triggers` selects the writer by GameVariant and takes RA catalog slices in source order.
+
+These are record-value writers, not full trigger parsing or INI section support. The RA reader's legacy union repair and Text Trigger 1–209 clamping are not performed by the writer; they are load-time semantics and remain to be ported in a parser. Catalog fallback behavior, diagnostics, full scenario integration, and exact .NET Unicode ordinal comparison remain open. Tests are authored but not executed.
