@@ -294,7 +294,9 @@ pub fn decode_red_alert_team_types(
 
 fn next_token<'a>(tokens: &'a [&'a str], cursor: &mut usize) -> Option<&'a str> {
     let token = tokens.get(*cursor).copied();
-    *cursor += usize::from(token.is_some());
+    if token.is_some() {
+        *cursor += 1;
+    }
     token
 }
 
