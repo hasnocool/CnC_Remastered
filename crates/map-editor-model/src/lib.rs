@@ -674,6 +674,59 @@ mod tests {
     }
 
     #[test]
+    fn ini_sections_round_trip_through_td_team_and_trigger_codecs() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let houses = vec![HouseTypeRef {
+            id: 2,
+            name: "GoodGuy".to_owned(),
+        }];
+        let techno_types = vec![TechnoTypeRef {
+            kind: TechnoTypeKind::Unit,
+            id: 1,
+            name: "1TNK".to_owned(),
+        }];
+        let source = IniDocument::parse(
+            "[TeamTypes]\nTDTEAM=GoodGuy,0,1,0,0,1,7,8,3,4,0,0,1,0\n\n[Triggers]\nALPHA=EVENT,ACTION,12,goodguy,TEAM,2\n",
+        );
+
+        let decoded_teams = map
+            .decode_team_types_section(
+                source.section("TeamTypes").unwrap(),
+                &houses,
+                &techno_types,
+                &[],
+            )
+            .unwrap();
+        let mut team_edit = map.begin_team_types_edit();
+        team_edit.team_types_mut().extend(decoded_teams.team_types);
+        map.commit_team_types_edit(team_edit);
+
+        let decoded_triggers = map
+            .decode_triggers_section(
+                source.section("Triggers").unwrap(),
+                &houses,
+                &["EVENT".to_owned()],
+                &["ACTION".to_owned()],
+            )
+            .unwrap();
+        for trigger in decoded_triggers.triggers {
+            map.add_trigger(trigger);
+        }
+
+        let team_section = map.encode_team_types_section(&[]).unwrap();
+        let trigger_section = map.encode_triggers_section(&houses, &[], &[]);
+        assert_eq!(
+            team_section.get("TDTEAM"),
+            Some("GoodGuy,0,1,0,0,1,7,8,3,4,0,0,1,0")
+        );
+        assert_eq!(
+            trigger_section.get("ALPHA"),
+            Some("EVENT,ACTION,12,GoodGuy,TEAM,2")
+        );
+    }
+
+    #[test]
     fn map_document_uses_variant_specific_trigger_ini_section_names() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
