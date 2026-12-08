@@ -676,6 +676,23 @@ mod tests {
     }
 
     #[test]
+    fn map_document_uses_variant_specific_trigger_ini_section_names() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+        let ra = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
+
+        let td_team_types = td.encode_team_types_section(&[], &[]).unwrap();
+        let ra_team_types = ra.encode_team_types_section(&[], &[]).unwrap();
+        let td_triggers = td.encode_triggers_section(&[], &[], &[]);
+        let ra_triggers = ra.encode_triggers_section(&[], &[], &[]);
+
+        assert_eq!(td_team_types.name(), "TeamTypes");
+        assert_eq!(ra_team_types.name(), "TeamTypes");
+        assert_eq!(td_triggers.name(), "Triggers");
+        assert_eq!(ra_triggers.name(), "Trigs");
+    }
+
+    #[test]
     fn map_document_selects_team_type_wire_schema_by_variant() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut td = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
