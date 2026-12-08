@@ -55,7 +55,7 @@ Both TD and RA GamePlugin implementations use this codec for scenario sections a
 
 Preserve case-insensitive ordered section/key semantics, duplicate merge/overwrite behavior, lexical parsing separately from variant-specific schemas, explicit converter context, and unknown-section order. Test full-line comments, semicolon truncation, empty/repeated sections, malformed lines, duplicate keys, culture behavior, yes/no bool fallback, unsupported converters, exception propagation, nonserialized properties and INIDiff case handling.
 
-Eight INI codec tests are authored but have not been executed. Exact non-ASCII .NET OrdinalIgnoreCase folding remains open; the current collection comparer matches the ASCII scenario identifier alphabet. Full INI reflection/converter parity, INIDiff parity, automatic unknown-section round-trip, whole-map load/save lifecycle, and retail validation remain open. No build, test, formatting, or Clippy run is claimed.
+Nine INI codec tests are authored but have not been executed. Exact non-ASCII .NET OrdinalIgnoreCase folding remains open; the current collection comparer matches the ASCII scenario identifier alphabet. Runtime TypeDescriptor discovery, exact culture-sensitive converter parity, automatic unknown-section round-trip, whole-map load/save lifecycle, and retail validation remain open. INIDiff now has a partial typed mapping, documented below. No build, test, formatting, or Clippy run is claimed.
 
 
 ## INIDiff and typed section-property schema
