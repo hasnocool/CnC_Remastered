@@ -49,10 +49,10 @@ Convenience overloads pass null context. MapContext-aware converters therefore r
 
 ## Callers and Rust comparison
 
-Both TD and RA GamePlugin implementations use this codec for scenario sections and preserve unrecognized sections by extracting recognized ones and retaining the remainder. SteamSection and MapSection records rely on TypeDescriptor conversion/default metadata. Rust currently has raw TD BIN and RA MapPack decoders, but no ordered editor INI document, reflection/converter equivalent, unknown-section round-trip model or complete scenario serializer.
+Both TD and RA GamePlugin implementations use this codec for scenario sections and preserve unrecognized sections by extracting recognized ones and retaining the remainder. SteamSection and MapSection records rely on TypeDescriptor conversion/default metadata. Rust now has `map-editor-model::ini_codec` with ordered sections and keys, ASCII case-insensitive lookup, duplicate section merge, duplicate key overwrite-in-place, source-compatible section/key regex behavior, full-line comment skipping, first-semicolon value truncation, section extraction/removal, and Windows CRLF formatting. `MapDocument` now bridges TeamTypes and Triggers section records to the separate TD/RA readers and writers, including the RA `[Trigs]` versus TD `[Triggers]` section-name difference. The codec does not yet implement TypeDescriptor/reflection conversion, INIDiff, culture-sensitive typed conversion, or automatic plugin unknown-section preservation.
 
 ## Port requirements and tests
 
 Preserve case-insensitive ordered section/key semantics, duplicate merge/overwrite behavior, lexical parsing separately from variant-specific schemas, explicit converter context, and unknown-section order. Test full-line comments, semicolon truncation, empty/repeated sections, malformed lines, duplicate keys, culture behavior, yes/no bool fallback, unsupported converters, exception propagation, nonserialized properties and INIDiff case handling.
 
-No Rust implementation or tests were changed/executed in this audit. No claim of Rust mapping, testing or completion is made.
+Six INI codec tests are authored but have not been executed. Exact non-ASCII .NET OrdinalIgnoreCase folding remains open; the current collection comparer matches the ASCII scenario identifier alphabet. Full INI reflection/converter parity, INIDiff parity, automatic unknown-section round-trip, whole-map load/save lifecycle, and retail validation remain open. No build, test, formatting, or Clippy run is claimed.
