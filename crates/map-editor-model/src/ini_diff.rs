@@ -15,7 +15,7 @@ pub enum IniDiffType {
 }
 
 impl IniDiffType {
-    pub const ADDED_OR_UPDATED: u8 = Self::Added as u8 | Self::Updated as u8;
+    pub const ADDED_OR_UPDATED: i32 = Self::Added as i32 | Self::Updated as i32;
 
     pub const fn prefix(self) -> &'static str {
         match self {
