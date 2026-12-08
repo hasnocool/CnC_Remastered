@@ -178,7 +178,7 @@ mod tests {
         assert_eq!(records.len(), 1);
         assert_eq!(
             records[0],
-            ("TRIG1".to_owned(), "None,None,10,goodguy,,2".to_owned())
+            ("TRIG1".to_owned(), "None,None,10,goodguy,2".to_owned())
         );
     }
 
