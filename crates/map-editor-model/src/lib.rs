@@ -408,6 +408,30 @@ mod tests {
     }
 
     #[test]
+    fn staged_team_and_trigger_edits_expose_variant_validation() {
+        let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
+        let map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("valid map");
+
+        let mut team_edit = map.begin_team_types_edit();
+        let mut long_team = TeamType::default();
+        long_team.name = Some("TOO-LONG-NAME".to_owned());
+        team_edit.team_types_mut().push(long_team);
+        assert!(team_edit.validate(GameVariant::TiberianDawn).iter().any(|issue| {
+            issue.record_kind == EditorRecordKind::TeamType
+                && issue.code == EditorValidationCode::NameTooLong
+        }));
+
+        let mut trigger_edit = map.begin_triggers_edit();
+        let mut long_trigger = Trigger::default();
+        long_trigger.name = Some("TOOLONG".to_owned());
+        trigger_edit.triggers_mut().push(long_trigger);
+        assert!(trigger_edit.validate(GameVariant::TiberianDawn).iter().any(|issue| {
+            issue.record_kind == EditorRecordKind::Trigger
+                && issue.code == EditorValidationCode::NameTooLong
+        }));
+    }
+
+    #[test]
     fn cancelling_team_type_edit_preserves_original_collection_and_nested_data() {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
