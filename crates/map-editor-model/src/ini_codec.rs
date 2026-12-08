@@ -78,6 +78,26 @@ impl IniSection {
         true
     }
 
+    /// Copies this ordered section into the record-pair shape used by the
+    /// variant-specific TeamTypes and Triggers codecs.
+    pub fn records(&self) -> Vec<(String, String)> {
+        self.entries
+            .iter()
+            .map(|entry| (entry.key.clone(), entry.value.clone()))
+            .collect()
+    }
+
+    pub fn from_records(
+        name: impl Into<String>,
+        records: impl IntoIterator<Item = (String, String)>,
+    ) -> Self {
+        let mut section = Self::new(name);
+        for (key, value) in records {
+            section.set(key, value);
+        }
+        section
+    }
+
     pub fn iter(&self) -> impl ExactSizeIterator<Item = (&str, &str)> + '_ {
         self.entries
             .iter()
