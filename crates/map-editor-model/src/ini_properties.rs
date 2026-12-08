@@ -205,7 +205,7 @@ impl<T: 'static> IniSectionSchema<T> {
         Ok(())
     }
 
-    pub fn property_names(&self) -> impl ExactSizeIterator<Item = &'static str> + '_ {
+    pub fn property_names(&self) -> impl Iterator<Item = &'static str> + '_ {
         self.properties.iter().filter(|property| property.serialized).map(|property| property.name)
     }
 }
