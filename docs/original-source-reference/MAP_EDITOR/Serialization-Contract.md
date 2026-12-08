@@ -151,3 +151,10 @@ Rust has no equivalent editor INI parser/writer. rts-core/src/inibin.rs is not t
 Template is a single-cell occupier with an always-true 1×1 mask; TemplateType owns multi-cell dimensions and IconMask. Overlay is a one-cell object whose occupancy mask comes from OverlayType and whose tint defaults white. Smudge carries Type, Icon, Data and tint but does not implement ICellOccupier. Terrain implements ICellOverlapper and ICellOccupier, delegates overlap bounds/mask to TerrainType, carries Trigger and tint, raises property changes for Type/Icon/Trigger, and clones those three logical fields (tint is not copied by Clone).
 
 Rust CellLayers stores optional numeric IDs and a template icon byte only. It does not yet represent these typed records, masks, notifications, trigger state or clone semantics. Source-body review does not establish Rust mapping or parity.
+
+
+## Rust editor-record validation tranche
+
+The feature branch now includes `map-editor-model::validation`, a shared validation API for the source dialog's collection and name constraints. TeamTypes validation covers 60 entries, TD/RA name lengths, empty and case-insensitive duplicate names, five class rows, and twenty mission rows. Trigger validation covers TD/RA collection and name limits plus empty and case-insensitive duplicate names. Length checks count UTF-16 code units to match .NET string length for non-ASCII inputs. The validator is explicit and returns structured issues; it does not mutate records or conflate validation with serialization. TD and RA wire schemas remain independent.
+
+The authored validation tests are not evidence of execution. Build, test, formatting, Clippy, UI integration, serializer parity, and retail-asset validation remain open until run in a Rust-enabled checkout.
