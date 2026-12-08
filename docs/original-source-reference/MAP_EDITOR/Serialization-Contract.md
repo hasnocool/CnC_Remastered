@@ -158,3 +158,12 @@ Rust CellLayers stores optional numeric IDs and a template icon byte only. It do
 The feature branch now includes `map-editor-model::validation`, a shared validation API for the source dialog's collection and name constraints. TeamTypes validation covers 60 entries, TD/RA name lengths, empty and case-insensitive duplicate names, five class rows, and twenty mission rows. Trigger validation covers TD/RA collection and name limits plus empty and case-insensitive duplicate names. Length checks count UTF-16 code units to match .NET string length for non-ASCII inputs. The validator is explicit and returns structured issues; it does not mutate records or conflate validation with serialization. TD and RA wire schemas remain independent.
 
 The authored validation tests are not evidence of execution. Build, test, formatting, Clippy, UI integration, serializer parity, and retail-asset validation remain open until run in a Rust-enabled checkout.
+
+
+## Rust TeamTypes writer tranche
+
+The feature branch now includes `map-editor-model::team_type_codec` with separate TD and RA TeamTypes record writers. TD writes the five independent boolean fields, direct mission names, lower-case techno names, and trailing reinforcable/prebuilt flags. RA writes the packed flag bits, signed-byte house ID, origin-minus-one value, trigger index, upper-case techno names, and mission catalog indexes. The RA writer uses case-insensitive trigger-name matching and exact mission-name matching, matching the different source equality paths. Both writers preserve record order and the source writer's removal of empty comma-token fields.
+
+`MapDocument::encode_team_types` dispatches by GameVariant and accepts the ordered RA mission/trigger catalogs from the plugin host. The implementation returns typed errors for missing required house/techno references rather than reproducing a null-reference crash. It is a TeamTypes value-record writer only: no INI parser/section collection, catalog resolver, diagnostics, full scenario save/load, or trigger writer is included. The TD and RA schemas remain deliberately separate.
+
+Validation and codec tests have been authored but not executed. No build, formatting, Clippy, UI, serializer round-trip, or retail validation is claimed.
