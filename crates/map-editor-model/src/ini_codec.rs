@@ -78,6 +78,30 @@ impl IniSection {
         true
     }
 
+    /// Reads a value through the selected TypeConverter-equivalent codec.
+    /// Missing keys are reported separately from conversion failures.
+    pub fn get_typed<T: crate::IniValueCodec>(
+        &self,
+        key: &str,
+        context: &crate::IniConversionContext,
+    ) -> Result<T, crate::IniConversionError> {
+        let value = self
+            .get(key)
+            .ok_or_else(|| crate::IniConversionError::MissingKey(key.to_owned()))?;
+        T::parse_ini(value, context)
+    }
+
+    /// Formats and stores a typed value through its converter.
+    pub fn set_typed<T: crate::IniValueCodec>(
+        &mut self,
+        key: impl Into<String>,
+        value: &T,
+        context: &crate::IniConversionContext,
+    ) -> Result<(), crate::IniConversionError> {
+        self.set(key, value.format_ini(context)?);
+        Ok(())
+    }
+
     /// Copies this ordered section into the record-pair shape used by the
     /// variant-specific TeamTypes and Triggers codecs.
     pub fn records(&self) -> Vec<(String, String)> {
@@ -336,6 +360,20 @@ mod tests {
         assert_eq!(document.len(), 1);
         assert_eq!(document.section("basic").unwrap().get("name"), Some("Map"));
         assert!(!document.section("Basic").unwrap().contains("orphan"));
+    }
+
+    #[test]
+    fn typed_key_get_and_set_use_value_codecs() {
+        let context = crate::IniConversionContext::default();
+        let mut section = IniSection::new("Basic");
+        section.set_typed("Enabled", &true, &context).unwrap();
+        section.set_typed("Count", &42_i32, &context).unwrap();
+        assert_eq!(section.get_typed::<bool>("enabled", &context), Ok(true));
+        assert_eq!(section.get_typed::<i32>("COUNT", &context), Ok(42));
+        assert!(matches!(
+            section.get_typed::<i32>("Missing", &context),
+            Err(crate::IniConversionError::MissingKey(_))
+        ));
     }
 
     #[test]
