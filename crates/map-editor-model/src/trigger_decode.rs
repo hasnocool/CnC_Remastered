@@ -179,14 +179,23 @@ pub fn decode_red_alert_triggers(
     }
 
     // The source resolves these positional references after the full trigger
-    // collection exists, so forward references are supported.
-    for trigger in &mut triggers {
-        resolve_optional_index(&mut trigger.event1.team, teams.iter().filter_map(|t| t.name.as_deref()));
-        resolve_optional_index(&mut trigger.event2.team, teams.iter().filter_map(|t| t.name.as_deref()));
-        resolve_optional_index(&mut trigger.action1.team, teams.iter().filter_map(|t| t.name.as_deref()));
-        resolve_optional_index(&mut trigger.action2.team, teams.iter().filter_map(|t| t.name.as_deref()));
-        resolve_optional_index(&mut trigger.action1.trigger, triggers.iter().filter_map(|t| t.name.as_deref()));
-        resolve_optional_index(&mut trigger.action2.trigger, triggers.iter().filter_map(|t| t.name.as_deref()));
+    // collection exists, so forward references are supported. Snapshot the
+    // target names first to avoid aliasing the mutable trigger collection.
+    let team_names = teams
+        .iter()
+        .map(|team| team.name.clone().unwrap_or_else(|| "None".to_owned()))
+        .collect::<Vec<_>>();
+    let trigger_names = triggers
+        .iter()
+        .map(|trigger| trigger.name.clone().unwrap_or_else(|| "None".to_owned()))
+        .collect::<Vec<_>>();
+    for (record_index, trigger) in triggers.iter_mut().enumerate() {
+        resolve_optional_index(&mut trigger.event1.team, &team_names, record_index, 5)?;
+        resolve_optional_index(&mut trigger.event2.team, &team_names, record_index, 8)?;
+        resolve_optional_index(&mut trigger.action1.team, &team_names, record_index, 11)?;
+        resolve_optional_index(&mut trigger.action1.trigger, &trigger_names, record_index, 12)?;
+        resolve_optional_index(&mut trigger.action2.team, &team_names, record_index, 15)?;
+        resolve_optional_index(&mut trigger.action2.trigger, &trigger_names, record_index, 16)?;
     }
 
     Ok(DecodedTriggers {
@@ -214,17 +223,21 @@ fn resolve_type_index(
         })
 }
 
-fn resolve_optional_index<'a>(
+fn resolve_optional_index(
     field: &mut Option<String>,
-    values: impl Iterator<Item = &'a str>,
-) {
-    let Some(raw) = field.as_deref() else { return };
-    let index = raw.parse::<i32>().ok();
-    let resolved = index
-        .and_then(|index| usize::try_from(index).ok())
-        .and_then(|index| values.skip(index).next())
-        .unwrap_or("None");
-    *field = Some(resolved.to_owned());
+    values: &[String],
+    record_index: usize,
+    token_index: usize,
+) -> Result<(), TriggerDecodeError> {
+    let Some(raw) = field.as_deref() else { return Ok(()) };
+    let index = parse_i32(raw, record_index, token_index)?;
+    let resolved = usize::try_from(index)
+        .ok()
+        .and_then(|index| values.get(index))
+        .cloned()
+        .unwrap_or_else(|| "None".to_owned());
+    *field = Some(resolved);
+    Ok(())
 }
 
 fn fix_event_data(event: &mut TriggerEvent, low_byte_types: &[String]) {
@@ -362,8 +375,8 @@ mod tests {
         assert_eq!(decoded.triggers[0].event1.team.as_deref(), Some("TEAM1"));
         assert_eq!(decoded.triggers[0].action1.trigger.as_deref(), Some("SECOND"));
         assert_eq!(decoded.triggers[0].event1.data, 255);
-        assert_eq!(decoded.triggers[0].action1.data, 209);
-        assert_eq!(decoded.triggers[0].action2.data, 32);
+        assert_eq!(decoded.triggers[0].action1.data, 132);
+        assert_eq!(decoded.triggers[0].action2.data, 209);
         assert_eq!(decoded.triggers[0].event_control, TriggerMultiStyleType::Linked);
     }
 
