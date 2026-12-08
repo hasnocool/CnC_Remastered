@@ -8,6 +8,14 @@ use rts_core::GameVariant;
 
 use crate::{TeamType, Trigger};
 
+pub const MAX_TEAM_TYPES: usize = 60;
+pub const TD_TEAM_TYPE_NAME_MAX_UTF16: usize = 8;
+pub const RA_TEAM_TYPE_NAME_MAX_UTF16: usize = 23;
+pub const TD_TRIGGER_COUNT_MAX: usize = 80;
+pub const RA_TRIGGER_COUNT_MAX: usize = 200;
+pub const TD_TRIGGER_NAME_MAX_UTF16: usize = 4;
+pub const RA_TRIGGER_NAME_MAX_UTF16: usize = 23;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EditorRecordKind {
     TeamType,
@@ -64,13 +72,13 @@ pub fn validate_team_types(
     team_types: &[TeamType],
 ) -> Vec<EditorValidationIssue> {
     let mut issues = Vec::new();
-    if team_types.len() > 60 {
+    if team_types.len() > MAX_TEAM_TYPES {
         issues.push(EditorValidationIssue::collection(EditorRecordKind::TeamType));
     }
 
     let max_name_length = match variant {
-        GameVariant::TiberianDawn => 8,
-        GameVariant::RedAlert => 23,
+        GameVariant::TiberianDawn => TD_TEAM_TYPE_NAME_MAX_UTF16,
+        GameVariant::RedAlert => RA_TEAM_TYPE_NAME_MAX_UTF16,
     };
 
     for (index, team) in team_types.iter().enumerate() {
@@ -122,8 +130,8 @@ pub fn validate_triggers(
 ) -> Vec<EditorValidationIssue> {
     let mut issues = Vec::new();
     let (max_count, max_name_length) = match variant {
-        GameVariant::TiberianDawn => (80, 4),
-        GameVariant::RedAlert => (200, 23),
+        GameVariant::TiberianDawn => (TD_TRIGGER_COUNT_MAX, TD_TRIGGER_NAME_MAX_UTF16),
+        GameVariant::RedAlert => (RA_TRIGGER_COUNT_MAX, RA_TRIGGER_NAME_MAX_UTF16),
     };
 
     if triggers.len() > max_count {
