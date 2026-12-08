@@ -150,7 +150,7 @@ pub fn validate_triggers(
                 .enumerate()
                 .any(|(other_index, other)| {
                     other_index != index
-                        && names_equal_ordinal_ignore_case(
+                        && names_equal_ascii_ignore_case(
                             trigger.name.as_deref(),
                             other.name.as_deref(),
                         )
