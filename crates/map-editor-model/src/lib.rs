@@ -874,7 +874,7 @@ mod tests {
         let dimensions = MapDimensions::new(4, 4).expect("valid dimensions");
         let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("valid map");
         let source = IniDocument::parse(
-            "[Basic]\\nName=RedAlert\\n\\n[TeamTypes]\\n\\n[Trigs]\\n\\n[Triggers]\\nLegacy=Preserve\\n\\n[ThirdParty]\\nPayload=KeepMe\\n",
+            "[Basic]\nName=RedAlert\n\n[TeamTypes]\n\n[Trigs]\n\n[Triggers]\nLegacy=Preserve\n\n[ThirdParty]\nPayload=KeepMe\n",
         );
         map.load_team_and_trigger_sections(&source, &[], &[], &[], &[], &[]).unwrap();
         assert_eq!(
