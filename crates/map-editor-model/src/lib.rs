@@ -40,7 +40,9 @@ pub use triggers::{
 };
 pub use validation::{
     validate_team_types, validate_triggers, EditorRecordKind, EditorValidationCode,
-    EditorValidationIssue,
+    EditorValidationIssue, MAX_TEAM_TYPES, TD_TEAM_TYPE_NAME_MAX_UTF16,
+    RA_TEAM_TYPE_NAME_MAX_UTF16, TD_TRIGGER_COUNT_MAX, RA_TRIGGER_COUNT_MAX,
+    TD_TRIGGER_NAME_MAX_UTF16, RA_TRIGGER_NAME_MAX_UTF16,
 };
 
 use serde::{Deserialize, Serialize};
