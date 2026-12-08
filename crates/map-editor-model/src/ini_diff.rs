@@ -11,6 +11,7 @@ pub enum IniDiffType {
     Added = 1,
     Removed = 2,
     Updated = 4,
+    AddedOrUpdated = 5,
 }
 
 impl IniDiffType {
@@ -21,7 +22,7 @@ impl IniDiffType {
             Self::Added => "+",
             Self::Removed => "-",
             Self::Updated => "@",
-            Self::None => "",
+            Self::None | Self::AddedOrUpdated => "",
         }
     }
 }
@@ -202,6 +203,15 @@ mod tests {
 
     fn document(text: &str) -> IniDocument {
         IniDocument::parse(text)
+    }
+
+    #[test]
+    fn diff_type_preserves_source_flag_values_and_composite() {
+        assert_eq!(IniDiffType::None as u8, 0);
+        assert_eq!(IniDiffType::Added as u8, 1);
+        assert_eq!(IniDiffType::Removed as u8, 2);
+        assert_eq!(IniDiffType::Updated as u8, 4);
+        assert_eq!(IniDiffType::AddedOrUpdated as u8, 5);
     }
 
     #[test]
