@@ -4,6 +4,7 @@ pub mod cell_metrics;
 pub mod new_map;
 pub mod team_types;
 pub mod team_type_codec;
+pub mod team_type_decode;
 pub mod trigger_codec;
 pub mod trigger_decode;
 pub mod triggers;
@@ -16,6 +17,11 @@ pub use trigger_decode::{
 };
 pub use trigger_codec::{
     encode_red_alert_triggers, encode_tiberian_dawn_triggers, EncodedTriggerRecords,
+};
+pub use team_type_decode::{
+    decode_red_alert_team_types, decode_tiberian_dawn_team_types, DecodedTeamTypes,
+    TeamTypeDecodeDiagnostic, TeamTypeDecodeDiagnosticCode, TeamTypeDecodeError,
+    MAX_TEAM_CLASSES, MAX_TEAM_MISSIONS,
 };
 pub use team_type_codec::{
     encode_red_alert_team_types, encode_tiberian_dawn_team_types, EncodedTeamTypeRecords,
@@ -189,6 +195,33 @@ impl MapDocument {
     /// ownership belongs to the future application/plugin host, not MapDocument.
     pub fn commit_team_types_edit(&mut self, edit: TeamTypesEdit) {
         self.team_types = edit.into_staged();
+    }
+
+    /// Decodes TeamTypes records using this document's variant-specific schema.
+    ///
+    /// RA mission and trigger catalogs must be supplied in source order. The
+    /// resulting records are returned separately so the host can apply them
+    /// within its own load/update transaction.
+    pub fn decode_team_types(
+        &self,
+        records: &[(String, String)],
+        houses: &[HouseTypeRef],
+        techno_types: &[TechnoTypeRef],
+        team_mission_names: &[String],
+        triggers: &[Trigger],
+    ) -> Result<DecodedTeamTypes, TeamTypeDecodeError> {
+        match self.variant {
+            GameVariant::TiberianDawn => {
+                decode_tiberian_dawn_team_types(records, houses, techno_types)
+            }
+            GameVariant::RedAlert => decode_red_alert_team_types(
+                records,
+                houses,
+                techno_types,
+                team_mission_names,
+                triggers,
+            ),
+        }
     }
 
     /// Encodes this document's TeamTypes using its own game variant's wire schema.
