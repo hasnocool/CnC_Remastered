@@ -130,7 +130,9 @@ impl IniDocument {
         let mut document = Self::new();
         let mut current_section: Option<usize> = None;
 
-        for line in input.lines() {
+        // StringReader.ReadLine accepts CR, LF, and CRLF; split on either
+        // terminator (the empty segment between CRLF is harmless).
+        for line in input.split(|character| character == '\\r' || character == '\\n') {
             if let Some(name) = parse_section_header(line) {
                 document.add_section(name);
                 current_section = document
@@ -286,6 +288,14 @@ mod tests {
         assert_eq!(document.len(), 1);
         assert_eq!(document.section("basic").unwrap().get("name"), Some("Map"));
         assert!(!document.section("Basic").unwrap().contains("orphan"));
+    }
+
+    #[test]
+    fn parser_accepts_lone_carriage_return_line_endings() {
+        let document = IniDocument::parse("[Basic]\rName=Map\rPlayer=P1");
+        let section = document.section("Basic").unwrap();
+        assert_eq!(section.get("Name"), Some("Map"));
+        assert_eq!(section.get("Player"), Some("P1"));
     }
 
     #[test]
