@@ -34,7 +34,7 @@ pub enum MapDocumentError {
     DuplicateWaypoint(u16),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MapDocument {
     variant: GameVariant,
     dimensions: MapDimensions,
