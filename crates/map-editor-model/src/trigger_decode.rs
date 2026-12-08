@@ -210,7 +210,7 @@ fn resolve_type_index(
     record_index: usize,
     catalog_name: &'static str,
 ) -> Result<String, TriggerDecodeError> {
-    let index = raw_index.parse::<i32>().ok();
+    let index = raw_index.trim().parse::<i32>().ok();
     if let Some(value) = index.and_then(|index| usize::try_from(index).ok()).and_then(|i| catalog.get(i)) {
         return Ok(value.clone());
     }
@@ -268,7 +268,7 @@ fn parse_i8(
     record_index: usize,
     token_index: usize,
 ) -> Result<i8, TriggerDecodeError> {
-    value.parse().map_err(|_| TriggerDecodeError::InvalidNumber {
+    value.trim().parse().map_err(|_| TriggerDecodeError::InvalidNumber {
         record_index,
         token_index,
         value: value.to_owned(),
