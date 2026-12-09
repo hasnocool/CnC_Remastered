@@ -1,6 +1,7 @@
 //! Initial portable map-editor document model.
 
 pub mod cell_metrics;
+pub mod ini_document;
 pub mod mission_catalogs;
 pub mod new_map;
 pub mod team_type;

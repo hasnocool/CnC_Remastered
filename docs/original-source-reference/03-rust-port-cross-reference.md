@@ -325,6 +325,14 @@ All three ResX files are the same blob and contain zero actual data/metadata/ass
 CnCTDRAMapEditor/Dialogs/NewMapDialog.cs selection semantics map to crates/map-editor-model/src/new_map.rs. NewMapSelection preserves the TD default, three ordered radio slots, exact TD/RA labels, slot retention across variant changes, and the no-selection/null state. Four tests are authored but not executed. The frontend and MainForm post-accept plugin/asset lifecycle remain unported. MapSettingsDialog has no Rust UI mapping; its tree, tracker bindings and native Win32 checkbox behavior remain frontend work.
 
 
+## Ordered INI document primitives — 6U-B-F.4
+
+| Original source | Responsibility | Rust mapping / remaining gap |
+|---|---|---|
+| `CnCTDRAMapEditor/Utility/INI.cs` | Case-insensitive ordered section/key collections; lexical parsing/encoding; reflection-based section conversion; INIDiff/INISectionDiff. | `crates/map-editor-model/src/ini_document.rs` ports the ordered document model, source-compatible section/key scanning, duplicate merge/replacement, extraction/removal and deterministic encoding. Reflection/TypeDescriptor conversion, NonSerializedINIKey attributes and diff construction/formatting are not ported. The Rust module is not yet wired into scenario GamePlugin loading/saving. |
+
+The implementation preserves original key spelling/position on case-insensitive replacement, merges repeated section headers, ignores preamble lines and comments, retains whitespace in values, and truncates values at the first semicolon. Five focused unit tests were added but not executed in this environment.
+
 ## Team and trigger dialog/model mapping — 6U-B-D
 
 | Original source | Responsibility established from pinned source | Current Rust location / status |

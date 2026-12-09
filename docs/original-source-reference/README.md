@@ -61,3 +61,8 @@ MapSettingsDialog and NewMapDialog source audits are in MAP_EDITOR/Dialogs/MapSe
 ## Team and trigger editor dialogs — 6U-B-D
 
 The TeamTypesDialog and TriggersDialog code-behind, generated designers, resource XML and MainForm commit paths are audited in [TeamTypesDialog](MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md), [TriggersDialog](MAP_EDITOR/Dialogs/TriggersDialog.cs.md), and [transaction comparison](MAP_EDITOR/Dialogs/Team-Trigger-Dialog-Comparison.md). Code-behind is Body reviewed, designers Header reviewed and ResX Resource reviewed. No Rust team/trigger mapping or executed parity test is claimed.
+
+
+## Ordered INI document primitives — 6U-B-F.4
+
+The first host-neutral portion of `Utility/INI.cs` is implemented in `crates/map-editor-model/src/ini_document.rs`: ordered case-insensitive section/key collections and lexical parse/encode behavior. Reflection-based property conversion, `NonSerializedINIKeyAttribute`, structural diff types, and integration into TD/RA GamePlugin section processing remain outstanding. See [the source-to-Rust cross-reference](03-rust-port-cross-reference.md).

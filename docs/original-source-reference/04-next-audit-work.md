@@ -392,3 +392,14 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 1. Integrate row codecs into the existing ordered INI parser/writer after auditing duplicate keys, case, whitespace, comments, and round-trip behavior.
 2. Add typed placed Building.Trigger references and source-exact cleanup when the last exact case-sensitive trigger name disappears. Do not clear TeamType.Trigger or CellTrigger.
 3. Continue MapPanel invalidation/render callbacks, then ObjectProperties/PropertiesComboBox and TeamTypesDialog/TriggersDialog.
+
+
+## Implementation tranche 6U-B-F.4 — ordered INI document primitives (2026-12-09)
+
+- Refreshed target main at `b764a06923b6f8c912f2f54d659306850c5d7ff9`, commit tree `9ae73bc7a615488e9baca07ad7637935095cf366`; fetched the complete recursive target tree (578 entries, truncated=false) and pinned upstream recursive tree (1,375 entries, truncated=false; 1,331 blobs). Re-read current inventory, roadmap, Rust cross-reference and index.
+- Fetched the complete pinned `CnCTDRAMapEditor/Utility/INI.cs` body (18,330 bytes; blob `644962ee1633100acb4e1c9e5733b480f8bdaa9d`). Inspected all ordered collection operations, parser regex behavior, encoding, diff constructors/formatting, TypeDescriptor conversion, bool yes/no fallback, and NonSerializedINIKey handling.
+- Confirmed lexical source behavior: section regex accepts leading whitespace and text after closing bracket; key regex accepts leading whitespace, trims whitespace before '=', and captures value through but excluding first semicolon without trimming; comments are skipped only after a section exists; preamble is ignored; duplicate sections merge case-insensitively; duplicate keys replace values without changing insertion order/spelling.
+- Added `crates/map-editor-model/src/ini_document.rs`: ordered case-insensitive section/key collections, add/remove/extract, repeated-section merge, lexical parser and deterministic encoder. Added five unit tests for ordering/case replacement, preamble/comments/repeated sections, value whitespace/semicolon, permissive section headers, and extraction/removal. Registered the module in the existing crate.
+- Updated the inventory note, Rust cross-reference, README and roadmap. The source inventory row remains Body reviewed, not Rust-mapped: reflection-based TypeDescriptor conversion, NonSerializedINIKey, INIDiff/INISectionDiff, and GamePlugin integration remain incomplete.
+- No Rust tests, cargo check, rustfmt or Clippy were executed: this remote GitHub-only run has no mounted checkout/toolchain execution. No test pass is claimed.
+- Next: port the complete INIDiff/INISectionDiff semantics (including source dictionary ordering and comparer behavior), then add explicit typed conversion adapters for scenario records; integrate INI document extraction/encoding into TD and RA plugin paths only after their section lifecycle and duplicate/unknown-section behavior are fully reconciled.
