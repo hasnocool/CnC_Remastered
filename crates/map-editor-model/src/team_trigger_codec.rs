@@ -917,7 +917,7 @@ mod tests {
 
         let before_team_count = document.team_types().len();
         let before_trigger_count = document.triggers().len();
-        let invalid = vec![("BROKEN".to_owned(), "not enough".to_owned())];
+        let invalid = vec![("BROKEN".to_owned(), "House,not-a-number".to_owned())];
         assert!(document
             .load_team_trigger_sections(&invalid, &[], &td_catalog)
             .is_err());
