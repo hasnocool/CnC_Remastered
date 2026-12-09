@@ -5,23 +5,73 @@ use serde::{Deserialize, Serialize};
 pub const TRIGGER_NONE: &str = "None";
 
 /// Original source spelling is retained, including Persistant.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[repr(i32)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TriggerPersistantType {
-    #[default]
-    Volatile = 0,
-    SemiPersistant = 1,
-    Persistant = 2,
+    Volatile,
+    SemiPersistant,
+    Persistant,
+    /// Preserves integer enum values not declared in the pinned C# enum.
+    Unknown(i32),
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[repr(i32)]
+impl Default for TriggerPersistantType {
+    fn default() -> Self { Self::Volatile }
+}
+
+impl TriggerPersistantType {
+    pub const fn from_source_value(value: i32) -> Self {
+        match value {
+            0 => Self::Volatile,
+            1 => Self::SemiPersistant,
+            2 => Self::Persistant,
+            other => Self::Unknown(other),
+        }
+    }
+
+    pub const fn source_value(self) -> i32 {
+        match self {
+            Self::Volatile => 0,
+            Self::SemiPersistant => 1,
+            Self::Persistant => 2,
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TriggerMultiStyleType {
-    #[default]
-    Only = 0,
-    And = 1,
-    Or = 2,
-    Linked = 3,
+    Only,
+    And,
+    Or,
+    Linked,
+    /// Preserves integer enum values not declared in the pinned C# enum.
+    Unknown(i32),
+}
+
+impl Default for TriggerMultiStyleType {
+    fn default() -> Self { Self::Only }
+}
+
+impl TriggerMultiStyleType {
+    pub const fn from_source_value(value: i32) -> Self {
+        match value {
+            0 => Self::Only,
+            1 => Self::And,
+            2 => Self::Or,
+            3 => Self::Linked,
+            other => Self::Unknown(other),
+        }
+    }
+
+    pub const fn source_value(self) -> i32 {
+        match self {
+            Self::Only => 0,
+            Self::And => 1,
+            Self::Or => 2,
+            Self::Linked => 3,
+            Self::Unknown(value) => value,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]

@@ -4,14 +4,16 @@ pub mod cell_metrics;
 pub mod mission_catalogs;
 pub mod new_map;
 pub mod team_type;
+pub mod team_trigger_codec;
 pub mod trigger;
 pub use cell_metrics::CellMetrics;
-pub use mission_catalogs::{mission_types, team_mission_types};
+pub use mission_catalogs::{action_types, event_types, mission_types, team_mission_types};
 pub use new_map::{NewMapSelection, TheaterSlot};
-pub use team_type::{TeamType, TeamTypeClass, TeamTypeMission};
+pub use team_type::{TeamType, TeamTypeClass, TeamTypeMission, TEAM_TYPE_NONE};
+pub use team_trigger_codec::{encode_team_trigger_sections, parse_team_trigger_sections, EncodedTeamTriggerSections, ParsedTeamTriggerSections, ScenarioHouse, TeamTriggerCodecCatalog, TeamTriggerCodecDiagnostic, TeamTriggerCodecError, MAX_TEAM_CLASSES, MAX_TEAM_MISSIONS};
 pub use trigger::{
     Trigger, TriggerAction, TriggerCollectionChange, TriggerEvent, TriggerMultiStyleType,
-    TriggerPersistantType,
+    TriggerPersistantType, TRIGGER_NONE,
 };
 
 use serde::{Deserialize, Serialize};
@@ -240,6 +242,43 @@ impl MapDocument {
 
         self.triggers = working.into_iter().map(|(_, trigger)| trigger).collect();
         changes
+    }
+
+    /// Parses the source plugin's TeamTypes plus variant-specific Triggers/Trigs
+    /// section rows into this map. The document and catalog variants must match.
+    /// On parse failure the existing collections remain unchanged.
+    pub fn load_team_trigger_sections(
+        &mut self,
+        team_rows: &[(String, String)],
+        trigger_rows: &[(String, String)],
+        catalog: &TeamTriggerCodecCatalog,
+    ) -> Result<Vec<TeamTriggerCodecDiagnostic>, TeamTriggerCodecError> {
+        if self.variant != catalog.variant {
+            return Err(TeamTriggerCodecError::WrongVariant {
+                map: self.variant,
+                codec: catalog.variant,
+            });
+        }
+
+        let parsed = parse_team_trigger_sections(team_rows, trigger_rows, catalog)?;
+        self.team_types = parsed.team_types;
+        self.triggers = parsed.triggers;
+        Ok(parsed.diagnostics)
+    }
+
+    /// Encodes this map's ordered TeamTypes and variant-specific trigger rows.
+    pub fn encode_team_trigger_sections(
+        &self,
+        catalog: &TeamTriggerCodecCatalog,
+    ) -> Result<EncodedTeamTriggerSections, TeamTriggerCodecError> {
+        if self.variant != catalog.variant {
+            return Err(TeamTriggerCodecError::WrongVariant {
+                map: self.variant,
+                codec: catalog.variant,
+            });
+        }
+
+        encode_team_trigger_sections(&self.team_types, &self.triggers, catalog)
     }
 }
 
