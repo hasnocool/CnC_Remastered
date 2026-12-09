@@ -313,3 +313,26 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 5. Start Rust typed scenario records only after field widths, variant semantics, mutation transactions and serializer round trips are specified.
 
 - Follow-up detail from the complete caller/subscriber trace: Map.Triggers.CollectionChanged scans placed Buildings and clears unresolved Building.Trigger names (Map.cs line 667); MainForm's subscriber refreshes available tools (MainForm.cs line 1148). A case-only trigger rename can clear building references because the host diff removes the old name before adding the new spelling. Preserve and test this source behavior explicitly.
+
+
+## Tranche 6U-B-E — ErrorMessageBox and InviteMessageBox (completed)
+
+- Refreshed target main at `c78d857524acdbf077416e38b42c3339b3ada7ed`, tree `932b75040f588e6bc377afc7e9c6912388403d0d`; recursive target tree 578 entries, complete. Verified pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive upstream tree 1,375 entries, complete (1,331 blobs).
+- Re-read inventory, cross-reference, TODO, status, README, next-work and both recursive trees. Fetched all six dialog paths at the pinned commit; blob SHAs match the upstream tree.
+- Body-reviewed ErrorMessageBox.cs (56 lines): Message setter assigns label text; Errors setter enumerates once through string.Join(Environment.NewLine, value); constructor initializes controls; Copy calls Clipboard.SetText(txtErrors.Text) directly. Clipboard exceptions are not caught. The Errors setter has no null guard.
+- Header-reviewed ErrorMessageBox.Designer.cs (158 lines): one-column, three-row table layout; top message label; read-only multiline textbox with both scrollbars and WordWrap=false; right-to-left OK/Copy flow; OK is both AcceptButton and CancelButton with DialogResult.Cancel; Copy Click is wired; fixed dialog, centered on screen, not in taskbar; component container disposed before base Dispose.
+- Body-reviewed InviteMessageBox.cs (39 lines): DontShowAgain reads checkbox state; constructor initializes controls; Load creates a resized SystemIcons.Information Icon using PictureBox dimensions, converts it to Bitmap, assigns Image, then disposes the temporary Icon via using. The assigned Bitmap is not explicitly disposed by code-behind; PictureBox/form ownership governs cleanup.
+- Header-reviewed InviteMessageBox.Designer.cs (153 lines): top-down FlowLayoutPanel contains a nested horizontal flow panel, OK button (DialogResult.OK), unchecked opt-out checkbox, 32×32 PictureBox and fixed explanatory label. Accept/Cancel both use OK; Load event wired. The generated form/control name is CheckMessageBox despite class InviteMessageBox. Component disposal path inspected.
+- Parsed both ResX XML documents after excluding comments: each has exactly four resheaders and zero data, metadata or assembly entries. Commented Name1/Color1/Bitmap1/Icon1 examples are not payloads. Both share blob `1af7de150c99c12dd67a509fe57c10d63e4eeb04`.
+- MainForm.cs uses ErrorMessageBox only after plugin.Load returns a non-empty error sequence; it assigns Errors and calls ShowDialog. No Message assignment is made at this call site. Repository-wide code search did not find InviteMessageBox, ShowInviteWarning or DontShowThisAgain references. The form's invocation and persistence contract therefore remain unresolved; do not infer that checkbox state is saved.
+- Advanced six inventory rows: two code-behind Body reviewed, two designers Header reviewed, two ResX Resource reviewed. Recomputed totals from all 1,331 upstream blob paths: Inventory only 1,071; Partially reviewed 105; Header reviewed 31; Body reviewed 85; Resource reviewed 23; Legacy Reviewed 16; Rust-mapped/Tested/Complete 0.
+- Added combined per-dialog guide and updated inventory, Rust cross-reference, MAP_EDITOR README and this roadmap. No Rust source was changed: there is no proven InviteMessageBox caller/preference contract and no existing clipboard/UI host abstraction to integrate safely. Rust code, tests, formatting and Clippy were not executed. cargo/rustc/rustfmt availability was not checked in this remote-only run.
+- Port requirements: represent error lines as ordered owned strings joined with platform-compatible line separators; isolate clipboard access behind a fallible host capability rather than synchronous UI coupling; preserve empty/error-list behavior explicitly. Model invite warning content and opt-out state, but defer persistence/invocation until a real source caller or product requirement is found.
+
+## Next priority — 6U-B-F
+
+1. Refresh both recursive trees and all inventory/index/roadmap inputs again.
+2. Continue MapPanel, ObjectProperties, PropertiesComboBox and remaining control bodies/designers/resources; trace each MainForm/tool caller and event mutation.
+3. Audit project/resource build metadata and remaining dialog resource payloads, then Steamworks/native boundaries.
+4. Keep Rust mapping separate from documentation; only add host-neutral contracts where complete source behavior and integration ownership are established.
+5. Resume typed team/trigger model and serializer work only after comparing the six-field TD and 18-token RA serializers and exact read/write behavior against existing records.

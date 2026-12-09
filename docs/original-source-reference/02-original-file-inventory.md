@@ -23,11 +23,11 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1073 |
-| Partially reviewed | 109 |
-| Header reviewed | 29 |
-| Body reviewed | 83 |
-| Resource reviewed | 21 |
+| Inventory only | 1071 |
+| Partially reviewed | 105 |
+| Header reviewed | 31 |
+| Body reviewed | 85 |
+| Resource reviewed | 23 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
 | Tested | 0 |
@@ -65,12 +65,12 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Controls/TerrainProperties.resx` — Resource reviewed (4 resheaders, 0 data entries, 0 metadata entries)
 - `CnCTDRAMapEditor/Controls/TypeComboBox.Designer.cs` — Header reviewed (generated component container and designer lifecycle inspected; control behavior is in the code-behind guide)
 - `CnCTDRAMapEditor/Controls/TypeComboBox.cs` — Body reviewed (data binding, measurement, owner-draw, and fallback behavior inspected; dependent type contracts remain open)
-- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.resx` — Inventory only
-- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.resx` — Inventory only
+- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.Designer.cs` — Header reviewed (single-column report layout, read-only multiline error text, OK/Copy controls, Accept/Cancel bindings and component disposal inspected; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
+- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.cs` — Body reviewed (Message and Errors setters, Environment.NewLine joining, constructor and direct Clipboard.SetText click path inspected; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
+- `CnCTDRAMapEditor/Dialogs/ErrorMessageBox.resx` — Resource reviewed (four actual ResX headers, zero data, metadata or assembly entries after excluding commented schema examples; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
+- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.Designer.cs` — Header reviewed (top-down flow layout, information icon, explanatory label, OK result, unchecked opt-out checkbox, Load hook and component disposal inspected; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
+- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.cs` — Body reviewed (DontShowAgain getter, constructor, Load-time SystemIcons.Information conversion and scoped Icon disposal inspected; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
+- `CnCTDRAMapEditor/Dialogs/InviteMessageBox.resx` — Resource reviewed (four actual ResX headers, zero data, metadata or assembly entries after excluding commented schema examples; see MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md)
 - `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.Designer.cs` — Header reviewed (tree/panel layout, event wiring, modal buttons and disposal inspected)
 - `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.cs` — Body reviewed (tree construction, panel selection, player enablement and native checkbox behavior inspected)
 - `CnCTDRAMapEditor/Dialogs/MapSettingsDialog.resx` — Resource reviewed (four headers; no actual data, metadata or assembly entries)

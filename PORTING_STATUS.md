@@ -368,3 +368,10 @@ Added TemplateAssetProvider::build_td_terrain_atlas. It rejects non-TD providers
 This implementation targets the editor's raw BIN pair stream. It does not claim to decode the engine's separate LCW straw/stream representation, parse the accompanying INI metadata, or validate against retail scenario files. No proprietary assets were added.
 
 Synthetic regression fixtures cover row-major type/icon pairs, truncated/trailing input, zero dimensions, excessive cell counts, and provider variant rejection. Cargo formatting, compilation, tests, and Clippy remain unverified because the Rust toolchain is unavailable in this environment.
+
+
+## Map editor dialog audit — 2026-12-08
+
+Audited ErrorMessageBox and InviteMessageBox against the pinned upstream source. ErrorMessageBox is shown modally only when plugin.Load returns one or more diagnostic strings; it joins those strings with Environment.NewLine and exposes a synchronous Clipboard.SetText action. InviteMessageBox exposes only the current checkbox state and creates a 32×32 system information bitmap during Load; no in-repository caller or preference persistence reference was found in the pinned tree search. Both designers' control trees, event wiring and component disposal paths were inspected. Both ResX documents contain four headers and no actual data, metadata or assembly entries after XML comments are excluded.
+
+The six corresponding inventory rows are now Body reviewed (two code-behind files), Header reviewed (two designers) and Resource reviewed (two ResX files). This is source audit progress only: neither dialog has a concrete Rust implementation, and no Rust tests or toolchain commands were executed. See [the detailed dialog guide](docs/original-source-reference/MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md) and [the authoritative inventory](docs/original-source-reference/02-original-file-inventory.md).

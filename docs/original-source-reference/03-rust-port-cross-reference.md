@@ -329,6 +329,8 @@ CnCTDRAMapEditor/Dialogs/NewMapDialog.cs selection semantics map to crates/map-e
 
 | Original source | Responsibility established from pinned source | Current Rust location / status |
 |---|---|---|
+| CnCTDRAMapEditor/Dialogs/ErrorMessageBox.cs, designer and ResX | Load-error report dialog; newline-joins errors and copies the read-only text directly to the system clipboard. | No portable error-report presentation/clipboard adapter in Rust; UI host integration and clipboard failure semantics remain unported. |
+| CnCTDRAMapEditor/Dialogs/InviteMessageBox.cs, designer and ResX | Informational warning that online invites require exiting the editor; exposes the opt-out checkbox and creates a 32×32 system information icon on Load. | No portable invite-warning presentation/preference contract in Rust; no source caller found in the pinned tree search, so invocation semantics remain unresolved. |
 | CnCTDRAMapEditor/Dialogs/TeamTypesDialog.cs and designer | Staged team clone editor for metadata, techno composition and ordered missions; TD/RA controls differ. MainForm replaces TeamTypes only after OK. | No TeamType, TeamTypeClass, TeamTypeMission model or editor dialog in map-editor-model. |
 | CnCTDRAMapEditor/Dialogs/TriggersDialog.cs and designer | Staged trigger editor with TD single event/action and RA two event/action pairs plus payload-specific selectors. MainForm applies a name-keyed collection diff after OK. | No Trigger, TriggerEvent, TriggerAction model or trigger editor in map-editor-model. |
 | CnCTDRAMapEditor/Model/TeamType.cs | Team flags, house, origin/trigger, byte-sized limits, ordered class and mission lists; nested rows deep-cloned, HouseType shared. | Not mapped. |

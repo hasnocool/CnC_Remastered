@@ -485,3 +485,15 @@
 - [ ] Port MainForm post-accept plugin lifecycle, variant-specific team-color loading, map initialization and author propagation through explicit host services.
 - [ ] Implement MapSettingsDialog tree/panel workflow in the portable editor frontend, replacing Win32 TreeView checkbox messaging with owned cross-platform state.
 - [ ] Audit and port TeamTypesDialog and TriggersDialog after complete source/designer/resource/caller review.
+
+
+## Map editor dialog audit — tranche 6U-B-E
+
+- [x] Body-review ErrorMessageBox.cs and InviteMessageBox.cs against the pinned upstream.
+- [x] Header-review both generated designers, including control trees, event hooks, dialog results and disposal.
+- [x] Parse both ResX files excluding XML comments; confirm four headers and zero payload/metadata/assembly entries.
+- [x] Trace ErrorMessageBox load-error caller and search for InviteMessageBox invocation/opt-out persistence.
+- [ ] Implement portable error-report host/clipboard boundary only after choosing and integrating the editor UI host; clipboard must be fallible and must not block async paths.
+- [ ] Resolve whether InviteMessageBox is dead/unwired source or invoked by an external Steam callback; do not invent preference persistence.
+- [ ] Continue 6U-B-F: MapPanel/ObjectProperties/PropertiesComboBox controls and their MainForm/tool call chains.
+- [ ] Continue typed TeamType/Trigger model and serializers after exact TD/RA wire-format audit.

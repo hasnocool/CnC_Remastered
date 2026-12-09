@@ -242,3 +242,5 @@ See Dialogs/MapSettingsDialog.cs.md for tree/panel, House.Enabled and Win32 chec
 - [Team/trigger transaction comparison](Dialogs/Team-Trigger-Dialog-Comparison.md) — MainForm OK/Cancel behavior, collection replacement ordering, name comparison and Rust gaps.
 
 These are source reviews only. Rust team/trigger models, transaction integration, serializer round trips and runtime UI validation remain open.
+
+- [ErrorMessageBox and InviteMessageBox](Dialogs/ErrorMessageBox-InviteMessageBox.md) — error-report clipboard behavior, invite warning checkbox/icon lifecycle, designers and empty ResX resources.
