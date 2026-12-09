@@ -45,7 +45,7 @@
 | SHA-1 and RandomStraw | Ported | Streaming SHA-1; 32 LCG state words; low-bit-first 1,024-bit seeding; chained digest scrambler |
 | Blowfish engine and streams | Ported | Source-derived P/S tables, 16-round block cipher, reverse P-array decryption, 56-byte key limit, 8-byte Pipe/Straw staging |
 | Empty translation unit | No behavior | `REDALERT/CLASS.CPP` contains no executable definitions |
-| Map editor model | Initial | Cell layer IDs and waypoint storage only |
+| Map editor model | Initial + scenario records/codecs | Cell layers/waypoints, TeamType/Trigger records, exact TD/RA mission/event/action catalogues, trigger transaction ordering and variant-checked TeamTypes/Triggers row codecs; full INI document, other scenario sections, placed objects and plugin lifecycle remain incomplete |
 | Tiberian Dawn gameplay | Not ported | Variant boundary only |
 | Red Alert gameplay | Not ported | Variant boundary only |
 | Rendering | Initial backend | wgpu textured sprites/UI, bounded GPU texture cache, multi-texture ordered draws, TMP-derived terrain atlas composition, 16×16 chunk traversal and viewport culling; authentic map/theater integration remains pending |
@@ -386,3 +386,16 @@ The map editor frontend now supplies the available panel viewport to the canvas 
 **Not complete:** Map.Overlappers invalidation expansion, full invalidation precedence, PreRender/PostRender tool callback order, Quality compositing, FocusOnMouseEnter, map-image replacement/ownership, developer overlap diagnostics and WinForms-equivalent scrollbar integration are not ported. MapPanel.cs therefore remains a partial Rust mapping, not a Complete inventory row.
 
 Deterministic tests were added for the camera math and interactions, but no Rust commands could be run here: no checkout was mounted and cargo, rustc and rustfmt are unavailable. Do not interpret test definitions as executed verification.
+
+
+## TD/RA TeamTypes and trigger row codecs — 2026-12-09
+
+The editor model now includes TeamTypes and trigger-row portions of both pinned GamePlugin serializers:
+- TD TeamTypes and six-field Triggers row decoding/encoding.
+- RA TeamTypes and strict 18-token Trigs decoding/encoding, including house/team/trigger indexes and invalid-index fallbacks.
+- Exact TD/RA mission, event and action catalogues; RA's empty action label at index 14 is retained.
+- RA legacy data normalization: event/action low-byte masks and Text Trigger clamp to 1–209.
+- Unknown persistence and event-control integer values survive decode/encode.
+- MapDocument exposes variant-checked load_team_trigger_sections and encode_team_trigger_sections. Parsing succeeds into staged values before either collection is replaced.
+
+The codec consumes and returns ordered key/value rows. It does not yet parse/emit the full INI document or integrate the GamePlugin lifecycle. Other sections, unknown-section retention, file/container dispatch, preview/JSON sidecars, validation, placed-object ownership and Building.Trigger cleanup remain pending. Tests were added but not executed: cargo, rustc and rustfmt are unavailable.

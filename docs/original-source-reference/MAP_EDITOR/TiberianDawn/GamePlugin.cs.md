@@ -119,3 +119,8 @@ No Rust code changed. No cargo tests/build, C# runtime, C++ build or retail TD/R
 ## Review conclusion
 
 TD GamePlugin is Body reviewed, not Rust-mapped, Tested or Complete. Next: line-anchored TD/RA comparison and shared INI/map-model audits, then resources/designers and remaining editor/engine files.
+
+
+## Partial Rust mapping — TeamTypes and Triggers row codecs
+
+The TeamTypes and six-field Triggers row logic is now represented by map-editor-model::team_trigger_codec. MapDocument exposes variant-checked load/encode methods. TD retains source house-name lookup, five flags, byte fields, literal mission labels, lower-case class IDs, optional Boolean tails, optional sixth persistence token and ignored trailing trigger values. Other GamePlugin behavior remains unported: INI extraction/writing, object layers, terrain/overlay/smudge, house and cell triggers, base/waypoint sections, TD BIN integration, preview/JSON sidecars, validation, file/container dispatch and image ownership.

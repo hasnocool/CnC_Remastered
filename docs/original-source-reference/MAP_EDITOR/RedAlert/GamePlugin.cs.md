@@ -194,3 +194,7 @@ Rust unit tests exist in decoder modules but were not executed in this run. No C
 - [ ] Complete the TD GamePlugin body audit and exact TD/RA comparison.
 - [ ] Execute Rust tests when the required toolchain is available; keep synthetic tests separate from retail validation.
 - [ ] Validate against legally owned RA INI/MEG/PGM and ICON/MIX fixtures.
+
+## Partial Rust mapping — TeamTypes and Trigs row codecs
+
+The TeamTypes and strict 18-token Trigs row logic is now represented by map-editor-model::team_trigger_codec. MapDocument exposes variant-checked load/encode methods. RA preserves house/team/trigger indexes, packed flags, origin adjustment, exact 17/33/37 catalog indexes, ignored-reader/derived-writer ActionControl, legacy data normalization and Text Trigger clamping. Other GamePlugin behavior remains unported: INI extraction/writing, LCW MapPack/OverlayPack integration, placed object sections, house/cell triggers, base/waypoint sections, preview/JSON sidecars, validation, MEG/PGM dispatch and image ownership.

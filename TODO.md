@@ -500,5 +500,6 @@
 - [ ] Continue 6U-B-F: finish MapPanel invalidation/render callbacks, then port ObjectProperties/PropertiesComboBox and their MainForm/tool call chains.
 - [x] Add typed TeamType/TeamTypeClass/TeamTypeMission and Trigger/TriggerEvent/TriggerAction records, exact enum/default semantics, deep clone behavior and TD/RA mission label catalogues to map-editor-model.
 - [x] Integrate ordered team/trigger collections into MapDocument and version JSON editor interchange to v2 with v1 compatibility.
-- [ ] Port TD TeamTypes/Triggers serializers and RA TeamTypes/18-token Trigs serializers from their separate source paths; preserve unknown/invalid records and exact token widths.
+- [x] Implement TD TeamTypes/six-field Triggers and RA TeamTypes/strict 18-token Trigs row codecs, including reflected event/action catalogs, index resolution, byte/enum handling, legacy data normalization and writer behavior.
+- [ ] Integrate row codecs with ordered INI parser/writer and TD/RA GamePlugin load/save lifecycle; preserve unknown sections and all other scenario sections.
 - [ ] Reproduce Map.Triggers_CollectionChanged Building.Trigger cleanup when typed Building records are integrated.

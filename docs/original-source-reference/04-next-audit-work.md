@@ -374,3 +374,21 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 2. Add typed placed Building references, then connect trigger collection notifications to the source's Building.Trigger reset rule (do not clear CellTrigger or TeamType.Trigger fields; Map.cs does not do so).
 3. Implement the staged TeamTypesDialog/TriggersDialog commands and virtual row edit/cancel behavior against the new typed models.
 4. Continue 6U-B-F MapPanel invalidation/render callbacks, then ObjectProperties/PropertiesComboBox.
+
+
+## Implementation tranche 6U-B-F.3 — TD/RA TeamTypes and trigger row codecs (2026-12-09)
+
+- Re-read complete TD/RA EventTypes.cs and ActionTypes.cs, comparing every public constant, reflected field order, literal/non-readonly/string filter and GetTypes return. Pinned source blobs: TD events d2e94b5305ddb18d534e4cfc028d4308aa2a90f4; TD actions 1abac72f4972a04c79dafed5bd1ae1ec36a4706c; RA events 25c4944256eb4e4bbdf7e9d3b23e86080373dd08; RA actions 2bb272e1e56d617f1326dbfce2ca85b636ba9d4b.
+- Re-read TD and RA GamePlugin TeamTypes, Triggers/Trigs parsing/writing and RA legacy event/action normalization. Compared index fallback and TeamType/Trigger string-comparison behavior.
+- Added catalogs: TD 17 events/18 actions, RA 33 events/37 actions. The RA ActionTypes empty-string entry at index 14 is preserved because Trigs indexes depend on it.
+- Added team_trigger_codec.rs: TD TeamTypes and six-field Triggers reader/writer; RA TeamTypes and strict 18-token Trigs reader/writer; ignored-reader/derived-writer ActionControl behavior; delayed RA team/trigger reference resolution; unknown enum integer preservation; all source low-byte union masks; Text Trigger 1..209 clamp; class/mission caps 5/20; malformed-pair and unknown-techno diagnostics; typed numeric errors.
+- Added MapDocument load/encode methods with variant matching. Parsing builds a complete staged result before replacing collections; malformed numeric input leaves the previous map state unchanged.
+- Added deterministic tests for TD/RA rows, RA index fallback, normalization, unknown enums, row shape, MapDocument atomicity and variant mismatch. Tests were added, not run. This session has no checkout or cargo/rustc/rustfmt.
+- Four static catalog source paths advanced to Rust-mapped. GamePlugin.cs remains Body reviewed because only two sections per file are ported. Counts: Inventory only 1,063; Partially reviewed 103; Header reviewed 32; Body reviewed 84; Resource reviewed 23; Legacy Reviewed 16; Rust-mapped 10; Tested 0; Complete 0 (1,331 total).
+- Remaining: full INI section extraction/writing and plugin lifecycle; other scenario sections; Building.Trigger cleanup; staged dialogs; full UI; retail fixture parity verification.
+
+## Next bounded tranche
+
+1. Integrate row codecs into the existing ordered INI parser/writer after auditing duplicate keys, case, whitespace, comments, and round-trip behavior.
+2. Add typed placed Building.Trigger references and source-exact cleanup when the last exact case-sensitive trigger name disappears. Do not clear TeamType.Trigger or CellTrigger.
+3. Continue MapPanel invalidation/render callbacks, then ObjectProperties/PropertiesComboBox and TeamTypesDialog/TriggersDialog.
