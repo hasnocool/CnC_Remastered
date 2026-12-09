@@ -156,7 +156,7 @@ impl eframe::App for EditorApp {
                 if ui.button("Save").clicked() { self.save(); }
                 if ui.button("Load").clicked() { self.load(); }
                 ui.checkbox(&mut self.canvas.show_grid, "Grid");
-                ui.add(egui::Slider::new(&mut self.canvas.cell_size, 8.0..=40.0).text("Zoom"));
+                ui.add(egui::Slider::new(&mut self.canvas.cell_size, 8.0..=40.0).text("Cell size"));
             });
             ui.horizontal(|ui| {
                 ui.label("File");
@@ -187,24 +187,6 @@ impl eframe::App for EditorApp {
                 ui.label(self.selected.map(|cell| format!("{}, {}", cell.x, cell.y)).unwrap_or_else(|| "none".into()));
             });
             ui.separator();
-            egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-                let (_response, clicked) = self.canvas.show(ui, &self.map);
-                if let Some(cell) = clicked {
-                    self.selected = Some(cell);
-                    self.canvas.selected = Some(cell);
-                    let mut layers = self.map.cell(cell).copied().unwrap_or_default();
-                    match self.brush_layer {
-                        PaintLayer::Terrain => layers.terrain = Some(self.brush),
-                        PaintLayer::Template => layers.template = Some(self.brush),
-                        PaintLayer::Overlay => layers.overlay = Some(self.brush),
-                        PaintLayer::Smudge => layers.smudge = Some(self.brush),
-                    }
-                    if let Err(error) = self.map.set_cell(cell, layers) {
-                        self.status = format!("Paint failed: {error:?}");
-                    }
-                }
-            });
-            ui.separator();
             ui.label(format!(
                 "{:?} — {} × {} — {} waypoints",
                 self.map.variant(),
@@ -213,6 +195,22 @@ impl eframe::App for EditorApp {
                 self.map.waypoints().len()
             ));
             ui.label(&self.status);
+            ui.separator();
+            let (_response, clicked) = self.canvas.show(ui, &self.map);
+            if let Some(cell) = clicked {
+                self.selected = Some(cell);
+                self.canvas.selected = Some(cell);
+                let mut layers = self.map.cell(cell).copied().unwrap_or_default();
+                match self.brush_layer {
+                    PaintLayer::Terrain => layers.terrain = Some(self.brush),
+                    PaintLayer::Template => layers.template = Some(self.brush),
+                    PaintLayer::Overlay => layers.overlay = Some(self.brush),
+                    PaintLayer::Smudge => layers.smudge = Some(self.brush),
+                }
+                if let Err(error) = self.map.set_cell(cell, layers) {
+                    self.status = format!("Paint failed: {error:?}");
+                }
+            }
         });
     }
 }

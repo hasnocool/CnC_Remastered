@@ -51,7 +51,7 @@
 | Rendering | Initial backend | wgpu textured sprites/UI, bounded GPU texture cache, multi-texture ordered draws, TMP-derived terrain atlas composition, 16×16 chunk traversal and viewport culling; authentic map/theater integration remains pending |
 | Audio | Not ported | No playback/mixing backend |
 | Networking | Not ported | No wire protocol or lockstep implementation |
-| Map editor UI and full codecs | Not ported | No GUI, triggers, team types, or full scenario serialization |
+| Map editor UI and full codecs | Initial UI + partial viewport port | egui editor shell and MapCanvas are integrated; MapCamera now provides source-derived integer zoom, cursor anchoring, map/screen transforms, panning and viewport culling. Object property editing, placement tools/undo, triggers/team types, full TD/RA scenario codecs and the remaining MapPanel invalidation/render lifecycle are outstanding |
 
 ## C++ port coverage
 
@@ -375,3 +375,14 @@ Synthetic regression fixtures cover row-major type/icon pairs, truncated/trailin
 Audited ErrorMessageBox and InviteMessageBox against the pinned upstream source. ErrorMessageBox is shown modally only when plugin.Load returns one or more diagnostic strings; it joins those strings with Environment.NewLine and exposes a synchronous Clipboard.SetText action. InviteMessageBox exposes only the current checkbox state and creates a 32×32 system information bitmap during Load; no in-repository caller or preference persistence reference was found in the pinned tree search. Both designers' control trees, event wiring and component disposal paths were inspected. Both ResX documents contain four headers and no actual data, metadata or assembly entries after XML comments are excluded.
 
 The six corresponding inventory rows are now Body reviewed (two code-behind files), Header reviewed (two designers) and Resource reviewed (two ResX files). This is source audit progress only: neither dialog has a concrete Rust implementation, and no Rust tests or toolchain commands were executed. See [the detailed dialog guide](docs/original-source-reference/MAP_EDITOR/Dialogs/ErrorMessageBox-InviteMessageBox.md) and [the authoritative inventory](docs/original-source-reference/02-original-file-inventory.md).
+
+
+## MapPanel camera/navigation port — 2026-12-09
+
+The existing crates/engine/rts-render/src/lib.rs now contains a source-derived MapCamera integrated into MapCanvas. It uses integer zoom levels with default 1..8 bounds and step 1, ignores wheel magnitude in favor of wheel sign, preserves the map coordinate under the cursor during zoom, computes aspect-fit map-space camera bounds, clamps or centers each axis, converts map/screen points in both directions, supports middle-button pan, clips to the viewport, culls cells outside camera bounds and performs transformed cell picking.
+
+The map editor frontend now supplies the available panel viewport to the canvas rather than wrapping a content-sized canvas in an egui ScrollArea. The existing cell-size setting remains a base map-space scale, not the MapPanel zoom level.
+
+**Not complete:** Map.Overlappers invalidation expansion, full invalidation precedence, PreRender/PostRender tool callback order, Quality compositing, FocusOnMouseEnter, map-image replacement/ownership, developer overlap diagnostics and WinForms-equivalent scrollbar integration are not ported. MapPanel.cs therefore remains a partial Rust mapping, not a Complete inventory row.
+
+Deterministic tests were added for the camera math and interactions, but no Rust commands could be run here: no checkout was mounted and cargo, rustc and rustfmt are unavailable. Do not interpret test definitions as executed verification.

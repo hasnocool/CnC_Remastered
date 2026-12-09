@@ -332,7 +332,24 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 ## Next priority — 6U-B-F
 
 1. Refresh both recursive trees and all inventory/index/roadmap inputs again.
-2. Continue MapPanel, ObjectProperties, PropertiesComboBox and remaining control bodies/designers/resources; trace each MainForm/tool caller and event mutation.
+2. Continue the remaining MapPanel invalidation/render callback contract, then ObjectProperties and PropertiesComboBox bodies/designers/resources; trace each MainForm/tool caller and event mutation.
 3. Audit project/resource build metadata and remaining dialog resource payloads, then Steamworks/native boundaries.
 4. Keep Rust mapping separate from documentation; only add host-neutral contracts where complete source behavior and integration ownership are established.
 5. Resume typed team/trigger model and serializer work only after comparing the six-field TD and 18-token RA serializers and exact read/write behavior against existing records.
+
+
+## Implementation tranche 6U-B-F.1 — MapPanel camera/navigation (2026-12-09)
+
+- Refreshed target main at 484c9bc81cfbd567daa33e864ac20af2071342f4, tree 6a6b92518284372b20a684116fe86d0ba2f0f556, and verified the pinned upstream commit f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae. Both recursive trees were fetched completely with truncated=false (target 579 entries; upstream 1,375 entries / 1,331 file blobs).
+- Re-read MapPanel.cs and its source guide, MapPanel.Designer.cs and MapPanel.resx. The body is 536 lines; the designer is component-only (component container, Dispose, InitializeComponent suspend/resume); the resource XML has four headers and one Boolean metadata entry $this.TrayLargeIcon=False.
+- Implemented MapCamera in the existing crates/engine/rts-render/src/lib.rs and integrated it into MapCanvas. This ports positive configurable min/max zoom, step rounding, integer 1..8 default zoom, wheel-sign semantics, cursor-anchored zoom, aspect-fit camera bounds, per-axis clamp/centering, inverse map/screen transforms, middle-button panning, viewport clip, visible-cell culling, transformed selection and pointer-to-cell mapping.
+- Updated the map editor frontend to render into the available viewport rather than a content-sized ScrollArea; the former cell-size slider is now explicitly labelled Cell size. Middle-button drag is the portable pan gesture; WinForms AutoScrollPosition is not copied.
+- Added deterministic tests for affine transform round trips, anchored zoom, wheel sign/step/limits, invalid configuration, and clamped panning. These tests were added but **not executed** because this session has no mounted checkout and no cargo/rustc/rustfmt.
+- Advanced MapPanel.cs from Partially reviewed to Body reviewed and MapPanel.Designer.cs from Partially reviewed to Header reviewed. Recomputed the 1,331-file inventory: Inventory only 1,071; Partially reviewed 103; Header reviewed 32; Body reviewed 86; Resource reviewed 23; Legacy Reviewed 16; Rust-mapped 0; Tested 0; Complete 0.
+- This source path remains only partially ported: partial/full invalidation with Overlapper expansion, render event ordering, Quality behavior, FocusOnMouseEnter, map image ownership/replacement, developer overlap diagnostics and source-equivalent scroll events remain open. No UI parity, runtime compilation, tests, Clippy, formatting, or retail validation is claimed.
+
+## Next implementation priority
+
+1. Port the immutable full/partial invalidation batch and Overlapper expansion contract using an explicit model interface, then connect it to the egui repaint scheduler.
+2. Add the ordered pre-render/map-image/post-render overlay lifecycle without allowing handler failure to leave stale invalidation or render state.
+3. Audit and port ObjectProperties and PropertiesComboBox with exact Infantry/Unit/Building and TD/RA differences; do not add a property panel before its object models and change transactions exist.

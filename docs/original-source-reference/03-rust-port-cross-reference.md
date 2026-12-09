@@ -96,7 +96,7 @@ See [NavigationWidget.cs.md](MAP_EDITOR/Widgets/NavigationWidget.cs.md) and [Ter
 See [ObjectPropertyEditing.md](MAP_EDITOR/Controls/ObjectPropertyEditing.md), [ObjectProperties.cs.md](MAP_EDITOR/Controls/ObjectProperties.cs.md), [PropertiesComboBox.cs.md](MAP_EDITOR/Controls/PropertiesComboBox.cs.md), and [TypeItem.cs.md](MAP_EDITOR/TypeItem.cs.md).
 
 
-- **MapPanel.cs / MapPanel.Designer.cs / MapPanel.resx:** camera transforms, zoom anchoring, incremental cell invalidation, render event order, Windows WM_SETREDRAW calls, component-only designer, and one Boolean tray metadata entry. The Rust UI has no equivalent camera/render/invalidation adapter.
+- **MapPanel.cs / MapPanel.Designer.cs / MapPanel.resx:** camera transforms, zoom anchoring, incremental cell invalidation, render event order, Windows WM_SETREDRAW calls, component-only designer, and one Boolean tray metadata entry. `crates/engine/rts-render/src/lib.rs` now implements the source-derived 1..8 integer camera, aspect-fit/clamped bounds, cursor-anchored wheel zoom, affine map/screen transforms, middle-button panning, viewport clipping/culling, and map-cell picking through `MapCamera`/`MapCanvas`. This is partial: Overlappers invalidation expansion, full invalidation precedence, PreRender/PostRender tool hooks, Quality, FocusOnMouseEnter, image ownership/replacement, developer diagnostics, and source-equivalent scrollbar integration remain unported.
 - **ImageTooltip.cs:** owner-drawn image tooltip with MaxSize clipping; the current clamp can distort aspect ratio. No Rust image-tooltip adapter is present.
 - **MenuButton.cs:** split-button ContextMenuStrip hit testing and arrow rendering. No Rust split-button adapter is present.
 

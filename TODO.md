@@ -431,7 +431,9 @@
 - [x] Connect decoded TD template references through the TD theater MIX asset provider and catalog-validated IFF/ICON terrain atlas builder.
 - [ ] Validate TD BIN decoding and theater ICON lookup against legally supplied retail scenarios and MIX archives.
 - [ ] Implement TRNS transparency semantics and the separate legacy Shape_Type pixel decoder.
-- [ ] Add camera input/panning, terrain animation, SHP unit/building rendering and CPU-side decoded-image caching.
+- [x] Port MapPanel camera/navigation foundation into the existing egui renderer: 1..8 integer zoom, validated limits/step, cursor-anchored wheel zoom, aspect-fit/clamped bounds, inverse map/screen transforms, middle-button pan, viewport clipping/culling and map-cell picking.
+- [ ] Port remaining MapPanel behavior: full/partial invalidation with Map.Overlappers expansion, PreRender/PostRender callback order, Quality compositing, FocusOnMouseEnter, image snapshot ownership and developer overlap diagnostics.
+- [ ] Add terrain animation, SHP unit/building rendering and CPU-side decoded-image caching.
 - [ ] Connect the rendered terrain and object layers to playable TD/RA and map-editor runtime providers.
 
 
@@ -495,5 +497,5 @@
 - [x] Trace ErrorMessageBox load-error caller and search for InviteMessageBox invocation/opt-out persistence.
 - [ ] Implement portable error-report host/clipboard boundary only after choosing and integrating the editor UI host; clipboard must be fallible and must not block async paths.
 - [ ] Resolve whether InviteMessageBox is dead/unwired source or invoked by an external Steam callback; do not invent preference persistence.
-- [ ] Continue 6U-B-F: MapPanel/ObjectProperties/PropertiesComboBox controls and their MainForm/tool call chains.
+- [ ] Continue 6U-B-F: finish MapPanel invalidation/render callbacks, then port ObjectProperties/PropertiesComboBox and their MainForm/tool call chains.
 - [ ] Continue typed TeamType/Trigger model and serializers after exact TD/RA wire-format audit.

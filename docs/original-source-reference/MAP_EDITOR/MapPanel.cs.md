@@ -2,7 +2,7 @@
 
 Pinned upstream: [MapPanel.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Controls/MapPanel.cs).  
 Pinned blob: 358e125ada837533777ffb5830f0a18148c8a8ad. Source length: 536 lines.  
-Audit status: **Body reviewed**. Every field, property, event, transform overload, invalidation overload, WinForms override, camera routine, P/Invoke, and drawing helper was inspected. No Rust mapping, build, GUI test, or parity test is claimed.
+Audit status: **Body reviewed**. Every field, property, event, transform overload, invalidation overload, WinForms override, camera routine, P/Invoke, and drawing helper was inspected. The camera/navigation slice now has an integrated Rust implementation in `crates/engine/rts-render/src/lib.rs`; remaining render lifecycle and invalidation behavior is still unmapped. Cargo build/test, GUI parity, and retail validation are not claimed.
 
 ## Role and state
 
@@ -89,6 +89,23 @@ AutoScrollPosition is treated as a camera movement. InvalidateScroll converts th
 - **Coordinate event contract:** PreRender receives null for full invalidation and a live HashSet for partial invalidation; consumers must treat null as full render and must not retain the mutable set after the synchronous callback.
 
 Recommended Rust architecture: a camera value object with validated zoom bounds, a single invertible transform pair, immutable invalidation batches, explicit image/snapshot ownership, and render callbacks that cannot leave the viewport in a half-suspended state. Use RAII for matrices/bitmaps and guaranteed state restoration.
+
+
+## Rust implementation progress — camera/navigation slice
+
+The source-derived camera and map viewport behavior is now implemented in the existing rts-render::MapCanvas path rather than as a separate renderer.
+
+| Pinned source behavior | Rust implementation |
+|---|---|
+| MinZoom / MaxZoom default to 1/8 and clamp the current level | MapCamera::set_zoom_limits enforces a positive ordered range; defaults are 1 and 8. |
+| ZoomStep rounds the current zoom down to a step multiple; mouse wheel applies only Math.Sign(e.Delta) | MapCamera::set_zoom_step validates non-zero steps and rounds down; zoom_by_wheel ignores magnitude. |
+| Zoom preserves the map point beneath the cursor at the same normalized client position | MapCamera::set_zoom_at computes the cursor's normalized viewport position and preserves its map-space point, subject to map-edge clamping. |
+| Camera bounds preserve panel aspect ratio, clamp when the camera is smaller than the map, and center when the map is smaller | MapCamera::update / recalculate_bounds use a validated aspect-fit camera rectangle and clamp/center each axis. |
+| MapToClient / ClientToMap transform points between map and client coordinates | world_to_screen / screen_to_world provide the inverse affine mapping for viewport points. |
+| Scroll changes move the camera and repaint | pan_by_screen implements screen-delta panning; the portable egui editor binds this to middle-button drag instead of WinForms AutoScrollPosition. |
+| Map image is painted through the composite transform; map tools operate in the same viewport | MapCanvas applies the camera transform to cell rectangles, selection, and pointer-to-cell picking. It clips drawing to the viewport and visits only cells intersecting the camera bounds. |
+
+This is a **partial MapPanel port**, not a complete replacement. Still outstanding are Map.Overlappers-based partial invalidation expansion, full-invalidation precedence, the synchronous PreRender/PostRender tool callback contract, Quality compositing behavior, FocusOnMouseEnter, the source map-image replacement/ownership contract, developer overlap diagnostics, and source-equivalent scrollbar events. The generated designer was also inspected: it contains only a component container, layout suspend/resume, and disposal; no visible controls or events. The ResX contains four headers and one Boolean $this.TrayLargeIcon=False metadata entry.
 
 ## Related source
 

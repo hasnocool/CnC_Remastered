@@ -24,9 +24,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Status | Files |
 |---|---:|
 | Inventory only | 1071 |
-| Partially reviewed | 105 |
-| Header reviewed | 31 |
-| Body reviewed | 85 |
+| Partially reviewed | 103 |
+| Header reviewed | 32 |
+| Body reviewed | 86 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 0 |
@@ -47,8 +47,8 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Controls/BriefingSettings.resx` — Resource reviewed (4 actual ResX headers, 0 data/metadata/assembly entries; shared comment-only schema; see MAP_EDITOR/BriefingSettings.md)
 - `CnCTDRAMapEditor/Controls/ImageTooltip.Designer.cs` — Header reviewed (component-container-only designer; no child controls or resource file)
 - `CnCTDRAMapEditor/Controls/ImageTooltip.cs` — Body reviewed (owner-drawn image tooltip sizing, popup cancellation, draw callback, and MaxSize behavior inspected)
-- `CnCTDRAMapEditor/Controls/MapPanel.Designer.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
-- `CnCTDRAMapEditor/Controls/MapPanel.cs` — Partially reviewed (declarations, UI responsibilities, and key methods; full behavior pending)
+- `CnCTDRAMapEditor/Controls/MapPanel.Designer.cs` — Header reviewed (component-only partial class, component-container disposal, and InitializeComponent layout suspend/resume inspected; no controls or event wiring; see MAP_EDITOR/MapPanel.cs.md)
+- `CnCTDRAMapEditor/Controls/MapPanel.cs` — Body reviewed (all 536 lines inspected: camera/zoom, affine transforms, invalidation overloads, render lifecycle, mouse/scroll/paint overrides, aspect-fit camera update, and WM_SETREDRAW P/Invoke; see MAP_EDITOR/MapPanel.cs.md)
 - `CnCTDRAMapEditor/Controls/MapPanel.resx` — Resource reviewed (4 resheaders, 0 data entries, 1 Boolean metadata entry: $this.TrayLargeIcon=False)
 - `CnCTDRAMapEditor/Controls/MenuButton.Designer.cs` — Header reviewed (component-container-only designer; no child controls or resource file)
 - `CnCTDRAMapEditor/Controls/MenuButton.cs` — Body reviewed (split-region hit testing, ContextMenuStrip dispatch, arrow/separator rendering, and property metadata inspected)

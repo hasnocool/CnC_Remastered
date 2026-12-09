@@ -57,7 +57,7 @@ The GenericToolDialog designer has a resource-manager type mismatch that can nul
 
 ## Viewport and utility controls
 
-- [MapPanel](MapPanel.cs.md) — camera transforms, zoom anchoring, incremental invalidation, render lifecycle, and Windows redraw suspension.
+- [MapPanel](MapPanel.cs.md) — source camera contract and incremental invalidation; Rust MapCamera/MapCanvas now provide aspect-fit transforms, 1..8 cursor-anchored zoom, middle-button pan and visible-cell culling. Overlapper invalidation and pre/post tool render lifecycle remain outstanding.
 - [MapPanel designer/resources](MapPanel.Designer.cs.md) — component-only designer and the single Boolean tray metadata entry.
 - [ImageTooltip](Controls/ImageTooltip.cs.md) — owner-drawn image tooltip and aspect-ratio behavior.
 - [MenuButton](Controls/MenuButton.cs.md) — split-button menu dispatch and rendering.
