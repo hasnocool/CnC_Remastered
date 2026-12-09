@@ -1,6 +1,6 @@
 # TeamType.cs — editor team composition and mission sequence
 
-> **Source status: Body reviewed. Rust mapping: none.** Complete source body inspected at the pinned upstream commit.
+> **Source status: Body reviewed. Rust mapping: integrated.** The shared records and deep-clone behavior are implemented in `crates/map-editor-model/src/team_type.rs` and stored in MapDocument; the TD/RA scenario serializers and property dialog remain pending.
 
 - Upstream: [CnCTDRAMapEditor/Model/TeamType.cs](https://github.com/electronicarts/CnC_Remastered_Collection/blob/f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae/CnCTDRAMapEditor/Model/TeamType.cs)
 - Upstream blob: 9cbb2cf5d0a574290c3113b06b7bcb12ad3096c4
@@ -25,6 +25,6 @@ Equals(object) returns this == obj for another TeamType; no operator overload is
 
 ## Map and serializer boundary
 
-Map owns List<TeamType>. The game-specific GamePlugin implementations serialize team records and mission entries; this shared editor model does not establish identical TD and RA wire/INI schemas. The current Rust map-editor-model has no TeamType, TeamTypeClass, or TeamTypeMission model, no typed House/ITechnoType links, and no team clone behavior.
+Map owns List<TeamType>. The game-specific GamePlugin implementations serialize team records and mission entries; this shared editor model does not establish identical TD and RA wire/INI schemas. Rust mapping: TeamTypeClass and TeamTypeMission preserve the u8 count and i32 argument widths; TeamType preserves all scalar flags, null-capable name/house/trigger fields, ordered vectors and the default Trigger.None value. Clone recursively copies class/mission rows. HouseType and ITechnoType object references are represented by nullable stable catalog names and resolved by the game-specific boundary. matches_name implements the source's case-insensitive string comparison; Rust does not overload record equality, preserving the distinction from the source's reference-equality path. MapDocument::replace_team_types provides the replace-all accepted-transaction boundary. Editor JSON interchange v2 persists the records while v1 defaults missing lists to empty.
 
-No C# runtime tests or Rust parity tests were executed.
+Deterministic Rust tests cover defaults, deep clone isolation and case-insensitive name matching. Test definitions were added but were not executed in this session; TD/RA INI serialization and dialog parity remain unverified.

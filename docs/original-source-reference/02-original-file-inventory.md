@@ -23,13 +23,13 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1071 |
+| Inventory only | 1067 |
 | Partially reviewed | 103 |
 | Header reviewed | 32 |
-| Body reviewed | 86 |
+| Body reviewed | 84 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 16 |
-| Rust-mapped | 0 |
+| Rust-mapped | 6 |
 | Tested | 0 |
 | Complete | 0 |
 | **Total** | **1331** |
@@ -122,13 +122,13 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Model/Smudge.cs` — Body reviewed (complete placed smudge record contract inspected; typed Rust parity pending)
 - `CnCTDRAMapEditor/Model/SmudgeType.cs` — Body reviewed (complete 117-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/SteamSection.cs` — Body reviewed (all five properties and INI/Workshop consumers documented; Rust parity pending)
-- `CnCTDRAMapEditor/Model/TeamType.cs` — Body reviewed (team fields, nested records, clone depth, equality, and mission collections inspected; Rust mapping pending)
+- `CnCTDRAMapEditor/Model/TeamType.cs` — Rust-mapped (map-editor-model/src/team_type.rs; exact flags/scalar widths/default Trigger.None/ordered rows/deep clone and stable catalog-name references integrated; TD/RA serializers and dialog UI remain pending)
 - `CnCTDRAMapEditor/Model/Template.cs` — Body reviewed (complete one-cell template instance contract inspected; Rust mapping partial at identifier-slot level)
 - `CnCTDRAMapEditor/Model/TemplateType.cs` — Body reviewed (complete 134-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/Terrain.cs` — Body reviewed (complete overlap/occupancy, change notification, clone, trigger and tint behavior inspected; typed Rust parity pending)
 - `CnCTDRAMapEditor/Model/TerrainType.cs` — Body reviewed (complete 118-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/TheaterType.cs` — Body reviewed (complete 64-line source body inspected; Rust mapping and parity pending)
-- `CnCTDRAMapEditor/Model/Trigger.cs` — Body reviewed (trigger enums, event/action records, defaults, clone, equality, and nested object behavior inspected; Rust mapping pending)
+- `CnCTDRAMapEditor/Model/Trigger.cs` — Rust-mapped (map-editor-model/src/trigger.rs; source enums/defaults/two event/action pairs/nullable strings/i64 payloads/deep clone and exact collection-diff ordering integrated; serializer payload schemas and Building reference cleanup remain pending)
 - `CnCTDRAMapEditor/Model/TypeItem.cs` — Body reviewed (generic Name/Type wrapper and constructor inspected; Rust selector adapter pending)
 - `CnCTDRAMapEditor/Model/Unit.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/UnitType.cs` — Body reviewed (complete 138-line source body inspected; Rust mapping and parity pending)
@@ -150,10 +150,10 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/House.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/InfantryTypes.cs` — Body reviewed
-- `CnCTDRAMapEditor/RedAlert/MissionTypes.cs` — Inventory only
+- `CnCTDRAMapEditor/RedAlert/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 23-label ordered RA object mission array)
 - `CnCTDRAMapEditor/RedAlert/OverlayTypes.cs` — Body reviewed ([RedAlert OverlayTypes.cs](MAP_EDITOR/RedAlert/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/SmudgeTypes.cs` — Body reviewed ([RedAlert SmudgeTypes.cs](MAP_EDITOR/RedAlert/SmudgeTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
-- `CnCTDRAMapEditor/RedAlert/TeamMissionTypes.cs` — Inventory only
+- `CnCTDRAMapEditor/RedAlert/TeamMissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 17-label ordered RA team mission array)
 - `CnCTDRAMapEditor/RedAlert/TemplateTypes.cs` — Body reviewed ([complete 442-line guide](MAP_EDITOR/RedAlert/TemplateTypes.cs.md); all401 contiguous IDs0–400 documented in tranches A–M; reflection initializer/GetTypes inspected; consumers/Rust parity separate; ID400 AntHill is4×3 Temperate-only and enabled by pinned FIXIT_ANTS)
 - `CnCTDRAMapEditor/RedAlert/TerrainTypes.cs` — Body reviewed ([guide](MAP_EDITOR/RedAlert/TerrainTypes.cs.md); 35 entries, masks/flags/theatres/reflection/GetTypes inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/RedAlert/TheaterTypes.cs` — Body reviewed ([guide](MAP_EDITOR/RedAlert/TheaterTypes.cs.md); three entries, ordered tilesets, reflection/GetTypes and duplicate ID anomaly inspected; Rust mapping/tests open)
@@ -263,10 +263,10 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/TiberianDawn/House.cs` — Inventory only
 - `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs` — Body reviewed
-- `CnCTDRAMapEditor/TiberianDawn/MissionTypes.cs` — Inventory only
+- `CnCTDRAMapEditor/TiberianDawn/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 22-label ordered TD object mission array)
 - `CnCTDRAMapEditor/TiberianDawn/OverlayTypes.cs` — Body reviewed ([TiberianDawn OverlayTypes.cs](MAP_EDITOR/TiberianDawn/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/SmudgeTypes.cs` — Body reviewed ([TiberianDawn SmudgeTypes.cs](MAP_EDITOR/TiberianDawn/SmudgeTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
-- `CnCTDRAMapEditor/TiberianDawn/TeamMissionTypes.cs` — Inventory only
+- `CnCTDRAMapEditor/TiberianDawn/TeamMissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 12-label ordered TD team mission array)
 - `CnCTDRAMapEditor/TiberianDawn/TemplateTypes.cs` — Body reviewed ([complete 257-line guide](MAP_EDITOR/TiberianDawn/TemplateTypes.cs.md); all216 contiguous IDs0–215 documented in tranches A–G; reflection initializer/GetTypes inspected; consumers/Rust parity separate)
 - `CnCTDRAMapEditor/TiberianDawn/TerrainTypes.cs` — Body reviewed ([guide](MAP_EDITOR/TiberianDawn/TerrainTypes.cs.md); 32 entries, masks/theatres/transformability/reflection/GetTypes inspected; Rust mapping/tests open)
 - `CnCTDRAMapEditor/TiberianDawn/TheaterTypes.cs` — Body reviewed ([guide](MAP_EDITOR/TiberianDawn/TheaterTypes.cs.md); three entries, ordered tilesets, reflection/GetTypes and duplicate ID anomaly inspected; Rust mapping/tests open)

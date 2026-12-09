@@ -486,7 +486,7 @@
 - [ ] Execute new-map tests, workspace formatting and Clippy when a Rust toolchain is available.
 - [ ] Port MainForm post-accept plugin lifecycle, variant-specific team-color loading, map initialization and author propagation through explicit host services.
 - [ ] Implement MapSettingsDialog tree/panel workflow in the portable editor frontend, replacing Win32 TreeView checkbox messaging with owned cross-platform state.
-- [ ] Audit and port TeamTypesDialog and TriggersDialog after complete source/designer/resource/caller review.
+- [ ] Port TeamTypesDialog and TriggersDialog staged UI workflows on top of the integrated scenario record models; preserve TD/RA controls, validation limits, virtual-row edit/cancel behavior and MainForm dirty/commit semantics.
 
 
 ## Map editor dialog audit — tranche 6U-B-E
@@ -498,4 +498,7 @@
 - [ ] Implement portable error-report host/clipboard boundary only after choosing and integrating the editor UI host; clipboard must be fallible and must not block async paths.
 - [ ] Resolve whether InviteMessageBox is dead/unwired source or invoked by an external Steam callback; do not invent preference persistence.
 - [ ] Continue 6U-B-F: finish MapPanel invalidation/render callbacks, then port ObjectProperties/PropertiesComboBox and their MainForm/tool call chains.
-- [ ] Continue typed TeamType/Trigger model and serializers after exact TD/RA wire-format audit.
+- [x] Add typed TeamType/TeamTypeClass/TeamTypeMission and Trigger/TriggerEvent/TriggerAction records, exact enum/default semantics, deep clone behavior and TD/RA mission label catalogues to map-editor-model.
+- [x] Integrate ordered team/trigger collections into MapDocument and version JSON editor interchange to v2 with v1 compatibility.
+- [ ] Port TD TeamTypes/Triggers serializers and RA TeamTypes/18-token Trigs serializers from their separate source paths; preserve unknown/invalid records and exact token widths.
+- [ ] Reproduce Map.Triggers_CollectionChanged Building.Trigger cleanup when typed Building records are integrated.

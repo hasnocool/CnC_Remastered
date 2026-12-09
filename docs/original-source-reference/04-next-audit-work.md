@@ -353,3 +353,24 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 1. Port the immutable full/partial invalidation batch and Overlapper expansion contract using an explicit model interface, then connect it to the egui repaint scheduler.
 2. Add the ordered pre-render/map-image/post-render overlay lifecycle without allowing handler failure to leave stale invalidation or render state.
 3. Audit and port ObjectProperties and PropertiesComboBox with exact Infantry/Unit/Building and TD/RA differences; do not add a property panel before its object models and change transactions exist.
+
+
+## Implementation tranche 6U-B-F.2 — Team/trigger records and mission catalogues (2026-12-09)
+
+- Refreshed target main at 26bb8c64f2ee27b7493bcae1c7dd60348a4cd07a and verified the pinned upstream baseline f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae.
+- Re-read complete pinned source bodies for TeamType.cs (159 lines), Trigger.cs (155), TD/RA MissionTypes.cs (53/54), TD/RA TeamMissionTypes.cs (43/48), Map.cs collection initialization/cleanup and MainForm.cs TeamTypes/Triggers OK handlers.
+- Added team_type.rs: TeamType/TeamTypeClass/TeamTypeMission; nullable names/house, all flags, exact i32/u8 widths, default trigger "None", stable catalog-name references for ITechnoType/HouseType, ordered lists, recursive Clone and separate case-insensitive matches_name.
+- Added trigger.rs: source-spelled TriggerPersistantType, TriggerMultiStyleType, signed i64 event/action payloads, nullable text fields, distinct two event/action pairs, "None" initializers, private nested-object replacement with mutable nested accessors, deep Clone and case-insensitive UI name matching.
+- Added mission_catalogs.rs: four exact ordered static catalogues (TD object 22, RA object 23, TD team 12, RA team 17) and variant selection functions. RA-only object missions QMove/Harmless and RA-only team commands remain distinct.
+- Integrated team and trigger vectors into MapDocument. replace_team_types is an accepted-dialog replace-all boundary. replace_triggers reproduces MainForm's exact, case-sensitive name join and sequence: old-only removals, new-only additions, then same-name additions before old-reference removals; indexed deltas are returned for future collection observers.
+- Updated editor JSON interchange to v2 and retained v1 loading with absent team/trigger arrays defaulting empty. This is the application's JSON interchange only; it does not claim TD BIN/INI or RA INI/Trigs serializer parity.
+- Added deterministic tests for model defaults, clone isolation, mission catalogue counts/variant differences, trigger collection event order and JSON v1/v2 behavior. Test definitions were added but not executed (no checkout or Rust toolchain available).
+- Advanced six inventory rows to Rust-mapped: TeamType.cs, Trigger.cs, four TD/RA mission catalogue files. Recomputed counts: Inventory only 1,067; Partially reviewed 103; Header reviewed 32; Body reviewed 84; Resource reviewed 23; Legacy Reviewed 16; Rust-mapped 6; Tested 0; Complete 0 (1,331 total).
+- Remaining gaps: source TeamTypesDialog and TriggersDialog UI/virtual row semantics; TD TeamTypes and Triggers serializers; RA TeamTypes and 18-token Trigs serializer; trigger payload interpretation for each variant; MainForm dirty/commit host; Map.Triggers_CollectionChanged cleanup of placed Building.Trigger references; real scenario round-trip tests.
+
+## Next implementation tranche
+
+1. Audit and port TD TeamTypes and Triggers section parsing/writing separately from RA TeamTypes and 18-token Trigs parsing/writing; retain unrecognized values and parse errors exactly.
+2. Add typed placed Building references, then connect trigger collection notifications to the source's Building.Trigger reset rule (do not clear CellTrigger or TeamType.Trigger fields; Map.cs does not do so).
+3. Implement the staged TeamTypesDialog/TriggersDialog commands and virtual row edit/cancel behavior against the new typed models.
+4. Continue 6U-B-F MapPanel invalidation/render callbacks, then ObjectProperties/PropertiesComboBox.

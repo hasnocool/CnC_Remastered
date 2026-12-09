@@ -84,6 +84,7 @@ The current Rust map-editor-model crate covers only the document/layer/waypoint 
 - [Waypoint](Waypoint.cs.md) — named waypoint, player-start flag, nullable cell, and partial Rust coordinate mapping.
 - [Trigger](Trigger.cs.md) — trigger event/action pairs, defaults, deep clone, and Building reference cleanup.
 - [TeamType](TeamType.cs.md) — team composition, byte-sized limits, mission sequence, and mixed clone semantics.
+- [Tiberian Dawn mission catalogues](TiberianDawn/MissionTypes.cs.md) and [TD team mission catalogues](TiberianDawn/TeamMissionTypes.cs.md); [Red Alert mission catalogues](RedAlert/MissionTypes.cs.md) and [RA team mission catalogues](RedAlert/TeamMissionTypes.cs.md) preserve each source array's exact ordering.
 
 See [Map model contracts](MapModel-Contracts.md) for how these records participate in the Map aggregate. Their source bodies are reviewed, but no Rust parity is claimed.
 

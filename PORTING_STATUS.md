@@ -51,7 +51,7 @@
 | Rendering | Initial backend | wgpu textured sprites/UI, bounded GPU texture cache, multi-texture ordered draws, TMP-derived terrain atlas composition, 16×16 chunk traversal and viewport culling; authentic map/theater integration remains pending |
 | Audio | Not ported | No playback/mixing backend |
 | Networking | Not ported | No wire protocol or lockstep implementation |
-| Map editor UI and full codecs | Initial UI + partial viewport port | egui editor shell and MapCanvas are integrated; MapCamera now provides source-derived integer zoom, cursor anchoring, map/screen transforms, panning and viewport culling. Object property editing, placement tools/undo, triggers/team types, full TD/RA scenario codecs and the remaining MapPanel invalidation/render lifecycle are outstanding |
+| Map editor UI and full codecs | Initial UI + partial viewport and scenario-model port | egui editor shell and MapCanvas are integrated; MapCamera provides source-derived integer zoom, cursor anchoring, transforms, panning and viewport culling. Typed TeamType/Trigger records and exact TD/RA mission catalogues now exist in MapDocument and editor JSON v2. Team/trigger dialogs, object properties, placement tools/undo, TD/RA scenario codecs, Building.Trigger cleanup and remaining MapPanel invalidation/render lifecycle are outstanding |
 
 ## C++ port coverage
 

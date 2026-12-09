@@ -1,9 +1,18 @@
 //! Initial portable map-editor document model.
 
 pub mod cell_metrics;
+pub mod mission_catalogs;
 pub mod new_map;
-pub use new_map::{NewMapSelection, TheaterSlot};
+pub mod team_type;
+pub mod trigger;
 pub use cell_metrics::CellMetrics;
+pub use mission_catalogs::{mission_types, team_mission_types};
+pub use new_map::{NewMapSelection, TheaterSlot};
+pub use team_type::{TeamType, TeamTypeClass, TeamTypeMission};
+pub use trigger::{
+    Trigger, TriggerAction, TriggerCollectionChange, TriggerEvent, TriggerMultiStyleType,
+    TriggerPersistantType,
+};
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -29,12 +38,14 @@ pub enum MapDocumentError {
     DuplicateWaypoint(u16),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone)]
 pub struct MapDocument {
     variant: GameVariant,
     dimensions: MapDimensions,
     cells: Vec<CellLayers>,
     waypoints: BTreeMap<u16, CellCoord>,
+    team_types: Vec<TeamType>,
+    triggers: Vec<Trigger>,
 }
 
 impl MapDocument {
@@ -55,6 +66,8 @@ impl MapDocument {
             dimensions,
             cells: vec![CellLayers::default(); dimensions.cell_count()],
             waypoints: BTreeMap::new(),
+            team_types: Vec::new(),
+            triggers: Vec::new(),
         })
     }
 
@@ -131,6 +144,103 @@ impl MapDocument {
     pub fn waypoints(&self) -> &BTreeMap<u16, CellCoord> {
         &self.waypoints
     }
+
+    /// Team definitions in their source list order.
+    pub fn team_types(&self) -> &[TeamType] {
+        &self.team_types
+    }
+
+    /// Replaces TeamTypes after an accepted editor transaction.
+    pub fn replace_team_types(&mut self, staged: Vec<TeamType>) {
+        self.team_types = staged;
+    }
+
+    /// Trigger definitions in current observable-collection order.
+    pub fn triggers(&self) -> &[Trigger] {
+        &self.triggers
+    }
+
+    /// Applies MainForm's transaction ordering: old-only removals, new-only
+    /// additions, then same-name replacements with add-before-remove semantics.
+    ///
+    /// The source joins names with the default case-sensitive string comparer.
+    /// Trigger::matches_name separately implements case-insensitive UI checks.
+    /// Indexed deltas allow future Building reference observers to reproduce
+    /// collection-change cleanup at each intermediate state.
+    pub fn replace_triggers(&mut self, staged: Vec<Trigger>) -> Vec<TriggerCollectionChange> {
+        let old = std::mem::take(&mut self.triggers);
+
+        let old_only: Vec<usize> = old
+            .iter()
+            .enumerate()
+            .filter_map(|(old_index, old_trigger)| {
+                (!staged.iter().any(|new_trigger| old_trigger.exact_name_matches(new_trigger)))
+                    .then_some(old_index)
+            })
+            .collect();
+
+        let new_only: Vec<usize> = staged
+            .iter()
+            .enumerate()
+            .filter_map(|(new_index, new_trigger)| {
+                (!old.iter().any(|old_trigger| old_trigger.exact_name_matches(new_trigger)))
+                    .then_some(new_index)
+            })
+            .collect();
+
+        let mut same = Vec::new();
+        for (old_index, old_trigger) in old.iter().enumerate() {
+            for (new_index, new_trigger) in staged.iter().enumerate() {
+                if old_trigger.exact_name_matches(new_trigger) {
+                    same.push((old_index, new_index));
+                }
+            }
+        }
+
+        // Origin indices model source object identity. Repeated Remove calls
+        // against an already removed object produce no second change event.
+        let mut working: Vec<(Option<usize>, Trigger)> = old
+            .into_iter()
+            .enumerate()
+            .map(|(index, trigger)| (Some(index), trigger))
+            .collect();
+        let mut changes = Vec::new();
+
+        for old_index in old_only {
+            if let Some(index) = working
+                .iter()
+                .position(|(origin, _)| *origin == Some(old_index))
+            {
+                let (_, trigger) = working.remove(index);
+                changes.push(TriggerCollectionChange::Removed { index, trigger });
+            }
+        }
+
+        for new_index in new_only {
+            let trigger = staged[new_index].clone();
+            let index = working.len();
+            working.push((None, trigger.clone()));
+            changes.push(TriggerCollectionChange::Added { index, trigger });
+        }
+
+        for (old_index, new_index) in same {
+            let trigger = staged[new_index].clone();
+            let index = working.len();
+            working.push((None, trigger.clone()));
+            changes.push(TriggerCollectionChange::Added { index, trigger });
+
+            if let Some(index) = working
+                .iter()
+                .position(|(origin, _)| *origin == Some(old_index))
+            {
+                let (_, trigger) = working.remove(index);
+                changes.push(TriggerCollectionChange::Removed { index, trigger });
+            }
+        }
+
+        self.triggers = working.into_iter().map(|(_, trigger)| trigger).collect();
+        changes
+    }
 }
 
 #[cfg(test)]
@@ -200,6 +310,68 @@ mod tests {
             Err(MapDocumentError::DimensionsExceedVariant { .. })
         ));
         assert!(MapDocument::new(GameVariant::RedAlert, dimensions).is_ok());
+    }
+
+    #[test]
+    fn accepted_team_type_replacement_preserves_order_and_values() {
+        let dimensions = MapDimensions::new(4, 4).expect("dimensions");
+        let mut map = MapDocument::new(GameVariant::TiberianDawn, dimensions).expect("map");
+        let mut first = TeamType::new("TEAM_A", "GDI");
+        first.max_allowed = 2;
+        let second = TeamType::new("TEAM_B", "NOD");
+        map.replace_team_types(vec![first.clone(), second]);
+        assert_eq!(map.team_types().len(), 2);
+        assert_eq!(map.team_types()[0].name.as_deref(), Some("TEAM_A"));
+        assert_eq!(map.team_types()[0].max_allowed, 2);
+
+        first.max_allowed = 7;
+        map.replace_team_types(vec![first]);
+        assert_eq!(map.team_types().len(), 1);
+        assert_eq!(map.team_types()[0].max_allowed, 7);
+    }
+
+    #[test]
+    fn trigger_replacement_preserves_mainform_change_order() {
+        let dimensions = MapDimensions::new(4, 4).expect("dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("map");
+        map.replace_triggers(vec![
+            Trigger::new("A", "GoodGuy"),
+            Trigger::new("B", "BadGuy"),
+            Trigger::new("C", "Neutral"),
+        ]);
+
+        let mut replacement_b = Trigger::new("B", "BadGuy");
+        replacement_b.event1_mut().data = 42;
+        let changes = map.replace_triggers(vec![
+            Trigger::new("A", "GoodGuy"),
+            replacement_b,
+            Trigger::new("D", "Special"),
+        ]);
+
+        assert_eq!(changes.len(), 6);
+        assert!(matches!(&changes[0], TriggerCollectionChange::Removed { index: 2, trigger } if trigger.name.as_deref() == Some("C")));
+        assert!(matches!(&changes[1], TriggerCollectionChange::Added { index: 2, trigger } if trigger.name.as_deref() == Some("D")));
+        assert!(matches!(&changes[2], TriggerCollectionChange::Added { index: 3, trigger } if trigger.name.as_deref() == Some("A")));
+        assert!(matches!(&changes[3], TriggerCollectionChange::Removed { index: 0, trigger } if trigger.name.as_deref() == Some("A")));
+        assert!(matches!(&changes[4], TriggerCollectionChange::Added { index: 3, trigger } if trigger.name.as_deref() == Some("B")));
+        assert!(matches!(&changes[5], TriggerCollectionChange::Removed { index: 0, trigger } if trigger.name.as_deref() == Some("B")));
+
+        let names: Vec<_> = map.triggers().iter().map(|trigger| trigger.name.as_deref().unwrap()).collect();
+        assert_eq!(names, vec!["D", "A", "B"]);
+        assert_eq!(map.triggers()[2].event1().data, 42);
+    }
+
+    #[test]
+    fn case_only_trigger_rename_is_old_remove_then_new_add() {
+        let dimensions = MapDimensions::new(4, 4).expect("dimensions");
+        let mut map = MapDocument::new(GameVariant::RedAlert, dimensions).expect("map");
+        map.replace_triggers(vec![Trigger::new("Alpha", "GoodGuy")]);
+
+        let changes = map.replace_triggers(vec![Trigger::new("alpha", "GoodGuy")]);
+        assert_eq!(changes.len(), 2);
+        assert!(matches!(&changes[0], TriggerCollectionChange::Removed { trigger, .. } if trigger.name.as_deref() == Some("Alpha")));
+        assert!(matches!(&changes[1], TriggerCollectionChange::Added { trigger, .. } if trigger.name.as_deref() == Some("alpha")));
+        assert_eq!(map.triggers()[0].name.as_deref(), Some("alpha"));
     }
 
     #[test]
