@@ -349,3 +349,7 @@ The implementation preserves original key spelling/position on case-insensitive 
 | CnCTDRAMapEditor/RedAlert/TeamMissionTypes.cs | Ordered 17-label RA team mission catalogue. | mission_catalogs::team_mission_types(RedAlert) exact ordered slice. |
 
 The existing new_map.rs covers only NewMapDialog selection semantics. See [TeamTypesDialog](MAP_EDITOR/Dialogs/TeamTypesDialog.cs.md), [TriggersDialog](MAP_EDITOR/Dialogs/TriggersDialog.cs.md), and [transaction comparison](MAP_EDITOR/Dialogs/Team-Trigger-Dialog-Comparison.md).
+
+## Typed INI section conversion and plugin lifecycle — 6U-B-F.6
+
+The complete source-to-Rust contract for `INI.ParseSection` / `WriteSection`, `MapContext`, `MapSection`, `SteamSection`, and the TD/RA GamePlugin call sites is documented in [INI typed section conversion and map context](MAP_EDITOR/Utility/INI-Section-Conversion-6U-B-F.6.md). The existing `map-editor-model::ini_document` module currently covers lexical documents and structural diffs only; it is not yet a typed section codec. Required parity includes absent-key preservation, descriptor-converter selection, bool yes/no fallback, NonSerializedINIKey omission, context-sensitive theatre conversion, u64 Workshop IDs, and preservation/order of unrecognized sections. No Rust mapping or executed tests are claimed for this tranche.

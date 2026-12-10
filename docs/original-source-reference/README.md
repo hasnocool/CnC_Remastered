@@ -69,3 +69,8 @@ The first host-neutral portion of `Utility/INI.cs` is implemented in `crates/map
 
 
 The next bounded INI tranche adds source-compatible structural comparison (IniDiffType, IniSectionDiff, IniDiff) to map-editor-model::ini_document. The reflection/converter half and scenario plugin lifecycle are still outstanding; no parity or executed-test claim is made.
+
+
+## Typed INI section conversion — 6U-B-F.6
+
+The reflection bridge and concrete MapSection/SteamSection metadata, plus TD/RA GamePlugin section extraction and unknown-section retention, are documented in [INI typed section conversion and map context](MAP_EDITOR/Utility/INI-Section-Conversion-6U-B-F.6.md). The lexical Rust INI document and diff model is not yet the typed scenario section codec; no parity claim is made.

@@ -421,3 +421,24 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 2. Implement explicit typed conversion adapters in Rust without inventing runtime reflection; preserve unsupported-property omission, bool yes/no fallback, nonserialized fields and error distinctions.
 3. Trace both GamePlugin INI section extraction/retention and serializer call chains before integrating scenario read/write. Preserve unknown sections and section order.
 4. Do not advance the source inventory row to Rust-mapped until all applicable INI source responsibilities are concretely mapped; do not mark Tested/Complete without executed commands and differential fixtures.
+
+
+## Audit tranche 6U-B-F.6 — typed INI conversion and MapContext (completed source audit)
+
+- Run-start target main refreshed to `d428b269cbae7aa0d33a71a4b303efff1201e3fc`; complete recursive target tree: 589 entries, `truncated=false`. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; complete recursive upstream tree: 1,375 entries, `truncated=false`, containing 1,331 blobs. The supplied 480eb checkpoint and older 3b75 checkpoint were not current.
+- Re-fetched current inventory, roadmap, Rust cross-reference and both indexes. Inventory contains exactly 1,331 source-path bullets; recomputed status counts: Inventory only 1,067; Partially reviewed 103; Header reviewed 32; Body reviewed 84; Resource reviewed 23; legacy Reviewed 16; Rust-mapped 6; Tested 0; Complete 0.
+- Re-read pinned INI.cs reflection bridge, MapSection.cs, SteamSection.cs, TD GamePlugin and RA GamePlugin. Source blob SHAs: INI 644962ee1633100acb4e1c9e5733b480f8bdaa9d; MapSection 26859015b37286681ea444f1371131afc7e295ee; SteamSection c264012f2a441a06b8e157d91d68b2f10eaf2822; TD GamePlugin ae24699eb1e213ad19ba09f55e50f42aa1a809dc; RA GamePlugin c7e4f0ef32ceb50c7e31676f98cf01ca62179e57.
+- Documented ParseSection public-setter filtering, descriptor converter precedence, context-aware CanConvertFrom, present-key-only assignment, FormatException-only bool yes/no fallback, and NonSerializedINIKey exclusion. Documented WriteSection public-getter filtering, value-type/non-null gate, converter gate, omission of null references, no DefaultValueAttribute suppression and no clearing of existing keys.
+- Audited MapContext and call-site differences: TD load uses FractionalPercentages=false; RA load uses true; inspected Basic/Map/Steam calls and house parsing. Both save paths use false for Basic/Map/Steam; RA house write passes true. MapContext.GetService returns null; OnComponentChanging returns true; OnComponentChanged is empty.
+- Audited MapSection X/Y/Width/Height Int32 defaults, nullable Theater, synchronous change-only PropertyChanged notification and TheaterTypeConverter's MapContext gate, name lookup and first-theatre fallback (no empty-list guard). Audited SteamSection's three nullable strings, public-visibility default and UInt64 PublishedFileId; Steamworks enum numeric mapping remains binding-specific.
+- Traced TD/RA LoadINI: Basic, Map and Steam are extracted then parsed; both parse named house sections; TD additionally extracts Briefing and converts @ to/from newlines. Both assign remaining INI sections to extraSections. SaveINI re-adds extraSections before overlaying Basic/Map and conditionally Steam (not PGM). This is required unknown-section retention behavior; collection duplicate semantics/order must be ported explicitly.
+- Added `MAP_EDITOR/Utility/INI-Section-Conversion-6U-B-F.6.md`; updated inventory note, Rust cross-reference, root README, MAP_EDITOR README and roadmap. MapSection/SteamSection/INI remain Body reviewed; no inventory status was promoted by documentation alone.
+- Rust module remains lexical document + diff only. No Rust code changed, no tests or cargo/rustc/rustfmt/Clippy executed, and no scenario/retail parity is claimed.
+
+## Next bounded implementation tranche — 6U-B-F.7
+
+1. Inspect exact Rust MapDocument fields, existing scenario codec boundaries and current INI API at the refreshed main head.
+2. Implement explicit typed codecs for BasicSection, MapSection and SteamSection, preserving TD/RA context differences and exact field widths/defaults.
+3. Add an ordered unknown-section retention container and prove Extract/AddRange duplicate/order behavior with source-derived tests.
+4. Inspect every converter used by BasicSection and house records before adding their codecs; do not claim a generic reflection replacement based only on MapSection/SteamSection.
+5. Add differential fixtures for missing keys, null strings, default-valued fields, invalid booleans, unknown theatres, u64 PublishedFileId and unknown-section round trips. Execute only when a Rust toolchain/checkout is available; otherwise record commands as not run.

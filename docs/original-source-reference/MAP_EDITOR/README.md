@@ -245,3 +245,8 @@ See Dialogs/MapSettingsDialog.cs.md for tree/panel, House.Enabled and Win32 chec
 These are source reviews only. Rust team/trigger models, transaction integration, serializer round trips and runtime UI validation remain open.
 
 - [ErrorMessageBox and InviteMessageBox](Dialogs/ErrorMessageBox-InviteMessageBox.md) — error-report clipboard behavior, invite warning checkbox/icon lifecycle, designers and empty ResX resources.
+
+
+## Typed INI section conversion — 6U-B-F.6
+
+See [INI typed section conversion and map context](Utility/INI-Section-Conversion-6U-B-F.6.md) for the exact TypeDescriptor conversion rules, MapContext flags, MapSection notifications, SteamSection field widths/defaults, and TD/RA plugin unknown-section retention contract. Typed Rust codecs and executed parity tests remain outstanding.
