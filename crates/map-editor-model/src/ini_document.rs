@@ -230,3 +230,175 @@ mod tests {
         assert!(!sections.remove("missing"));
     }
 }
+
+
+/// Structural difference kind for an INI section or key.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct IniDiffType(u8);
+
+impl IniDiffType {
+    pub const NONE: Self = Self(0);
+    pub const ADDED: Self = Self(1);
+    pub const REMOVED: Self = Self(2);
+    pub const UPDATED: Self = Self(4);
+    pub const ADDED_OR_UPDATED: Self = Self(5);
+    pub const fn bits(self) -> u8 { self.0 }
+    pub const fn prefix(self) -> &'static str {
+        match self.0 { 1 => "+", 2 => "-", 4 => "@", _ => "" }
+    }
+}
+
+/// Per-key changes; key lookup is ordinal and case-sensitive like the source dictionary.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IniSectionDiff {
+    section_type: IniDiffType,
+    keys: Vec<(String, IniDiffType)>,
+}
+
+impl IniSectionDiff {
+    fn for_section(section_type: IniDiffType, section: &IniSection) -> Self {
+        Self {
+            section_type,
+            keys: section.keys.iter().map(|(key, _)| (key.to_owned(), section_type)).collect(),
+        }
+    }
+
+    fn compare(left: &IniSection, right: &IniSection) -> Self {
+        let mut diff = Self::for_section(IniDiffType::REMOVED, left);
+        for (key, right_value) in right.keys.iter() {
+            if let Some(index) = diff.keys.iter().position(|(left_key, _)| left_key == key) {
+                if left.keys.get(key) == Some(right_value) {
+                    diff.keys.remove(index);
+                } else {
+                    diff.keys[index].1 = IniDiffType::UPDATED;
+                }
+            } else {
+                diff.keys.push((key.to_owned(), IniDiffType::ADDED));
+            }
+        }
+        diff.section_type = if diff.keys.is_empty() { IniDiffType::NONE } else { IniDiffType::UPDATED };
+        diff
+    }
+
+    pub const fn section_type(&self) -> IniDiffType { self.section_type }
+
+    pub fn get(&self, key: &str) -> IniDiffType {
+        self.keys.iter().find(|(candidate, _)| candidate == key)
+            .map_or(IniDiffType::NONE, |(_, kind)| *kind)
+    }
+
+    pub fn iter(&self) -> impl ExactSizeIterator<Item = (&str, IniDiffType)> {
+        self.keys.iter().map(|(key, kind)| (key.as_str(), *kind))
+    }
+
+    pub fn encode(&self) -> String {
+        let mut output = String::new();
+        for (key, kind) in &self.keys {
+            let _ = writeln!(output, "{} {}", kind.prefix(), key);
+        }
+        output
+    }
+}
+
+/// Structural document comparison. Lookup is case-sensitive, matching the source's
+/// final ToDictionary reconstruction, which drops its initial ignore-case comparer.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct IniDiff {
+    sections: Vec<(String, IniSectionDiff)>,
+}
+
+impl IniDiff {
+    pub fn new(left: &IniDocument, right: &IniDocument) -> Self {
+        let mut sections = Vec::new();
+        for left_section in left.sections.iter() {
+            let diff = match right.sections.get(&left_section.name) {
+                Some(right_section) => IniSectionDiff::compare(left_section, right_section),
+                None => IniSectionDiff::for_section(IniDiffType::REMOVED, left_section),
+            };
+            if diff.section_type() != IniDiffType::NONE {
+                sections.push((left_section.name.clone(), diff));
+            }
+        }
+        for right_section in right.sections.iter() {
+            if !left.sections.contains(&right_section.name) {
+                sections.push((
+                    right_section.name.clone(),
+                    IniSectionDiff::for_section(IniDiffType::ADDED, right_section),
+                ));
+            }
+        }
+        Self { sections }
+    }
+
+    pub fn contains(&self, section: &str) -> bool {
+        self.sections.iter().any(|(name, _)| name == section)
+    }
+
+    pub fn get(&self, section: &str) -> Option<&IniSectionDiff> {
+        self.sections.iter().find(|(name, _)| name == section).map(|(_, diff)| diff)
+    }
+
+    pub fn iter(&self) -> impl ExactSizeIterator<Item = (&str, &IniSectionDiff)> {
+        self.sections.iter().map(|(name, diff)| (name.as_str(), diff))
+    }
+
+    pub fn encode(&self) -> String {
+        let mut output = String::new();
+        for (name, diff) in &self.sections {
+            let _ = writeln!(output, "{} {}", diff.section_type().prefix(), name);
+            for line in diff.encode().lines() {
+                let _ = writeln!(output, "\t{line}");
+            }
+        }
+        output
+    }
+}
+
+#[cfg(test)]
+mod diff_tests {
+    use super::*;
+
+    #[test]
+    fn section_diff_marks_removed_updated_and_added_keys() {
+        let left = IniDocument::parse("[S]\nkeep=1\nchange=old\nremove=x\n");
+        let right = IniDocument::parse("[S]\nkeep=1\nchange=new\nadd=y\n");
+        let section = IniDiff::new(&left, &right);
+        let section = section.get("S").unwrap();
+        assert_eq!(section.section_type(), IniDiffType::UPDATED);
+        assert_eq!(section.get("keep"), IniDiffType::NONE);
+        assert_eq!(section.get("change"), IniDiffType::UPDATED);
+        assert_eq!(section.get("remove"), IniDiffType::REMOVED);
+        assert_eq!(section.get("add"), IniDiffType::ADDED);
+    }
+
+    #[test]
+    fn document_diff_tracks_added_removed_and_unchanged_sections() {
+        let left = IniDocument::parse("[Same]\nK=1\n[Gone]\nA=2\n");
+        let right = IniDocument::parse("[Same]\nK=1\n[New]\nB=3\n");
+        let diff = IniDiff::new(&left, &right);
+        assert!(!diff.contains("Same"));
+        assert_eq!(diff.get("Gone").unwrap().section_type(), IniDiffType::REMOVED);
+        assert_eq!(diff.get("New").unwrap().section_type(), IniDiffType::ADDED);
+    }
+
+    #[test]
+    fn section_diff_lookup_is_case_sensitive_like_source_dictionary() {
+        let left = IniDocument::parse("[Section]\nKey=old\n");
+        let right = IniDocument::parse("[Section]\nKey=new\n");
+        let diff = IniDiff::new(&left, &right);
+        let section = diff.get("Section").unwrap();
+        assert_eq!(section.get("Key"), IniDiffType::UPDATED);
+        assert_eq!(section.get("key"), IniDiffType::NONE);
+        assert!(diff.get("section").is_none());
+    }
+
+    #[test]
+    fn diff_encoding_uses_source_prefixes_and_indented_keys() {
+        let left = IniDocument::parse("[S]\nA=1\n");
+        let right = IniDocument::parse("[S]\nA=2\nB=3\n");
+        let encoded = IniDiff::new(&left, &right).encode();
+        assert!(encoded.contains("@ S\n"));
+        assert!(encoded.contains("\t@ A\n"));
+        assert!(encoded.contains("\t+ B\n"));
+    }
+}

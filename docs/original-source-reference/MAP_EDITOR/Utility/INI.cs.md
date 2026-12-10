@@ -56,3 +56,14 @@ Both TD and RA GamePlugin implementations use this codec for scenario sections a
 Preserve case-insensitive ordered section/key semantics, duplicate merge/overwrite behavior, lexical parsing separately from variant-specific schemas, explicit converter context, and unknown-section order. Test full-line comments, semicolon truncation, empty/repeated sections, malformed lines, duplicate keys, culture behavior, yes/no bool fallback, unsupported converters, exception propagation, nonserialized properties and INIDiff case handling.
 
 No Rust implementation or tests were changed/executed in this audit. No claim of Rust mapping, testing or completion is made.
+
+
+## Rust structural-diff mapping — 6U-B-F.5
+
+The pinned source INIDiffType numeric values are preserved as IniDiffType constants (None=0, Added=1, Removed=2, Updated=4, AddedOrUpdated=5). IniSectionDiff stores ordered key/kind pairs. A section comparison starts with every left key marked Removed, removes exact-value matches, marks changed common keys Updated, and appends right-only keys as Added. The resulting section kind is None for no differences and Updated for any key-level difference. A wholly added/removed section marks every contained key with the corresponding kind.
+
+IniDiff::new walks left sections first, omits unchanged sections, then appends right-only sections. Exact source comparer quirk is retained: the constructor initially creates a case-insensitive section dictionary, but the final ToDictionary call creates a default case-sensitive dictionary. Consequently section-diff lookup after construction is case-sensitive. IniSectionDiff key lookup is also case-sensitive because its source dictionary uses the default comparer. encode emits the source prefixes (+, -, @) and indents key lines.
+
+Rust implementation: crates/map-editor-model/src/ini_document.rs, IniDiffType, IniSectionDiff, and IniDiff. Four deterministic tests cover key classifications, section additions/removals/unchanged filtering, comparer behavior, and formatted prefixes. They are authored but have not been executed in this environment.
+
+Still outstanding: TypeDescriptor/PropertyDescriptor converter semantics, contextual conversion, public-property reflection rules, NonSerializedINIKeyAttribute, bool yes/no fallback and exception propagation, and integration into both GamePlugin scenario load/save lifecycles. This tranche does not advance the inventory row to Rust-mapped or Tested.

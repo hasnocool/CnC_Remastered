@@ -399,3 +399,10 @@ The editor model now includes TeamTypes and trigger-row portions of both pinned 
 - MapDocument exposes variant-checked load_team_trigger_sections and encode_team_trigger_sections. Parsing succeeds into staged values before either collection is replaced.
 
 The codec consumes and returns ordered key/value rows. It does not yet parse/emit the full INI document or integrate the GamePlugin lifecycle. Other sections, unknown-section retention, file/container dispatch, preview/JSON sidecars, validation, placed-object ownership and Building.Trigger cleanup remain pending. Tests were added but not executed: cargo, rustc and rustfmt are unavailable.
+
+
+## Ordered INI structural diff implementation — 2026-12-09
+
+crates/map-editor-model/src/ini_document.rs now includes source-derived IniDiffType, IniSectionDiff and IniDiff. The implementation preserves left-first then right-only section ordering, per-key add/remove/update classification, source prefix formatting, and the source's case-sensitive diff lookup behavior after its final LINQ dictionary reconstruction.
+
+Four deterministic regression tests were added but not executed. This remains a partial mapping of CnCTDRAMapEditor/Utility/INI.cs: reflection-based TypeDescriptor conversion, NonSerializedINIKeyAttribute, contextual converters, and TD/RA GamePlugin load/save integration are still outstanding. No Rust toolchain or retail validation is available in this run.

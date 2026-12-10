@@ -503,3 +503,11 @@
 - [x] Implement TD TeamTypes/six-field Triggers and RA TeamTypes/strict 18-token Trigs row codecs, including reflected event/action catalogs, index resolution, byte/enum handling, legacy data normalization and writer behavior.
 - [ ] Integrate row codecs with ordered INI parser/writer and TD/RA GamePlugin load/save lifecycle; preserve unknown sections and all other scenario sections.
 - [ ] Reproduce Map.Triggers_CollectionChanged Building.Trigger cleanup when typed Building records are integrated.
+
+
+## C&C Rust port — 6U-B-F.5
+- [x] Implement source INIDiffType values and INISectionDiff key classification/formatting in map-editor-model.
+- [x] Implement INIDiff left/right section comparison, unchanged filtering, prefix formatting and the source's final case-sensitive comparer quirk.
+- [ ] Port INI.ParseSection/WriteSection with explicit typed converters and NonSerializedINIKey semantics.
+- [ ] Integrate complete ordered INI section handling into TD/RA GamePlugin load/save paths while retaining unknown sections.
+- [ ] Execute the map-editor-model tests and record exact results once cargo/rustc are available.

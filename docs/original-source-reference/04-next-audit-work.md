@@ -403,3 +403,21 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Updated the inventory note, Rust cross-reference, README and roadmap. The source inventory row remains Body reviewed, not Rust-mapped: reflection-based TypeDescriptor conversion, NonSerializedINIKey, INIDiff/INISectionDiff, and GamePlugin integration remain incomplete.
 - No Rust tests, cargo check, rustfmt or Clippy were executed: this remote GitHub-only run has no mounted checkout/toolchain execution. No test pass is claimed.
 - Next: port the complete INIDiff/INISectionDiff semantics (including source dictionary ordering and comparer behavior), then add explicit typed conversion adapters for scenario records; integrate INI document extraction/encoding into TD and RA plugin paths only after their section lifecycle and duplicate/unknown-section behavior are fully reconciled.
+
+
+## Implementation tranche 6U-B-F.5 — INIDiff and INISectionDiff (2026-12-09)
+
+- Refreshed main: 3b75e07508c499011d1bf98b423d1495ec6ba6b9; commit tree ad25d88e6c7f40a9969855127b78c2aeeb9aa788; recursive target tree 589 entries, complete. Re-verified pinned upstream commit f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae, tree 04a18029c7f15ec50860ec4a01848904500d7f3c; recursive upstream tree 1,375 entries, complete.
+- Re-read the full pinned CnCTDRAMapEditor/Utility/INI.cs body (blob 644962ee1633100acb4e1c9e5733b480f8bdaa9d) and current Rust INI module plus inventory, cross-reference, index and project roadmap.
+- Implemented source INIDiffType numeric values, section/key Added/Removed/Updated classification, unchanged-key filtering, left-first/right-only section ordering, source prefixes and indented formatting in crates/map-editor-model/src/ini_document.rs.
+- Preserved the source comparer behavior: key-diff lookup is case-sensitive; INIDiff's final LINQ ToDictionary loses its initially configured OrdinalIgnoreCase comparer, so final section lookup is also case-sensitive. This quirk is explicitly regression-tested in authored tests rather than silently normalized.
+- Added four deterministic tests for key classifications, section add/remove/unchanged behavior, case-sensitive lookup, and diff formatting. Tests have not been run.
+- The inventory row remains Body reviewed, not Rust-mapped: TypeDescriptor/PropertyDescriptor conversion, contextual converters, NonSerializedINIKeyAttribute, and TD/RA GamePlugin lifecycle integration remain unimplemented. No source status transition is claimed.
+- No cargo/rustc/rustfmt, compilation, tests, formatting, Clippy, or retail asset validation ran in this remote GitHub-only run.
+
+## Next bounded tranche — 6U-B-F.6
+
+1. Audit INI.ParseSection/WriteSection conversion behavior against actual SteamSection and MapSection property metadata, including converters, default values, nullability and context-sensitive map references.
+2. Implement explicit typed conversion adapters in Rust without inventing runtime reflection; preserve unsupported-property omission, bool yes/no fallback, nonserialized fields and error distinctions.
+3. Trace both GamePlugin INI section extraction/retention and serializer call chains before integrating scenario read/write. Preserve unknown sections and section order.
+4. Do not advance the source inventory row to Rust-mapped until all applicable INI source responsibilities are concretely mapped; do not mark Tested/Complete without executed commands and differential fixtures.

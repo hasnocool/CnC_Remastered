@@ -66,3 +66,6 @@ The TeamTypesDialog and TriggersDialog code-behind, generated designers, resourc
 ## Ordered INI document primitives — 6U-B-F.4
 
 The first host-neutral portion of `Utility/INI.cs` is implemented in `crates/map-editor-model/src/ini_document.rs`: ordered case-insensitive section/key collections and lexical parse/encode behavior. Reflection-based property conversion, `NonSerializedINIKeyAttribute`, structural diff types, and integration into TD/RA GamePlugin section processing remain outstanding. See [the source-to-Rust cross-reference](03-rust-port-cross-reference.md).
+
+
+The next bounded INI tranche adds source-compatible structural comparison (IniDiffType, IniSectionDiff, IniDiff) to map-editor-model::ini_document. The reflection/converter half and scenario plugin lifecycle are still outstanding; no parity or executed-test claim is made.
