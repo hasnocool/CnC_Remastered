@@ -442,3 +442,23 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Add an ordered unknown-section retention container and prove Extract/AddRange duplicate/order behavior with source-derived tests.
 4. Inspect every converter used by BasicSection and house records before adding their codecs; do not claim a generic reflection replacement based only on MapSection/SteamSection.
 5. Add differential fixtures for missing keys, null strings, default-valued fields, invalid booleans, unknown theatres, u64 PublishedFileId and unknown-section round trips. Execute only when a Rust toolchain/checkout is available; otherwise record commands as not run.
+
+
+## Audit tranche 6U-B-F.7 — shared BasicSection and scalar converters (completed source review)
+
+- Run-start target main refreshed: `c194eec71e1f664fa432ca56fb01f74cf8c0d23d`; target tree `3e643136d3294e9c217b22b1c71affeebb3aee7b`; recursive target tree 590 entries, complete (`truncated=false`). Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive tree 1,375 entries, complete. The supplied historical checkpoint was not current.
+- Re-fetched inventory, roadmap, cross-reference, root README and MAP_EDITOR README. The inventory contains 1,331 status-bearing source path rows; recomputed counts: Inventory only 1,067; Partially reviewed 103; Header reviewed 32; Body reviewed 84; Resource reviewed 23; legacy Reviewed 16; Rust-mapped 6; Tested 0; Complete 0.
+- Fetched complete pinned `CnCTDRAMapEditor/Model/BasicSection.cs` body; source blob `570b41ed1a60a537a86a8f29b551dda787365f79` matched the pinned upstream recursive tree. Inspected BooleanTypeConverter, PercentageTypeConverter, every BasicSection property/backing field/attribute, SetField and PropertyChanged dispatch.
+- Promoted only the shared `Model/BasicSection.cs` inventory row from legacy Reviewed to Body reviewed. Variant-specific `TiberianDawn/BasicSection.cs` and `RedAlert/BasicSection.cs` remain Inventory only; they were not conflated with the shared model.
+- Key findings: PercentageTypeConverter is MapContext-gated and parses fractional decimal strings only when they contain a period; it multiplies by 100 then casts to Int32. ConvertTo fractional path uses decimal `ToString("D2")`, whose exact runtime result requires a .NET differential test. BooleanTypeConverter accepts only first-character T/Y/1 as true and otherwise false, but this class's properties do not attach it via TypeConverterAttribute; actual usages must be searched. BasicSection attaches PercentageTypeConverter only to CarryOverCap, CarryOverMoney and Percent. BasePlayer has NonSerializedINIKey; DefaultValue attributes are not consulted by the generic writer. SetField suppresses equal assignments and synchronously invokes subscribers; subscriber exceptions are not caught.
+- Added [BasicSection and INI scalar converters — 6U-B-F.7](MAP_EDITOR/Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md); updated inventory, Rust cross-reference, root README, MAP_EDITOR README and this roadmap.
+- No Rust code changed and no tests/compilation/formatting/Clippy/.NET runtime/retail fixture executed. The Rust INI document layer remains lexical/diff only; no BasicSection Rust mapping is claimed.
+
+## Next bounded tranche — 6U-B-F.8
+
+1. Inspect both variant-specific BasicSection.cs files independently and compare declarations/attributes against the shared model.
+2. Search all pinned source references to BooleanTypeConverter, PercentageTypeConverter, SetDefault and every BasicSection property; inspect extension methods and call sites.
+3. Re-read exact TD/RA LoadINI/SaveINI Basic-section call sites and establish actual culture/runtime settings.
+4. Audit all converters used by house and BasicSettings fields before implementing codecs; distinguish conversion returning null from thrown exceptions.
+5. Build explicit typed Rust BasicSection codec only after those contracts are reconciled; add differential .NET fixtures for percentage `D2`, decimal culture, malformed/overflow values, bool first-character semantics and notification behavior.
+6. Do not mark Rust-mapped or Tested without concrete implementation and executed tests.

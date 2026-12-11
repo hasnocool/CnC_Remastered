@@ -353,3 +353,8 @@ The existing new_map.rs covers only NewMapDialog selection semantics. See [TeamT
 ## Typed INI section conversion and plugin lifecycle — 6U-B-F.6
 
 The complete source-to-Rust contract for `INI.ParseSection` / `WriteSection`, `MapContext`, `MapSection`, `SteamSection`, and the TD/RA GamePlugin call sites is documented in [INI typed section conversion and map context](MAP_EDITOR/Utility/INI-Section-Conversion-6U-B-F.6.md). The existing `map-editor-model::ini_document` module currently covers lexical documents and structural diffs only; it is not yet a typed section codec. Required parity includes absent-key preservation, descriptor-converter selection, bool yes/no fallback, NonSerializedINIKey omission, context-sensitive theatre conversion, u64 Workshop IDs, and preservation/order of unrecognized sections. No Rust mapping or executed tests are claimed for this tranche.
+
+
+## BasicSection scalar conversion — 6U-B-F.7
+
+The shared `Model/BasicSection.cs` source is body-reviewed in [BasicSection and INI scalar converters](MAP_EDITOR/Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md). It defines context-gated BooleanTypeConverter and PercentageTypeConverter plus the BasicSection property/notification model. The existing Rust INI document module is lexical only; no BasicSection typed codec is mapped. The two variant-specific BasicSection paths, converter usages, SetDefault extension and .NET differential behavior (especially decimal `ToString("D2")`) remain to be verified. No tests were executed.

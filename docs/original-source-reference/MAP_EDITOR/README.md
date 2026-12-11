@@ -250,3 +250,8 @@ These are source reviews only. Rust team/trigger models, transaction integration
 ## Typed INI section conversion — 6U-B-F.6
 
 See [INI typed section conversion and map context](Utility/INI-Section-Conversion-6U-B-F.6.md) for the exact TypeDescriptor conversion rules, MapContext flags, MapSection notifications, SteamSection field widths/defaults, and TD/RA plugin unknown-section retention contract. Typed Rust codecs and executed parity tests remain outstanding.
+
+
+## BasicSection INI scalar conversion — 6U-B-F.7
+
+See [BasicSection and INI scalar converters](Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md) for shared BasicSection fields, attributes, converter gates, percentage semantics and synchronous PropertyChanged behavior. Variant-specific BasicSection files and typed Rust codecs remain open.

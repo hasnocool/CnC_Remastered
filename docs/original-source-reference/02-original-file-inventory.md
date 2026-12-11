@@ -101,7 +101,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/MainForm.Designer.cs` — Header reviewed (complete generated control tree, properties, event hookups, and disposal inspected)
 - `CnCTDRAMapEditor/MainForm.cs` — Body reviewed (complete 1,416-line coordinator body; plugin lifecycle, file detection/load/save, tool routing, undo/redo, developer preview, Steam publishing and close/save prompt paths inspected; designer/resources remain separate)
 - `CnCTDRAMapEditor/MainForm.resx` — Resource reviewed (4 resheaders, 12 data entries: 11 toolbar PNGs and form icon; 4 tray-location metadata entries; designer lookups traced)
-- `CnCTDRAMapEditor/Model/BasicSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
+- `CnCTDRAMapEditor/Model/BasicSection.cs` — Body reviewed (converter implementations, all properties/attributes, SetField notification semantics and plugin integration inspected; typed Rust codec and differential runtime fixtures remain open)
 - `CnCTDRAMapEditor/Model/BriefingSection.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/Building.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/BuildingType.cs` — Body reviewed (complete 167-line source body inspected; Rust mapping and parity pending)

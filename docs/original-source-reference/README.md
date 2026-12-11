@@ -74,3 +74,8 @@ The next bounded INI tranche adds source-compatible structural comparison (IniDi
 ## Typed INI section conversion — 6U-B-F.6
 
 The reflection bridge and concrete MapSection/SteamSection metadata, plus TD/RA GamePlugin section extraction and unknown-section retention, are documented in [INI typed section conversion and map context](MAP_EDITOR/Utility/INI-Section-Conversion-6U-B-F.6.md). The lexical Rust INI document and diff model is not yet the typed scenario section codec; no parity claim is made.
+
+
+## BasicSection scalar conversion — 6U-B-F.7
+
+The shared BasicSection property model and its MapContext-gated Boolean/Percentage converters are audited in [BasicSection and INI scalar converters](MAP_EDITOR/Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md). Typed Rust conversion and .NET differential fixtures remain outstanding.
