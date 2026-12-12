@@ -358,3 +358,8 @@ The complete source-to-Rust contract for `INI.ParseSection` / `WriteSection`, `M
 ## BasicSection scalar conversion — 6U-B-F.7
 
 The shared `Model/BasicSection.cs` source is body-reviewed in [BasicSection and INI scalar converters](MAP_EDITOR/Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md). It defines context-gated BooleanTypeConverter and PercentageTypeConverter plus the BasicSection property/notification model. The existing Rust INI document module is lexical only; no BasicSection typed codec is mapped. The two variant-specific BasicSection paths, converter usages, SetDefault extension and .NET differential behavior (especially decimal `ToString("D2")`) remain to be verified. No tests were executed.
+
+
+## Variant BasicSection extensions — 6U-B-F.8
+
+The two derived variant records are documented in [Variant BasicSection extensions](MAP_EDITOR/Utility/Variant-BasicSection-6U-B-F.8.md). TD adds Int32 BuildLevel with DefaultValue(99). RA adds Win2/Win3/Win4 plus eleven bool flags, each explicitly decorated with BooleanTypeConverter and DefaultValue(false). The RA converter is therefore used by concrete reflected properties; shared SoloMission and TD BuildLevel do not use it. Both files are Body reviewed, but no typed Rust BasicSection codec or executed parity tests are claimed.

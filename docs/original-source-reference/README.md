@@ -79,3 +79,8 @@ The reflection bridge and concrete MapSection/SteamSection metadata, plus TD/RA 
 ## BasicSection scalar conversion — 6U-B-F.7
 
 The shared BasicSection property model and its MapContext-gated Boolean/Percentage converters are audited in [BasicSection and INI scalar converters](MAP_EDITOR/Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md). Typed Rust conversion and .NET differential fixtures remain outstanding.
+
+
+## Variant BasicSection audit — 6U-B-F.8
+
+The TD and RA derived BasicSection types are body-reviewed in [Variant BasicSection extensions](MAP_EDITOR/Utility/Variant-BasicSection-6U-B-F.8.md). TD adds BuildLevel; RA adds three win-condition strings and eleven BooleanTypeConverter-backed flags. This confirms the converter's concrete RA use and keeps the shared base's SoloMission distinct. Typed Rust codecs and runtime differential tests remain outstanding.

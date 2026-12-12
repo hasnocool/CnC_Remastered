@@ -255,3 +255,8 @@ See [INI typed section conversion and map context](Utility/INI-Section-Conversio
 ## BasicSection INI scalar conversion — 6U-B-F.7
 
 See [BasicSection and INI scalar converters](Utility/BasicSection-INI-Scalar-Converters-6U-B-F.7.md) for shared BasicSection fields, attributes, converter gates, percentage semantics and synchronous PropertyChanged behavior. Variant-specific BasicSection files and typed Rust codecs remain open.
+
+
+## Variant BasicSection extensions — 6U-B-F.8
+
+See [Variant BasicSection extensions](Utility/Variant-BasicSection-6U-B-F.8.md) for TD BuildLevel and RA win-condition/Boolean flag fields, attributes, inherited notifications, serializer behavior and remaining Rust mapping requirements. Both variant source files are Body reviewed; no Rust mapping or executed tests are claimed.

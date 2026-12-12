@@ -462,3 +462,22 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 4. Audit all converters used by house and BasicSettings fields before implementing codecs; distinguish conversion returning null from thrown exceptions.
 5. Build explicit typed Rust BasicSection codec only after those contracts are reconciled; add differential .NET fixtures for percentage `D2`, decimal culture, malformed/overflow values, bool first-character semantics and notification behavior.
 6. Do not mark Rust-mapped or Tested without concrete implementation and executed tests.
+
+
+## Audit tranche 6U-B-F.8 — TD/RA BasicSection extensions (completed source review)
+
+- Refreshed the actual target head to `3aa840945d53f5e955385048953fb698f9a1327d` (the supplied older checkpoint is stale); fetched the commit and the five current documentation files. The base tree used for the documentation update is `64d11ddaeeb257fc65e170094915dd0cbbec27e1`. Pinned upstream remained `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`.
+- Fetched complete TD and RA variant BasicSection source bodies at the pinned upstream commit. TD blob `889c990be747cd037ee33c05f1bbb8f873c5a951`; RA blob `ba8ffef4fe38adcb4738b649c73a11fbe710f657`; shared base blob `570b41ed1a60a537a86a8f29b551dda787365f79`.
+- TD derives shared BasicSection and adds only private Int32 backing field/public BuildLevel property with DefaultValue(99); no explicit constructor, initializer, converter, validation or clamp.
+- RA derives shared BasicSection and adds three nullable string win fields (DefaultValue("x")) plus eleven bool flags (ToCarryOver, ToInherit, TimerInherit, EndOfGame, CivEvac, NoSpyPlane, SkipScore, OneTimeOnly, SkipMapSelect, TruckCrate, FillSilos). Each RA bool is explicitly decorated with BooleanTypeConverter and DefaultValue(false). This resolves the prior ambiguity: BooleanTypeConverter is actually consumed by these RA properties, not by shared SoloMission or TD BuildLevel.
+- All variant setters use inherited SetField, preserving equality suppression and synchronous PropertyChanged dispatch. No constructor/field initializer means CLR zero/null defaults precede plugin SetDefault processing. DefaultValue attributes do not cause the audited generic INI writer to omit default values.
+- Added per-variant comparison guide and updated inventory, cross-reference, root README, MAP_EDITOR README and this roadmap. Only the two variant rows advanced Inventory only -> Body reviewed. No Rust mapping/test status changed.
+- No Rust toolchain/checkout or .NET runtime execution occurred; no tests, cargo check, rustfmt, Clippy, or retail validation are claimed.
+
+## Next bounded tranche — 6U-B-F.9
+
+1. Locate and inspect the exact extension method implementing SetDefault and every call site; fetch its containing source file body and dependencies.
+2. Audit BasicSettings.cs plus designer/resource to reconcile UI bindings, disabled fields, and actual model defaults.
+3. Trace exact TD/RA BasicSection LoadINI and SaveINI invocations, property descriptor selection, context flags, and runtime culture configuration.
+4. Search every BooleanTypeConverter and PercentageTypeConverter attribute/reference in the pinned upstream source, including house/model types.
+5. Only then implement a typed Rust BasicSection aggregate/codec with explicit TD/RA extensions and documented default initialization; add source-derived tests and .NET differential fixtures when runtimes are available.
