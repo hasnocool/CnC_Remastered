@@ -260,3 +260,8 @@ See [BasicSection and INI scalar converters](Utility/BasicSection-INI-Scalar-Con
 ## Variant BasicSection extensions — 6U-B-F.8
 
 See [Variant BasicSection extensions](Utility/Variant-BasicSection-6U-B-F.8.md) for TD BuildLevel and RA win-condition/Boolean flag fields, attributes, inherited notifications, serializer behavior and remaining Rust mapping requirements. Both variant source files are Body reviewed; no Rust mapping or executed tests are claimed.
+
+
+## ExtensionMethods and BasicSection defaults — 6U-B-F.9
+
+See [ExtensionMethods and BasicSection default initialization](Utility/ExtensionMethods-6U-B-F.9.md) for all helper bodies, reflection semantics, TD/RA plugin call sites and BasicSettings binding behavior. The source is Body reviewed; concrete Rust defaults/codecs and executed tests remain outstanding.

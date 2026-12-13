@@ -363,3 +363,8 @@ The shared `Model/BasicSection.cs` source is body-reviewed in [BasicSection and 
 ## Variant BasicSection extensions — 6U-B-F.8
 
 The two derived variant records are documented in [Variant BasicSection extensions](MAP_EDITOR/Utility/Variant-BasicSection-6U-B-F.8.md). TD adds Int32 BuildLevel with DefaultValue(99). RA adds Win2/Win3/Win4 plus eleven bool flags, each explicitly decorated with BooleanTypeConverter and DefaultValue(false). The RA converter is therefore used by concrete reflected properties; shared SoloMission and TD BuildLevel do not use it. Both files are Body reviewed, but no typed Rust BasicSection codec or executed parity tests are claimed.
+
+
+## ExtensionMethods and BasicSection default initialization — 6U-B-F.9
+
+The complete pinned `Utility/ExtensionMethods.cs` body is documented in [ExtensionMethods and BasicSection default initialization](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F.9.md). Its reflection-based `SetDefault<T>` enumerates public instance properties with public setters, reads `DefaultValueAttribute`, and assigns each attribute value through the property setter. Both TD and RA GamePlugin constructors call it immediately after constructing BasicSection and before setting the initial Player. The helper is therefore a real source dependency of the variant BasicSection initialization contract. The Rust port needs explicit variant defaults and must not assume C# reflection/property enumeration semantics. ExtensionMethods is Body reviewed; no Rust mapping or tests are claimed.

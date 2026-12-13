@@ -84,3 +84,8 @@ The shared BasicSection property model and its MapContext-gated Boolean/Percenta
 ## Variant BasicSection audit — 6U-B-F.8
 
 The TD and RA derived BasicSection types are body-reviewed in [Variant BasicSection extensions](MAP_EDITOR/Utility/Variant-BasicSection-6U-B-F.8.md). TD adds BuildLevel; RA adds three win-condition strings and eleven BooleanTypeConverter-backed flags. This confirms the converter's concrete RA use and keeps the shared base's SoloMission distinct. Typed Rust codecs and runtime differential tests remain outstanding.
+
+
+## ExtensionMethods and default initialization — 6U-B-F.9
+
+The complete [ExtensionMethods audit](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F.9.md) documents the reflection-based `SetDefault`/ `CopyTo` helpers, geometry and byte/string iterators, sRGB transfer functions, font fitting and bitmap sharpening. Crucially, both game plugins call `SetDefault` on the variant BasicSection before setting its initial Player. This makes DefaultValueAttribute processing part of the actual scenario-model initialization contract. No Rust mapping or tests are claimed.

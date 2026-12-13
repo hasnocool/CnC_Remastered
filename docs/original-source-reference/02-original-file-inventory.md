@@ -23,10 +23,10 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1065 |
+| Inventory only | 1064 |
 | Partially reviewed | 103 |
 | Header reviewed | 32 |
-| Body reviewed | 86 |
+| Body reviewed | 87 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 16 |
 | Rust-mapped | 6 |
@@ -305,7 +305,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Tools/WallsTool.cs` — Body reviewed (wall occupancy checks, overlay replacement, connected icon stroke painting, grouped undo/redo, preview/render, and disposal inspected; Rust command mapping pending)
 - `CnCTDRAMapEditor/Tools/WaypointsTool.cs` — Body reviewed (selection, placement, immediate undo/redo, and disposal inspected)
 - `CnCTDRAMapEditor/Utility/CRC.cs` — Inventory only
-- `CnCTDRAMapEditor/Utility/ExtensionMethods.cs` — Inventory only
+- `CnCTDRAMapEditor/Utility/ExtensionMethods.cs` — Body reviewed (all extension methods inspected, including reflection-driven DefaultValue initialization, copy semantics, rectangle/string/byte splitting, sRGB transfer functions, font fitting and bitmap sharpening; see MAP_EDITOR/Utility/ExtensionMethods-6U-B-F.9.md)
 - `CnCTDRAMapEditor/Utility/GameTextManager.cs` — Inventory only
 - `CnCTDRAMapEditor/Utility/INI.cs` — Body reviewed (lexical parser, ordered collections, reflection ParseSection/WriteSection, diff construction/formatting and edge cases inspected; ordered lexical document primitives and INIDiff/INISectionDiff are implemented in `map-editor-model::ini_document`; explicit typed section codecs and TD/RA GamePlugin lifecycle integration remain unported)
 - `CnCTDRAMapEditor/Utility/MRU.cs` — Inventory only
