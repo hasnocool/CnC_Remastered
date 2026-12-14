@@ -89,3 +89,8 @@ The TD and RA derived BasicSection types are body-reviewed in [Variant BasicSect
 ## ExtensionMethods and default initialization — 6U-B-F.9
 
 The complete [ExtensionMethods audit](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F.9.md) documents the reflection-based `SetDefault`/ `CopyTo` helpers, geometry and byte/string iterators, sRGB transfer functions, font fitting and bitmap sharpening. Crucially, both game plugins call `SetDefault` on the variant BasicSection before setting its initial Player. This makes DefaultValueAttribute processing part of the actual scenario-model initialization contract. No Rust mapping or tests are claimed.
+
+
+## BasicSection scenario serialization — 6U-B-F.10
+
+[BasicSection load/save integration](MAP_EDITOR/Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) traces the TD/RA plugin constructors, Basic-section parse/write contexts, Player/BasePlayer normalization, preserved unknown sections, PGM Steam omission and RA NewINIFormat override. This remains source review only; no typed Rust BasicSection codec or executed parity tests are claimed.

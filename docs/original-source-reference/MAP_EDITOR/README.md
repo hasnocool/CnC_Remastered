@@ -265,3 +265,8 @@ See [Variant BasicSection extensions](Utility/Variant-BasicSection-6U-B-F.8.md) 
 ## ExtensionMethods and BasicSection defaults — 6U-B-F.9
 
 See [ExtensionMethods and BasicSection default initialization](Utility/ExtensionMethods-6U-B-F.9.md) for all helper bodies, reflection semantics, TD/RA plugin call sites and BasicSettings binding behavior. The source is Body reviewed; concrete Rust defaults/codecs and executed tests remain outstanding.
+
+
+## BasicSection initialization and scenario serialization
+
+[BasicSection load/save integration — 6U-B-F.10](Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) documents constructor default ordering and the asymmetric TD/RA MapContext flags: TD load=false, RA load=true, and both saves=false. It also records Player/BasePlayer normalization, extra-section preservation, PGM Steam omission and the RA NewINIFormat override. The existing Rust INI document model is not yet a typed scenario codec.

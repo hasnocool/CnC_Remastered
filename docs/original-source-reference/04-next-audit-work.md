@@ -504,3 +504,23 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Reconcile BasicSection default initialization with C# DefaultValueAttribute values and distinguish CLR zero/null defaults from SetDefault-applied values.
 4. Implement concrete Rust TD/RA BasicSection records and explicit default constructors/codecs in the existing map-editor-model architecture; preserve the RA eleven bool flags and TD BuildLevel.
 5. Add source-derived tests for default application, BasePlayer non-serialization, property change notification ordering, fractional percentage behavior and RA boolean first-character semantics. Execute only when the toolchain is available; otherwise record tests as unexecuted.
+
+
+## Audit tranche 6U-B-F.10 — BasicSection load/save integration (completed call-chain audit)
+
+- Refreshed actual `main` at `8b99671ddf0363b90351d5dc8a671fcd593cd705`; commit tree `85fd82beac5103edc57a9a97678d6dc758e2942a`. The complete target recursive tree was fetched (589 entries, not truncated) and the pinned upstream recursive tree was fetched (1,375 entries, not truncated). The supplied historical checkpoint is stale.
+- Re-fetched inventory, this roadmap, Rust cross-reference, reference README and MAP_EDITOR README. Recomputed status counts from the inventory's 1,331 source-path rows: Reviewed=15, Partially reviewed=103, Header reviewed=32, Body reviewed=88, Resource reviewed=23, Inventory only=1064, Rust-mapped=6. No source status changed in this call-chain tranche; Rust-mapped/Tested/Complete remain 0.
+- Re-read the exact TD and RA GamePlugin Basic load/save call sites and the complete shared INI ParseSection/WriteSection implementations. TD loads Basic with MapContext(false); RA loads Basic with MapContext(true). Both variants save Basic with MapContext(false). Both append extraSections before writing known sections; both omit Steam for PGM. RA overwrites Basic NewINIFormat with 3 after generic writing.
+- TD canonicalizes Player after Basic parsing, falling back to first house. RA does the same and then derives BasePlayer from the canonical Player. Both plugin constructors call SetDefault and assign initial Player before constructing/subscribing the Map BasicSection change handler.
+- INI ParseSection uses public setters, excludes NonSerializedINIKey, converts only present keys, and catches FormatException solely for generic Boolean yes/no fallback. WriteSection uses public getters, excludes NonSerializedINIKey, writes value types regardless of default and non-null reference values, and uses the property converter or type converter fallback.
+- The inspected .NET Framework 4.6.2 project/App.config has no explicit culture override. Conversion call sites do not pass an explicit CultureInfo; effective TypeConverter culture remains a runtime/process context question and is not guessed here.
+- Added [BasicSection scenario load/save integration — 6U-B-F.10](MAP_EDITOR/Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md); updated inventory was re-read and reconciled but no status changed, plus Rust cross-reference, root reference README, MAP_EDITOR README and roadmap.
+- No Rust source changed; no Cargo/.NET runtime tests, formatter, Clippy or retail fixture executed. No Rust-mapped/Tested/Complete promotion.
+
+## Next bounded tranche — 6U-B-F.11
+
+1. Locate and body-audit the concrete MapContext implementation and its service/provider methods; document the exact Map, GameType and FractionalPercentages contract.
+2. Search and inspect every TypeConverter attached to BasicSection and adjacent scenario models, including all converter call sites.
+3. Inspect the remainder of both LoadINI/SaveINI paths for BeginUpdate/EndUpdate, exceptions, partial state and unknown-section lifecycle.
+4. Implement typed Rust BasicSection defaults/codecs only after the context contract is explicit; add TD/RA and PGM differential fixtures.
+5. Execute Rust tests when a checkout/toolchain is available; otherwise keep Tested and Complete unchanged.
