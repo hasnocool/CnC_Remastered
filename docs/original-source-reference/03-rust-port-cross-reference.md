@@ -368,3 +368,8 @@ The two derived variant records are documented in [Variant BasicSection extensio
 ## ExtensionMethods and BasicSection default initialization — 6U-B-F.9
 
 The complete pinned `Utility/ExtensionMethods.cs` body is documented in [ExtensionMethods and BasicSection default initialization](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F.9.md). Its reflection-based `SetDefault<T>` enumerates public instance properties with public setters, reads `DefaultValueAttribute`, and assigns each attribute value through the property setter. Both TD and RA GamePlugin constructors call it immediately after constructing BasicSection and before setting the initial Player. The helper is therefore a real source dependency of the variant BasicSection initialization contract. The Rust port needs explicit variant defaults and must not assume C# reflection/property enumeration semantics. ExtensionMethods is Body reviewed; no Rust mapping or tests are claimed.
+
+
+## BasicSection scenario load/save integration — 6U-B-F.10
+
+[BasicSection load/save integration](MAP_EDITOR/Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) traces the TD/RA plugin construction and typed section call sites. TD loads Basic with MapContext(false); RA loads Basic with MapContext(true); both save Basic with MapContext(false). Player canonicalization, RA BasePlayer derivation, unknown-section preservation, PGM Steam omission and the RA NewINIFormat=3 override are documented. The Rust INI document layer remains lexical/structural and is not a typed BasicSection codec; no Rust mapping or executed parity tests are claimed.
