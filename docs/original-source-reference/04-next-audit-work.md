@@ -524,3 +524,24 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Inspect the remainder of both LoadINI/SaveINI paths for BeginUpdate/EndUpdate, exceptions, partial state and unknown-section lifecycle.
 4. Implement typed Rust BasicSection defaults/codecs only after the context contract is explicit; add TD/RA and PGM differential fixtures.
 5. Execute Rust tests when a checkout/toolchain is available; otherwise keep Tested and Complete unchanged.
+
+
+## Audit tranche 6U-B-F.11 — MapContext, update batching, and house allies codec (completed source review)
+
+- Run-start branch refresh via GitHub commit search: latest main commit was `9612767062c0e6b57923e32559da5a3b17ee5685` (2026-12-14T20:05:04Z); its parent is the prior BasicSection audit commit. The earlier supplied 480eb checkpoint is stale. Re-fetched the 1,331-path inventory, roadmap, cross-reference, root README and MAP_EDITOR README from main. Pinned upstream remains `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`.
+- Fetched complete pinned source bodies for Model/Map.cs, Model/House.cs, Model/HouseType.cs, Utility/INI.cs, and both GamePlugin.cs files. Source blob identities are recorded in [the tranche guide](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md).
+- Located MapContext as a public class in Model/Map.cs implementing ITypeDescriptorContext. Its constructor assigns Instance=Map and the readonly FractionalPercentages flag; Container and PropertyDescriptor remain null; GetService returns null; OnComponentChanged is a no-op; OnComponentChanging returns true.
+- Completed full House.cs body review. AlliesMask is a signed Int32 bitfield with checked Set/Clear IDs 0..31 and ascending bit enumeration. AlliesMaskTypeConverter is context-gated and maps mask bits to canonical HouseType names joined by commas; parsing splits commas, resolves HouseType.Equals(string) case-insensitively and silently ignores unknown names. House.Enabled is NonSerializedINIKey with DefaultValue(true); Allies uses the converter; MaxBuilding/MaxUnit default 150, Edge defaults North, Credits defaults 0; constructor seeds self-alliance.
+- TD and RA LoadINI house-section parsing use MapContext(false) and MapContext(true), respectively; both SaveINI paths use MapContext(false). Present sections set House.Enabled=true; absent sections set false. Generic INI serialization excludes Enabled but includes Allies through its converter.
+- Map.BeginUpdate increments updateCount; EndUpdate decrements and calls Update only at exactly zero. There is no unmatched-EndUpdate guard. LoadINI's normal path balances the calls, but the source body has no try/finally around the full parse; exceptions can leave the update depth elevated. Map.Update also lacks try/finally around updating=true and its queued derived-update work, so an exception may leave stale updating/pending state. These are source facts; the proposed Rust scoped guard is a deliberate safety improvement, not byte-for-byte reproduction of failure behavior.
+- Promoted only CnCTDRAMapEditor/Model/House.cs from Partially reviewed to Body reviewed. Map.cs was already Body reviewed. Recomputed status counts from all 1,331 path rows: Inventory only 1,064; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 6; Tested 0; Complete 0. Total remains 1,331.
+- Added [MapContext and house allies codec — 6U-B-F.11](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md); updated inventory, Rust cross-reference, root README, MAP_EDITOR README and roadmap. Markdown link checks are limited to links touched in this batch; full recursive tree/path SHA verification is not exposed by the connector in this run.
+- No Rust source changed; no Cargo/.NET tests, formatter, Clippy or retail scenario validation executed. No Rust-mapped/Tested/Complete promotion.
+
+## Next bounded tranche — 6U-B-F.12
+
+1. Trace every remaining TypeConverter attached to scenario records, especially house numeric/string properties and any converters on map/team/trigger types; distinguish converter null returns from thrown exceptions.
+2. Audit the full TD and RA LoadINI error accumulation and partial-state behavior around BeginUpdate/EndUpdate, including all early returns and exception boundaries.
+3. Inspect the MainForm load/save call sites and user-visible error handling to establish whether exceptions escape or are converted into ErrorMessageBox reports.
+4. Define Rust scenario load transaction semantics: staged parse, diagnostics, commit/rollback policy, and RA/TD context; retain source-compatible successful-path behavior while avoiding stuck batch depth.
+5. Implement and test typed House/AlliesMask codecs and scoped map-update batching in existing crates only after checking current Rust workspace contracts.

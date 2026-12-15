@@ -270,3 +270,8 @@ See [ExtensionMethods and BasicSection default initialization](Utility/Extension
 ## BasicSection initialization and scenario serialization
 
 [BasicSection load/save integration — 6U-B-F.10](Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) documents constructor default ordering and the asymmetric TD/RA MapContext flags: TD load=false, RA load=true, and both saves=false. It also records Player/BasePlayer normalization, extra-section preservation, PGM Steam omission and the RA NewINIFormat override. The existing Rust INI document model is not yet a typed scenario codec.
+
+
+## MapContext, House, and alliance INI conversion — 6U-B-F.11
+
+See [MapContext and house allies codec](Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) for MapContext's service/provider behavior, AlliesMask bit ordering/range, HouseType name matching, Enabled serialization exclusion, TD/RA house parse/write contexts, and Map update-batch exception hazards. The original House.cs is Body reviewed; Rust mapping and tests remain open.

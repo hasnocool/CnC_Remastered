@@ -24,9 +24,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Status | Files |
 |---|---:|
 | Inventory only | 1064 |
-| Partially reviewed | 103 |
+| Partially reviewed | 102 |
 | Header reviewed | 32 |
-| Body reviewed | 88 |
+| Body reviewed | 89 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 15 |
 | Rust-mapped | 6 |
@@ -109,7 +109,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Model/CellMetrics.cs` — Body reviewed (complete coordinate conversion/adjacency/clipping body inspected; Rust parity remains partial)
 - `CnCTDRAMapEditor/Model/CellTrigger.cs` — Body reviewed (complete one-property cell trigger reference inspected; Rust mapping pending)
 - `CnCTDRAMapEditor/Model/DirectionType.cs` — Body reviewed (complete 72-line source body inspected; Rust mapping and parity pending)
-- `CnCTDRAMapEditor/Model/House.cs` — Partially reviewed (types, fields, methods, purpose; full behavior and Rust mapping pending)
+- `CnCTDRAMapEditor/Model/House.cs` — Body reviewed (complete AlliesMask, AlliesMaskTypeConverter and House bodies inspected; bit ordering/range, case-insensitive house-name resolution, nonserialized Enabled and default metadata documented; see MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) (types, fields, methods, purpose; full behavior and Rust mapping pending)
 - `CnCTDRAMapEditor/Model/HouseType.cs` — Body reviewed (complete 83-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/Infantry.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/InfantryType.cs` — Body reviewed (complete 101-line source body inspected; Rust mapping and parity pending)

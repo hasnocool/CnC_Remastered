@@ -94,3 +94,8 @@ The complete [ExtensionMethods audit](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F
 ## BasicSection scenario serialization — 6U-B-F.10
 
 [BasicSection load/save integration](MAP_EDITOR/Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) traces the TD/RA plugin constructors, Basic-section parse/write contexts, Player/BasePlayer normalization, preserved unknown sections, PGM Steam omission and RA NewINIFormat override. This remains source review only; no typed Rust BasicSection codec or executed parity tests are claimed.
+
+
+## MapContext and house alliance serialization — 6U-B-F.11
+
+The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) records the actual conversion context contract, TD/RA house load/save flags, 32-bit AlliesMask behavior, canonical house-name serialization, and the unguarded Map update-batch lifecycle. House.cs is now Body reviewed; typed Rust codecs and executed tests remain outstanding.

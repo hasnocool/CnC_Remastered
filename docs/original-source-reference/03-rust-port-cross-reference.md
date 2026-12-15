@@ -373,3 +373,8 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 ## BasicSection scenario load/save integration — 6U-B-F.10
 
 [BasicSection load/save integration](MAP_EDITOR/Utility/BasicSection-Load-Save-Integration-6U-B-F.10.md) traces the TD/RA plugin construction and typed section call sites. TD loads Basic with MapContext(false); RA loads Basic with MapContext(true); both save Basic with MapContext(false). Player canonicalization, RA BasePlayer derivation, unknown-section preservation, PGM Steam omission and the RA NewINIFormat=3 override are documented. The Rust INI document layer remains lexical/structural and is not a typed BasicSection codec; no Rust mapping or executed parity tests are claimed.
+
+
+## MapContext and house alliance conversion — 6U-B-F.11
+
+[MapContext and house allies codec](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) documents the ITypeDescriptorContext adapter, percentage-conversion mode, AlliesMask bit contract, case-insensitive house-name conversion, House serialization exclusions/defaults, and Map BeginUpdate/EndUpdate failure behavior. The original House.cs is Body reviewed; no equivalent typed Rust House/AlliesMask codec or executed parity tests are claimed.
