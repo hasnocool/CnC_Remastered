@@ -78,7 +78,7 @@ The constructor stores the supplied HouseType and initializes Allies to a mask c
 
 TD and RA both wrap LoadINI in Map.BeginUpdate/EndUpdate. Their per-house INI section is found by the canonical HouseType.Name. When present, ParseSection receives a new MapContext with the variant's load flag and the House; then Enabled becomes true. When absent, Enabled becomes false.
 
-The audited plugin source uses MapContext(false) for TD house parsing and MapContext(true) for RA house parsing. Both save paths write house sections with MapContext(false). The same asymmetry found for Basic/Map/Steam therefore applies to house conversion: RA load is fractional-enabled, while RA save is not.
+**Verified call-site correction:** TD house parsing uses `MapContext(false)` and TD house writing also uses `MapContext(false)`. RA house parsing uses `MapContext(true)`, and RA house writing also uses `MapContext(true)` (the RA `SaveINI` house loop). Do not generalize the RA writer's context from its Basic/Map/Steam calls: those three sections use `MapContext(false)`, while RA house sections use `MapContext(true)`. The RA Map section is parsed with `MapContext(true)` but written with `MapContext(false)`. The `FractionalPercentages` flag has no direct effect on `AlliesMaskTypeConverter`; this distinction is still part of the exact call contract and matters if more converters are added to these records.
 
 The source uses the INI reflection writer for House, so Enabled is omitted by NonSerializedINIKey. Allies is serialized through AlliesMaskTypeConverter, and other public readable/writable properties are converted by their property/type converters.
 

@@ -37,6 +37,8 @@ The section is only a data/notification object: it does not validate non-negativ
 
 Map owns a readonly MapSection instance. Map.Theater delegates to MapSection.Theater; Map.TopLeft, Size, and Bounds delegate to X/Y/Width/Height. MapContext implements ITypeDescriptorContext and exposes its Map through Instance. MapContext.GetService returns null, OnComponentChanged is empty, and OnComponentChanging returns true.
 
+The pinned plugin call sites use `MapContext(false)` when parsing and writing MapSection in TD. RA parses MapSection with `MapContext(true)` and writes it with `MapContext(false)`. The converter itself does not inspect `FractionalPercentages`; it resolves the supplied string against `Map.TheaterTypes` and falls back to the first catalog entry when no match exists. The call-context asymmetry is nevertheless part of the observed plugin behavior.
+
 ## Rust comparison
 
 The current crates/map-editor-model/src/lib.rs MapDocument stores GameVariant, MapDimensions, cell layers, and waypoint coordinates. It has no MapSection equivalent, theatre catalog/selection, property-grid converter, change notification, or map-origin/bounds state. A future Rust model should separate validated map bounds/theatre identity from any UI-specific string conversion. Do not copy the unknown-name-to-first-theatre fallback without an explicit compatibility decision.
