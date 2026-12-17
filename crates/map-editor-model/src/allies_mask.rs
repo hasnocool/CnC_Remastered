@@ -81,7 +81,9 @@ impl Iterator for AlliesMaskIter {
         while self.next_id < 32 {
             let id = self.next_id;
             self.next_id += 1;
-            if self.remaining & (1_u32 << id) != 0 {
+            let bit = 1_u32 << id;
+            if self.remaining & bit != 0 {
+                self.remaining &= !bit;
                 return Some(i32::from(id));
             }
         }
@@ -132,6 +134,19 @@ mod tests {
         assert_eq!(mask.value(), i32::MIN | (1_i32 << 30) | 1);
         mask.clear(30).unwrap();
         assert_eq!(mask.iter().collect::<Vec<_>>(), vec![0, 31]);
+    }
+
+    #[test]
+    fn exact_size_hint_tracks_remaining_items() {
+        let mut iter = AlliesMask::new(0b10101).iter();
+        assert_eq!(iter.len(), 3);
+        assert_eq!(iter.next(), Some(0));
+        assert_eq!(iter.len(), 2);
+        assert_eq!(iter.next(), Some(2));
+        assert_eq!(iter.len(), 1);
+        assert_eq!(iter.next(), Some(4));
+        assert_eq!(iter.len(), 0);
+        assert_eq!(iter.next(), None);
     }
 
     #[test]
