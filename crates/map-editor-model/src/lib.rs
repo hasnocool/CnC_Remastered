@@ -1,5 +1,6 @@
 //! Initial portable map-editor document model.
 
+pub mod allies_mask;
 pub mod cell_metrics;
 pub mod ini_document;
 pub mod mission_catalogs;
@@ -7,6 +8,7 @@ pub mod new_map;
 pub mod team_type;
 pub mod team_trigger_codec;
 pub mod trigger;
+pub use allies_mask::{AlliesMask, AlliesMaskIter, InvalidAllyId};
 pub use cell_metrics::CellMetrics;
 pub use mission_catalogs::{action_types, event_types, mission_types, team_mission_types};
 pub use new_map::{NewMapSelection, TheaterSlot};

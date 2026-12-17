@@ -378,3 +378,10 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 ## MapContext and house alliance conversion — 6U-B-F.11
 
 [MapContext and house allies codec](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) documents the ITypeDescriptorContext adapter, percentage-conversion mode, AlliesMask bit contract, case-insensitive house-name conversion, House serialization exclusions/defaults, and Map BeginUpdate/EndUpdate failure behavior. The original House.cs is Body reviewed; no equivalent typed Rust House/AlliesMask codec or executed parity tests are claimed.
+
+
+## House alliance bitfield primitive
+
+| Original source | Responsibility | Rust location / status |
+|---|---|---|
+| `CnCTDRAMapEditor/Model/House.cs` — `AlliesMask` | Signed `Int32` alliance bits, checked IDs 0–31, ascending set-bit enumeration. | `crates/map-editor-model/src/allies_mask.rs` implements the raw bitfield and deterministic iterator with unit tests. `AlliesMaskTypeConverter`, map-house name resolution, House records, and INI integration remain outstanding; this is not complete House serialization parity. |

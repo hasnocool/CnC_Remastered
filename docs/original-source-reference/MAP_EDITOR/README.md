@@ -275,3 +275,8 @@ See [ExtensionMethods and BasicSection default initialization](Utility/Extension
 ## MapContext, House, and alliance INI conversion — 6U-B-F.11
 
 See [MapContext and house allies codec](Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) for MapContext's service/provider behavior, AlliesMask bit ordering/range, HouseType name matching, Enabled serialization exclusion, TD/RA house parse/write contexts, and Map update-batch exception hazards. The original House.cs is Body reviewed; Rust mapping and tests remain open.
+
+
+## House alliance bitfield
+
+The shared `AlliesMask` primitive is implemented in `crates/map-editor-model/src/allies_mask.rs` as a signed 32-bit mask with source-range IDs 0–31 and ascending iteration. The contextual C# name converter and TD/RA House serialization are not yet implemented; see [the source-to-Rust cross-reference](../03-rust-port-cross-reference.md).
