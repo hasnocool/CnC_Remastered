@@ -511,3 +511,9 @@
 - [ ] Port INI.ParseSection/WriteSection with explicit typed converters and NonSerializedINIKey semantics.
 - [ ] Integrate complete ordered INI section handling into TD/RA GamePlugin load/save paths while retaining unknown sections.
 - [ ] Execute the map-editor-model tests and record exact results once cargo/rustc are available.
+
+
+## Map-editor source-port progress
+
+- [x] Implement the shared `AlliesMask` signed 32-bit bitfield primitive with checked IDs 0–31, ascending iteration, and deterministic unit-test coverage authored. Tests remain unexecuted until a Rust toolchain is available.
+- [ ] Implement the context-dependent `AlliesMaskTypeConverter`, common House model, TD/RA House extensions, and INI integration.

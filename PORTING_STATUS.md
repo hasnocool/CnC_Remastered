@@ -406,3 +406,8 @@ The codec consumes and returns ordered key/value rows. It does not yet parse/emi
 crates/map-editor-model/src/ini_document.rs now includes source-derived IniDiffType, IniSectionDiff and IniDiff. The implementation preserves left-first then right-only section ordering, per-key add/remove/update classification, source prefix formatting, and the source's case-sensitive diff lookup behavior after its final LINQ dictionary reconstruction.
 
 Four deterministic regression tests were added but not executed. This remains a partial mapping of CnCTDRAMapEditor/Utility/INI.cs: reflection-based TypeDescriptor conversion, NonSerializedINIKeyAttribute, contextual converters, and TD/RA GamePlugin load/save integration are still outstanding. No Rust toolchain or retail validation is available in this run.
+
+
+## Map-editor model additions
+
+- **AlliesMask primitive:** implemented in `crates/map-editor-model/src/allies_mask.rs` with signed 32-bit storage, checked ID mutation, ascending set-bit iteration and deterministic unit tests authored. The MapContext-dependent house-name converter, common/variant House records and INI integration are not implemented. Tests have not been executed; no parity status is claimed.
