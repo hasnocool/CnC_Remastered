@@ -29,6 +29,10 @@ Keep these as separate responsibilities in Rust:
 
 
 ## Map-editor plugin and serialization findings
+| CnCTDRAMapEditor/Model/HouseType.cs | House identity, signed-byte ID, canonical name, unit/building team-color names, per-type override color map, overloads and equality behavior. | Body reviewed; no dedicated Rust HouseType catalog record/equality adapter yet. |
+| CnCTDRAMapEditor/Model/House.cs | Shared AlliesMask, context-gated name converter, common house fields and INI metadata. | `crates/map-editor-model/src/allies_mask.rs` implements only the bitfield primitive; contextual codec and common House record remain outstanding. |
+| CnCTDRAMapEditor/TiberianDawn/House.cs | Concrete TD subclass; constructor forwards HouseType and adds no properties. | Body reviewed; explicit variant-aware Rust House schema still required. |
+| CnCTDRAMapEditor/RedAlert/House.cs | Concrete RA subclass; adds MaxInfantry, MaxVessel, TechLevel, IQ and PlayerControl. | Body reviewed; RA-only fields and effective defaults remain unmapped. See [variant subclass audit](MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md). |
 
 | Original file | Responsibility established from source | Current Rust location / status |
 |---|---|---|

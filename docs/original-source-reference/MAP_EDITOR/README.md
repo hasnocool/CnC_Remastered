@@ -38,6 +38,11 @@ The common host contract is [IGamePlugin.cs](IGamePlugin.cs.md). Its concrete im
 The current Rust map-editor-model crate is still an initial document model. It does not yet implement either C# game plugin, the INI codec, the TD binary sidecar, the RA LCW map sections, or Workshop integration.
 
 
+
+## House model and variant-specific state
+
+- [TD and RA House subclass bodies — 6U-B-F.13](Utility/Variant-House-Subclasses-6U-B-F.13.md) documents the complete concrete subclass bodies, RA-only fields, reflection-based construction and the unresolved `SetDefault()` dependency. The shared [House/Allies codec guide](Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) covers the base record and signed alliance mask.
+
 ## Tool windows and placement controls
 
 The tool-window layer is now documented in [Tools/Dialogs](Tools/Dialogs/README.md), with individual guides for CellTriggersToolDialog, GenericToolDialog, ObjectToolDialog, ResourcesToolDialog, TemplateToolDialog, TerrainToolDialog, and WaypointsToolDialog. [TypeComboBox](Controls/TypeComboBox.cs.md) documents the owner-drawn type/thumbnail selector. [PlacementTools](Tools/PlacementTools.md) documents the CellTriggersTool and WaypointsTool event, model-mutation, and undo paths.

@@ -21,6 +21,8 @@ This directory explains the original Electronic Arts / Westwood Command & Conque
 
 - [Complete shared INI parser/serializer audit](MAP_EDITOR/Utility/INI.cs.md) · [Terrain placed-model audit](MAP_EDITOR/Terrain.cs.md) · [Complete MainForm coordinator audit](MAP_EDITOR/MainForm.cs.md)
 
+- [TD and RA House subclass audit](MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md) — concrete house types, RA-only properties, defaults and Rust mapping.
+
 ## What each file guide contains
 
 - The job of the file, in everyday language.

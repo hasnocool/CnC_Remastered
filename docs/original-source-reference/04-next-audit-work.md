@@ -566,3 +566,19 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Updated the Rust cross-reference, MAP_EDITOR README and added this implementation guide. Inventory path set/count unchanged; shared House remains Body reviewed, TD/RA subclass files remain Inventory only. No Rust-mapped/ Tested/Complete promotion is justified for the original House source as a whole.
 - Tests were authored but not executed: no `cargo` or `rustc` binary is installed in this execution environment. No compilation, formatting, Clippy, .NET differential, or retail validation is claimed.
 - Next: inspect exact TD/RA HouseType IDs/names/equality and plugin House construction order; implement the context-aware AlliesMask name codec and common/variant House records, then integrate House INI parse/write with the operation-specific context matrix.
+
+
+## Tranche 6U-B-F.13 — TD/RA House subclass bodies (completed)
+
+- Refreshed target `main`: `f557dfd867c426a835658f289df1b6879c735340`; commit tree `65b02d40013e8e3f266372daf7adf8f474691d0d`. Recursive target tree: 597 entries / 548 blobs, `truncated=false`.
+- Pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive upstream tree: 1,375 entries / 1,331 blobs, `truncated=false`.
+- Re-fetched inventory, Rust cross-reference, roadmap, root README, MAP_EDITOR README, shared House/HouseType sources, both variant House sources, both GamePlugin sources, Map.cs, current AlliesMask Rust module and crate exports/manifest.
+- Upstream blobs: shared HouseType `75a4a14ab3c2ef27a46a1b9ae7a95df4bcc94ce5`; shared House `7723d921757338ddcb82a0f97e82c6c66db178d1`; TD House `777b05a281b5b04322bfbbec287087c4d16726bc`; RA House `f08dcac66295480947e810c5a502905dfc739b5d`.
+- TD subclass has only a constructor forwarding Model.HouseType to the shared base; it adds no members or behavior.
+- RA subclass forwards the same base constructor and adds MaxInfantry (int, DefaultValue 150), MaxVessel (int, 150), TechLevel (int, 99), IQ (int, 5), PlayerControl (bool, false). The body contains no explicit assignments to these properties. DefaultValue attributes are metadata; do not mistake them for constructor initialization.
+- Shared Map constructor selects the concrete subclass through its Type argument, creates one instance per HouseType catalog entry with Activator.CreateInstance, calls SetDefault(), and stores the base-typed House array. TD and RA plugins supply their respective subclass Type.
+- The SetDefault helper's definition remains untraced; effective default initialization is therefore an explicit dependency, not inferred from attributes. Rust mapping requires a GameVariant-aware schema and explicit defaults after helper audit.
+- Promoted exactly TD/RA House subclass inventory rows from Inventory only to Body reviewed. Recomputed snapshot from 1,331 rows: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 91; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 6; Tested 0; Complete 0.
+- Added [Variant House Subclasses — 6U-B-F.13](MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md); updated inventory, Rust cross-reference, root README, MAP_EDITOR README and this roadmap.
+- No Rust implementation changed; no Cargo/.NET tests or retail round-trip executed. No Rust-mapped, Tested or Complete promotion.
+- Next: locate and audit the exact SetDefault extension/helper and its callers; establish effective TD/RA defaults, then implement typed common/variant House records and codecs with regression tests.
