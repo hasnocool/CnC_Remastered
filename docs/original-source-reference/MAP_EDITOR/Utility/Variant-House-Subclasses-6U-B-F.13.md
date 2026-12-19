@@ -37,6 +37,8 @@ The attributes are metadata; this source body does not assign those values. The 
 
 No property has a custom TypeConverter or NonSerializedINIKey attribute in this file. Their serialization is governed by the shared reflection-based INI machinery and the runtime property metadata.
 
+The effective values are established by the Map constructor's subsequent `SetDefault()` call. The helper is defined in `CnCTDRAMapEditor/Utility/ExtensionMethods.cs` (pinned blob `d9b78fef43e456a4b377b50bf1e21b7e9dd23645`). It enumerates `data.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance)`, keeps properties for which `GetSetMethod()` returns a public setter, retrieves `DefaultValueAttribute`, and invokes `property.SetValue(data, defaultValueAttr.Value)`. It does not inspect `NonSerializedINIKeyAttribute`, sort properties, catch reflection/conversion/setter exceptions, or bypass setters. Therefore the effective newly constructed RA values after `SetDefault()` are MaxInfantry=150, MaxVessel=150, TechLevel=99, IQ=5 and PlayerControl=false, alongside the inherited defaults. These are post-construction assignments through public setters, not constructor assignments.
+
 ## Construction and variant selection
 
 The shared `Model.Map` constructor receives a `Type houseType` and the selected `HouseType[]` catalog. It creates one house per catalog entry by invoking the supplied concrete type with that entry, casts the result to the shared `Model.House`, invokes `SetDefault()`, and stores the resulting array.
