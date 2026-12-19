@@ -63,11 +63,11 @@ Do not treat C# `DefaultValueAttribute` as proof that the property constructor i
 - Both variant source bodies were fetched in full at the pinned upstream commit and their blob SHAs match the pinned source tree.
 - Shared House and HouseType implementations were fetched and cross-checked.
 - The Map constructor's reflective factory and `SetDefault()` call were inspected.
-- The `SetDefault()` helper implementation was not yet located; effective RA default values remain an explicit open dependency.
+- `SetDefault()` was located and its complete body inspected in `Utility/ExtensionMethods.cs`; effective RA defaults are established by the helper as listed above. The broader `ExtensionMethods.cs` body also contains unrelated helpers and remains a separate source inventory/audit responsibility.
 - No Rust house record or codec was changed in this tranche.
 - No Cargo tests, .NET tests, or retail scenario round-trip were executed.
 - These two original files advance to Body reviewed only; they are not Rust-mapped, Tested, or Complete.
 
 ## Next work
 
-Trace `SetDefault()` to its definition and all callers; establish the effective TD/RA defaults, then implement the shared and RA-specific typed house state and source-compatible INI property mapping. Add tests for variant field presence, default initialization, absent/present house sections, and round-trip serialization.
+Trace all remaining House property consumers and INI call sites, then implement the shared and RA-specific typed house state and source-compatible INI property mapping. Preserve the fact that `SetDefault()` invokes ordinary public setters and propagates exceptions. Add tests for variant field presence, default initialization, absent/present house sections, and round-trip serialization.
