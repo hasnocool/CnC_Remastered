@@ -582,3 +582,23 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Added [Variant House Subclasses — 6U-B-F.13](MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md); updated inventory, Rust cross-reference, root README, MAP_EDITOR README and this roadmap.
 - No Rust implementation changed; no Cargo/.NET tests or retail round-trip executed. No Rust-mapped, Tested or Complete promotion.
 - Next: locate and audit the exact SetDefault extension/helper and its callers; establish effective TD/RA defaults, then implement typed common/variant House records and codecs with regression tests.
+
+
+## Tranche 6U-B-F.14 — TD/RA HouseType catalogs (completed source review)
+
+- Refreshed `main` before work: commit `32f9aabbb5764dda5b4363b0351ed368c9e7e7ac`, tree `ddd6eddea5290e805b07898ff295bbdb494a7f2c`. Target recursive tree: 598 entries, `truncated=false`. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`: 1,375 entries, `truncated=false`; 1,331 blobs.
+- Read complete TD HouseTypes.cs (blob `9c9477bbae056736a85a0bd198fa8602cf8bc0b0`), RA HouseTypes.cs (blob `af4f886fd39ea0ad220674df21d55ba07137d8d8`) and shared HouseType.cs (blob `75a4a14ab3c2ef27a46a1b9ae7a95df4bcc94ce5`). Both catalog rows were already Body reviewed; no inventory status changed.
+- TD catalog has 10 entries IDs 0–9; RA has 20 entries IDs 0–19. Both static constructors reflect public static readonly HouseType fields into Types and expose the array through GetTypes without sorting or copying. Rust should use explicit ordered catalog data, not rely on reflection field enumeration order.
+- TD BadGuy uses BAD_UNIT/BAD_STRUCTURE and overrides harv/mcv to BAD_STRUCTURE. Other TD named colors are as tabulated in the tranche guide. RA has eight named national factions, GoodGuy/BadGuy, Neutral/Special and Multi1–Multi8; named faction colors are used for both unit and building. No RA override tuples are supplied.
+- TD GetBasePlayer returns GoodGuy only for BadGuy, otherwise BadGuy. RA returns GoodGuy for USSR, Ukraine or BadGuy, otherwise BadGuy. These rules must remain variant-specific.
+- Shared HouseType equality compares object references for HouseType operands (no == overload), IDs for sbyte operands, and names using OrdinalIgnoreCase for string operands. HashCode uses ID. This distinction is important for Rust equality/lookup semantics.
+- Corrected the previous tranche's obsolete statement that SetDefault remained untraced: its exact implementation is documented in ExtensionMethods-6U-B-F.9.md and its use on the reflected House instances is confirmed in the current Variant-House-Subclasses-6U-B-F.13.md. RA defaults are applied by public-setter reflection after construction.
+- Added the focused catalog comparison guide and updated cross-reference, indexes and roadmap. No Rust code changed and no tests executed; no Rust-mapped/Tested/Complete promotion.
+
+## Next bounded tranche — 6U-B-F.15
+
+1. Implement explicit variant HouseType catalog data and GetBasePlayer rules in map-editor-model, preserving TD override colors and nullable colors.
+2. Add a typed House record with common fields and RA-only fields/defaults; model Enabled as runtime/editor state excluded from INI serialization.
+3. Implement active-map HouseType name resolution and AlliesMask text codec with exact TD/RA MapContext call-site flags.
+4. Add tests for catalog IDs/names, color overrides, equality/lookup semantics, self-alliance initialization, bit 31, unknown/duplicate names and House default values.
+5. Execute cargo tests/format/clippy when a usable Rust toolchain is available; do not mark Tested from authored tests.

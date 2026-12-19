@@ -101,3 +101,8 @@ The complete [ExtensionMethods audit](MAP_EDITOR/Utility/ExtensionMethods-6U-B-F
 ## MapContext and house alliance serialization — 6U-B-F.11
 
 The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) records the actual conversion context contract, TD/RA house load/save flags, 32-bit AlliesMask behavior, canonical house-name serialization, and the unguarded Map update-batch lifecycle. House.cs is now Body reviewed; typed Rust codecs and executed tests remain outstanding.
+
+
+## TD and RA HouseType catalogs — 6U-B-F.14
+
+[HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md) records the exact TD/RA IDs, names, team-color defaults and overrides, reflection-built catalog behavior, equality semantics and distinct GetBasePlayer rules. The source files were already Body reviewed; the next requirement is concrete variant-aware Rust catalog and House implementation with executed parity tests.

@@ -389,3 +389,8 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 | Original source | Responsibility | Rust location / status |
 |---|---|---|
 | `CnCTDRAMapEditor/Model/House.cs` — `AlliesMask` | Signed `Int32` alliance bits, checked IDs 0–31, ascending set-bit enumeration. | `crates/map-editor-model/src/allies_mask.rs` implements the raw bitfield and deterministic iterator with unit tests. `AlliesMaskTypeConverter`, map-house name resolution, House records, and INI integration remain outstanding; this is not complete House serialization parity. |
+
+
+## TD/RA HouseType catalogs — 6U-B-F.14
+
+The pinned TD and RA static HouseType catalogs are compared in [the HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md). TD has 10 IDs (0–9), RA has 20 (0–19); TD BadGuy has separate unit/building colors and harv/mcv overrides. Their GetBasePlayer rules differ. Both source files were already Body reviewed; no inventory status changed. Rust HouseType catalogs, variant rules, contextual name codec and executed tests remain outstanding.

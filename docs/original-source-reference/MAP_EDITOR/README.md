@@ -285,3 +285,8 @@ See [MapContext and house allies codec](Utility/MapContext-and-House-Allies-Code
 ## House alliance bitfield
 
 The shared `AlliesMask` primitive is implemented in `crates/map-editor-model/src/allies_mask.rs` as a signed 32-bit mask with source-range IDs 0–31 and ascending iteration. The contextual C# name converter and TD/RA House serialization are not yet implemented; see [the source-to-Rust cross-reference](../03-rust-port-cross-reference.md).
+
+
+## TD and RA HouseType catalogs — 6U-B-F.14
+
+See [HouseType catalog comparison](Utility/HouseType-Catalogs-6U-B-F.14.md) for both full ID/name catalogs, color mappings, TD BadGuy object overrides, reflection enumeration, equality behavior and variant-specific base-player rules. Rust catalog/model implementation and executed tests remain outstanding.
