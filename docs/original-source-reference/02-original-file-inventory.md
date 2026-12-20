@@ -109,7 +109,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/Model/CellMetrics.cs` — Body reviewed (complete coordinate conversion/adjacency/clipping body inspected; Rust parity remains partial)
 - `CnCTDRAMapEditor/Model/CellTrigger.cs` — Body reviewed (complete one-property cell trigger reference inspected; Rust mapping pending)
 - `CnCTDRAMapEditor/Model/DirectionType.cs` — Body reviewed (complete 72-line source body inspected; Rust mapping and parity pending)
-- `CnCTDRAMapEditor/Model/House.cs` — Body reviewed (constructor self-alliance, common defaults, converter and Enabled serialization exclusion; see MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) (complete AlliesMask, AlliesMaskTypeConverter and House bodies inspected; bit ordering/range, case-insensitive house-name resolution, nonserialized Enabled and default metadata documented; see MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md)
+- `CnCTDRAMapEditor/Model/House.cs` — Body reviewed (complete AlliesMask, AlliesMaskTypeConverter and House bodies inspected; constructor self-alliance, common defaults, bit ordering/range, case-insensitive house-name resolution and Enabled serialization exclusion documented; see MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md and MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md)
 - `CnCTDRAMapEditor/Model/HouseType.cs` — Body reviewed (complete 83-line source body inspected; Rust mapping and parity pending)
 - `CnCTDRAMapEditor/Model/Infantry.cs` — Reviewed (source declarations and behavior documented; Rust parity pending)
 - `CnCTDRAMapEditor/Model/InfantryType.cs` — Body reviewed (complete 101-line source body inspected; Rust mapping and parity pending)
@@ -147,7 +147,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/DirectionTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/EventTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Body reviewed (complete 1,774-line body; all members, section readers/writers, validation, LCW helpers, MainForm callers and disposal inspected; Rust mapping and executed fixtures remain open)
-- `CnCTDRAMapEditor/RedAlert/House.cs` — Body reviewed (five RA properties and SetDefault-applied values; see MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) (complete 35-line subclass body inspected; five RA-only properties and DefaultValue metadata documented; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md)
+- `CnCTDRAMapEditor/RedAlert/House.cs` — Body reviewed (complete 35-line subclass body inspected; five RA-only properties, DefaultValue metadata and effective SetDefault values documented; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md and MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md)
 - `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/InfantryTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 23-label ordered RA object mission array)
@@ -260,7 +260,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/TiberianDawn/DirectionTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/EventTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` — Body reviewed (complete 1,345-line body; TD INI/BIN, section schemas, validation, archive dispatch, preview/JSON and disposal inspected; Rust mapping and fixtures remain open)
-- `CnCTDRAMapEditor/TiberianDawn/House.cs` — Body reviewed (constructor forwarding and shared effective defaults; see MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) (complete 22-line forwarding subclass body inspected; no TD-only fields; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md)
+- `CnCTDRAMapEditor/TiberianDawn/House.cs` — Body reviewed (complete 22-line forwarding subclass body inspected; no TD-only fields; effective shared defaults documented; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md and MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md)
 - `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 22-label ordered TD object mission array)
