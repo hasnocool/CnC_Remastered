@@ -106,3 +106,8 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 ## TD and RA HouseType catalogs — 6U-B-F.14
 
 [HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md) records the exact TD/RA IDs, names, team-color defaults and overrides, reflection-built catalog behavior, equality semantics and distinct GetBasePlayer rules. The source files were already Body reviewed; the next requirement is concrete variant-aware Rust catalog and House implementation with executed parity tests.
+
+
+## House construction and effective defaults — 6U-B-F.15
+
+[House construction and effective defaults](MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) traces the shared House constructor, TD/RA concrete factory path and reflection-based SetDefault behavior. It establishes effective common and RA-only defaults, explains why the self-alliance bit survives, and separates Enabled editor state from INI serialization. Rust House records and contextual codecs remain outstanding.

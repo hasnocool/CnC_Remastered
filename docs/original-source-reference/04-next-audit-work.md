@@ -602,3 +602,24 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Implement active-map HouseType name resolution and AlliesMask text codec with exact TD/RA MapContext call-site flags.
 4. Add tests for catalog IDs/names, color overrides, equality/lookup semantics, self-alliance initialization, bit 31, unknown/duplicate names and House default values.
 5. Execute cargo tests/format/clippy when a usable Rust toolchain is available; do not mark Tested from authored tests.
+
+
+## Tranche 6U-B-F.15 — House construction and effective defaults (completed source audit)
+
+- Refreshed target main at `102945bdcaef69af681d0b222fba36d16f4e7f2c`; commit tree `18268e03b9d855e2f56ff2179d186f8bcf596336`; recursive target tree 599 entries, 550 blobs, `truncated=false`. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive upstream tree 1,375 entries, 1,331 blobs, complete.
+- Re-fetched inventory, cross-reference, roadmap and both documentation indexes. Re-read shared House.cs, TD/RA House.cs, HouseType.cs, Map.cs and ExtensionMethods.cs at the pinned commit. Source blob identities and exact behavior are recorded in [House construction and effective defaults](MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md).
+- Confirmed Map snapshots HouseTypes in catalog order and constructs one concrete House per entry through Activator.CreateInstance(HouseType,t), casts to Model.House, invokes SetDefault and materializes House[]. TD and RA plugins supply their respective concrete House Type.
+- Confirmed common effective defaults: Enabled=true, MaxBuilding=150, MaxUnit=150, Edge="North", Credits=0. Allies has no DefaultValueAttribute and retains the self-alliance bit initialized by the base constructor. Type is a readonly field and is not part of SetDefault.
+- Confirmed RA effective defaults: MaxInfantry=150, MaxVessel=150, TechLevel=99, IQ=5, PlayerControl=false. These are assigned by reflection-based SetDefault after construction, not in the RA subclass constructor.
+- SetDefault visits public instance properties with public setters on the runtime type, including inherited properties; assigns DefaultValueAttribute.Value through setters; does not filter NonSerializedINIKey; and catches no reflection/setter errors. Reflection enumeration order is not treated as a Rust contract.
+- Inventory remains 1,331 unique paths; no original-source status promotion occurred because the House/variant/helper paths were already Body reviewed. Rust-mapped=6, Tested=0, Complete=0. Existing AlliesMask is only the raw bitfield primitive.
+- Added House-Construction-and-Defaults-6U-B-F.15.md and updated inventory annotations, Rust cross-reference, root README, MAP_EDITOR README and this roadmap.
+- No Rust implementation changed; no Cargo/.NET tests, formatter, Clippy, differential fixture or retail round-trip executed. No Rust-mapped/Tested/Complete promotion.
+
+## Next bounded tranche — 6U-B-F.16
+
+1. Implement explicit ordered TD/RA HouseType catalogs and variant-specific GetBasePlayer behavior.
+2. Implement common House plus RA-only fields and the verified defaults, preserving constructor self-alliance.
+3. Integrate active-map House catalog lookup and contextual AlliesMask parse/write.
+4. Test catalog ordering, default values, self-alliance, unknown/duplicate names, bit 31, serialization exclusion of Enabled and variant context flags.
+5. Only promote Rust-mapped/Tested after concrete implementation and executed test evidence.

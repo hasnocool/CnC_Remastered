@@ -290,3 +290,8 @@ The shared `AlliesMask` primitive is implemented in `crates/map-editor-model/src
 ## TD and RA HouseType catalogs — 6U-B-F.14
 
 See [HouseType catalog comparison](Utility/HouseType-Catalogs-6U-B-F.14.md) for both full ID/name catalogs, color mappings, TD BadGuy object overrides, reflection enumeration, equality behavior and variant-specific base-player rules. Rust catalog/model implementation and executed tests remain outstanding.
+
+
+## House construction and effective defaults — 6U-B-F.15
+
+See [House construction and effective defaults](Utility/House-Construction-and-Defaults-6U-B-F.15.md) for the exact Map constructor factory sequence, inherited/default property assignment, self-alliance retention and RA-specific effective defaults. The existing Rust AlliesMask is only the raw bitfield primitive; House/catalog/codec integration and executed parity tests remain outstanding.

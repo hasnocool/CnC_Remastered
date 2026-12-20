@@ -394,3 +394,8 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 ## TD/RA HouseType catalogs — 6U-B-F.14
 
 The pinned TD and RA static HouseType catalogs are compared in [the HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md). TD has 10 IDs (0–9), RA has 20 (0–19); TD BadGuy has separate unit/building colors and harv/mcv overrides. Their GetBasePlayer rules differ. Both source files were already Body reviewed; no inventory status changed. Rust HouseType catalogs, variant rules, contextual name codec and executed tests remain outstanding.
+
+
+## House construction and effective defaults — 6U-B-F.15
+
+[House construction and effective defaults](MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) traces the Map constructor's concrete TD/RA House factory, shared constructor self-alliance initialization and the exact reflection-based SetDefault call. Common defaults are Enabled=true, MaxBuilding=150, MaxUnit=150, Edge="North", Credits=0; Allies retains its constructor self-bit. RA adds MaxInfantry=150, MaxVessel=150, TechLevel=99, IQ=5 and PlayerControl=false. The existing Rust AlliesMask is only a bitfield primitive; House records, catalogs, defaults and contextual codec remain unmapped. No tests were executed.
