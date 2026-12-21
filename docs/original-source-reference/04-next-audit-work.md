@@ -623,3 +623,21 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Integrate active-map House catalog lookup and contextual AlliesMask parse/write.
 4. Test catalog ordering, default values, self-alliance, unknown/duplicate names, bit 31, serialization exclusion of Enabled and variant context flags.
 5. Only promote Rust-mapped/Tested after concrete implementation and executed test evidence.
+
+
+## Tranche 6U-B-F.16 — editor/runtime House domain boundary (completed audit)
+
+- Refreshed target `main` at `5bc1311d4a11057611dc5e37db55c3e1d68daffa`; commit tree `0e7470eabf50a4b7573ce3e5dd22bf070fb0bc2b`. Pinned upstream remains `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; its complete recursive tree contains 1,375 entries and 1,331 blobs.
+- Inspected the complete current Rust `crates/rts-core/src/house.rs` body and compared its public types, constructors, catalogs, lookup and one-time mutation against the pinned map-editor HouseType/House guides from F.14/F.15.
+- Confirmed the existing Rust module is a TD runtime `HouseTypeClass`/palette/gameplay-bias catalog sourced from `TIBERIANDAWN/HDATA.CPP`; it is not the editor's C# `HouseType`/editable `House` contract. Editor TD and RA catalogs differ (10 vs 20 entries), and editor fields include named nullable team colors, TD per-object overrides, AlliesMask and RA-only settings.
+- Recorded the identity mismatch at TD ID3 (runtime enum `JurassicPark`; editor canonical name `Special`) and the distinct purpose of the engine's one-time JP radar recolor versus editor BadGuy object-color overrides.
+- Added [Editor House model boundary — 6U-B-F.16](MAP_EDITOR/Utility/Editor-House-Model-Boundary-6U-B-F.16.md); updated Rust cross-reference and MAP_EDITOR README. No original-source inventory status changed because the audited Rust engine file is outside the 1,331 pinned C# source paths and the C# House files were already Body reviewed.
+- No Rust code changed; no Cargo tests, formatting, Clippy, .NET differential or retail scenario validation executed. No Rust-mapped/Tested/Complete promotion.
+
+## Next bounded tranche — 6U-B-F.17
+
+1. Implement a separate editor-domain HouseType/catalog module in `map-editor-model`; do not reuse `rts_core::house::HouseTypeClass` as the editor record.
+2. Encode TD 10-entry and RA 20-entry catalog order, nullable named colors, TD BadGuy `harv`/`mcv` overrides and the two variant-specific GetBasePlayer rules.
+3. Add common House state, RA-only fields and explicit defaults while preserving constructor self-alliance.
+4. Implement active-map contextual AlliesMask name parse/write and keep Enabled out of INI serialization.
+5. Add and execute tests for catalog identities, lookup, overrides, base-player rules, defaults, bit 31, unknown names and variant-specific contexts before claiming Rust-mapped/Tested.

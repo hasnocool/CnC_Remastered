@@ -295,3 +295,8 @@ See [HouseType catalog comparison](Utility/HouseType-Catalogs-6U-B-F.14.md) for 
 ## House construction and effective defaults — 6U-B-F.15
 
 See [House construction and effective defaults](Utility/House-Construction-and-Defaults-6U-B-F.15.md) for the exact Map constructor factory sequence, inherited/default property assignment, self-alliance retention and RA-specific effective defaults. The existing Rust AlliesMask is only the raw bitfield primitive; House/catalog/codec integration and executed parity tests remain outstanding.
+
+
+## Editor House model boundary — 6U-B-F.16
+
+The existing `rts_core::house` module is a TD runtime HouseTypeClass/palette model, not the map-editor HouseType/House model. Keep a separate editor-domain record and catalog in `map-editor-model`; see [the boundary audit](Utility/Editor-House-Model-Boundary-6U-B-F.16.md). No editor House Rust mapping or parity tests are claimed.

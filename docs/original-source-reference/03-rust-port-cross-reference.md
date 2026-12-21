@@ -399,3 +399,8 @@ The pinned TD and RA static HouseType catalogs are compared in [the HouseType ca
 ## House construction and effective defaults — 6U-B-F.15
 
 [House construction and effective defaults](MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) traces the Map constructor's concrete TD/RA House factory, shared constructor self-alliance initialization and the exact reflection-based SetDefault call. Common defaults are Enabled=true, MaxBuilding=150, MaxUnit=150, Edge="North", Credits=0; Allies retains its constructor self-bit. RA adds MaxInfantry=150, MaxVessel=150, TechLevel=99, IQ=5 and PlayerControl=false. The existing Rust AlliesMask is only a bitfield primitive; House records, catalogs, defaults and contextual codec remain unmapped. No tests were executed.
+
+
+## Editor House model is separate from runtime HouseTypeClass — 6U-B-F.16
+
+The existing `rts_core::house` module is the TD runtime `HouseTypeClass` / palette catalog, not the map-editor `HouseType` and editable `House` records. Keep these domains separate; see [Editor House model boundary](MAP_EDITOR/Utility/Editor-House-Model-Boundary-6U-B-F.16.md) for the concrete field/semantic comparison and required adapter boundary. The editor module still needs explicit TD/RA catalogs, common/RA House fields and contextual AlliesMask serialization. No mapping or tests are claimed.
