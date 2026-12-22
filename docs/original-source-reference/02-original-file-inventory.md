@@ -148,7 +148,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/RedAlert/EventTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/RedAlert/GamePlugin.cs` — Body reviewed (complete 1,774-line body; all members, section readers/writers, validation, LCW helpers, MainForm callers and disposal inspected; Rust mapping and executed fixtures remain open)
 - `CnCTDRAMapEditor/RedAlert/House.cs` — Body reviewed (complete 35-line subclass body inspected; five RA-only properties, DefaultValue metadata and effective SetDefault values documented; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md and MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md)
-- `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Body reviewed
+- `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` — Rust-mapped
 - `CnCTDRAMapEditor/RedAlert/InfantryTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/RedAlert/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 23-label ordered RA object mission array)
 - `CnCTDRAMapEditor/RedAlert/OverlayTypes.cs` — Body reviewed ([RedAlert OverlayTypes.cs](MAP_EDITOR/RedAlert/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)
@@ -261,7 +261,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `CnCTDRAMapEditor/TiberianDawn/EventTypes.cs` — Inventory only
 - `CnCTDRAMapEditor/TiberianDawn/GamePlugin.cs` — Body reviewed (complete 1,345-line body; TD INI/BIN, section schemas, validation, archive dispatch, preview/JSON and disposal inspected; Rust mapping and fixtures remain open)
 - `CnCTDRAMapEditor/TiberianDawn/House.cs` — Body reviewed (complete 22-line forwarding subclass body inspected; no TD-only fields; effective shared defaults documented; see MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md and MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md)
-- `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` — Body reviewed
+- `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` — Rust-mapped
 - `CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs` — Body reviewed
 - `CnCTDRAMapEditor/TiberianDawn/MissionTypes.cs` — Rust-mapped (map-editor-model/src/mission_catalogs.rs; exact 22-label ordered TD object mission array)
 - `CnCTDRAMapEditor/TiberianDawn/OverlayTypes.cs` — Body reviewed ([TiberianDawn OverlayTypes.cs](MAP_EDITOR/TiberianDawn/OverlayTypes.cs.md); complete catalog, reflection array, and GetTypes body inspected; Rust mapping/tests open)

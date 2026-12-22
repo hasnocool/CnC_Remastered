@@ -9,7 +9,7 @@ Pinned sources:
 
 ## Scope and status
 
-Both complete static class bodies were read at the pinned commit. Both inventory rows were already Body reviewed, so this tranche adds a focused comparative guide and does not promote their status. No Rust implementation or test status is claimed.
+Both complete static class bodies were read at the pinned commit. Both inventory rows were already Body reviewed, so this tranche adds a focused comparative guide and does not promote their status. The TD and RA HouseTypes.cs source paths are now Rust-mapped to the concrete catalog and GetBasePlayer implementation in crates/map-editor-model/src/editor_house.rs. Their tests are authored but not executed; Tested/Complete are not claimed. The shared HouseType.cs path remains Body reviewed because arbitrary constructor, hash, and ToString parity are not yet complete.
 
 ## TD catalog
 
@@ -116,3 +116,8 @@ Required Rust work:
 7. Execute tests and compare serialized results with pinned .NET behavior before advancing Rust-mapped/Tested.
 
 No Cargo, .NET, formatting, Clippy or retail scenario tests were executed in this run.
+
+
+## Rust mapping evidence — 6U-B-F.17
+
+The TD and RA catalog declarations and both GetBasePlayer implementations are integrated in `map-editor-model::editor_house`. Explicit ordered arrays replace the source's reflection-derived field enumeration while preserving the observed declaration/ID order. Catalog colors, nullable color entries, and TD BadGuy's case-sensitive `harv`/`mcv` override dictionary entries are represented. Six authored tests cover catalog counts/IDs, overrides, base-player rules, defaults and alliance conversion. They have not run, so these two source paths are Rust-mapped only, not Tested or Complete.

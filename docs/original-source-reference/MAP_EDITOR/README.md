@@ -305,3 +305,6 @@ The existing `rts_core::house` module is a TD runtime HouseTypeClass/palette mod
 ## Editor House model and alliance codec — 6U-B-F.17
 
 The editor-domain House catalog and record are implemented in [editor_house.rs](../../../crates/map-editor-model/src/editor_house.rs), exported by the crate and initialized in MapDocument using the active variant's source-ordered catalog. The module includes contextual AlliesMask name conversion. Six unit tests are authored but not executed; this is not yet a verified 1:1 serialization port.
+
+
+The TD and RA HouseTypes.cs catalog files are now Rust-mapped to `map-editor-model::editor_house` (explicit source-order catalogs and variant-specific base-player rules). Six tests are authored but not executed; these paths are not Tested/Complete.

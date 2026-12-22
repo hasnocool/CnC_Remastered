@@ -650,6 +650,13 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Implemented crates/map-editor-model/src/editor_house.rs: source-ordered 10-entry TD and 20-entry RA catalogs; nullable named unit/building colors; TD BadGuy harv/mcv overrides; variant-specific GetBasePlayer; common defaults and self-alliance; RA-only five settings; contextual AlliesMask parse/write with first-match map ordering, unknown-name omission, ascending bit order and missing-ID omission.
 - Integrated the editor House catalog into MapDocument construction, exposed ordered House access, and added parse_allies/format_allies boundaries. Exported the module and public types from lib.rs. Existing rts_core runtime HouseTypeClass remains separate.
 - Added six deterministic unit tests for catalog IDs/order, color overrides, base-player behavior, defaults, self-alliance and alliance conversion edge cases. Tests are authored but not executed because this environment does not provide cargo/rustc or a mounted repository checkout. No formatting, compile, Clippy, .NET differential or retail validation is claimed.
-- No source inventory status was promoted: original House files were already Body reviewed; concrete Rust code is integrated but uncompiled/unverified. Existing inventory path set is unchanged.
+- Promoted exactly two inventory rows from Body reviewed to Rust-mapped: CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs and CnCTDRAMapEditor/RedAlert/HouseTypes.cs. The static catalogs and variant-specific GetBasePlayer functions have concrete integrated Rust mappings. No Tested/Complete promotion because the authored tests were not executed. Existing inventory path set is unchanged.
 - Review caveat: Rust name matching uses ASCII-insensitive comparison; all names in the two pinned static catalogs are ASCII. General arbitrary Unicode behavior of .NET OrdinalIgnoreCase is not claimed. The public HouseType constructor in C# permits arbitrary names, so broader parity remains a future test/implementation requirement.
 - Next: integrate these House records with the existing ordered INI document and TD/RA GamePlugin serialization paths; verify Enabled exclusion, exact conversion context matrix and round-trip behavior with executed tests.
+
+
+### Inventory reconciliation after 6U-B-F.17
+
+- Inventory file: docs/original-source-reference/02-original-file-inventory.md. Exact source path set preserved: 1,331 unique paths, no duplicates.
+- Compared against the pinned upstream recursive tree: 1,331 blobs; inventory missing paths 0; extra paths 0.
+- Recomputed row counts after two justified Rust-mapped promotions: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. Total 1,331.

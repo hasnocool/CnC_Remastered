@@ -409,3 +409,8 @@ The existing `rts_core::house` module is the TD runtime `HouseTypeClass` / palet
 ## Editor House model and contextual alliance conversion — 6U-B-F.17
 
 The separate editor-domain implementation is in [editor_house.rs](../../crates/map-editor-model/src/editor_house.rs) and is integrated into MapDocument. It defines the 10-entry TD and 20-entry RA catalogs, named team colors, TD BadGuy harv/mcv overrides, variant-specific GetBasePlayer rules, common House defaults, RA-only fields, self-alliance, and ordered active-map AlliesMask conversion. The existing rts-core runtime HouseTypeClass remains a distinct domain. Code and six focused tests are authored; tests have not been executed, so no Tested/Complete status is claimed.
+
+
+### Inventory status transition — 6U-B-F.17
+
+The exact source paths `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` and `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` are now Rust-mapped to `crates/map-editor-model/src/editor_house.rs`. Their static catalog data and variant-specific GetBasePlayer behavior have concrete integrated Rust implementations. Tests are authored but unexecuted; no Tested or Complete status is claimed. The shared HouseType.cs, shared House.cs and concrete House subclass source paths remain Body reviewed pending their remaining compatibility/serialization work.
