@@ -289,12 +289,12 @@ The shared `AlliesMask` primitive is implemented in `crates/map-editor-model/src
 
 ## TD and RA HouseType catalogs — 6U-B-F.14
 
-See [HouseType catalog comparison](Utility/HouseType-Catalogs-6U-B-F.14.md) for both full ID/name catalogs, color mappings, TD BadGuy object overrides, reflection enumeration, equality behavior and variant-specific base-player rules. Rust catalog/model implementation and executed tests remain outstanding.
+See [HouseType catalog comparison](Utility/HouseType-Catalogs-6U-B-F.14.md) for both full ID/name catalogs, color mappings, TD BadGuy object overrides, reflection enumeration, equality behavior and variant-specific base-player rules. TD/RA static catalogs and variant rules are Rust-mapped in `map-editor-model::editor_house`; six tests are authored but unexecuted. Shared HouseType API gaps are tracked in [6U-B-F.18](Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md).
 
 
 ## House construction and effective defaults — 6U-B-F.15
 
-See [House construction and effective defaults](Utility/House-Construction-and-Defaults-6U-B-F.15.md) for the exact Map constructor factory sequence, inherited/default property assignment, self-alliance retention and RA-specific effective defaults. The existing Rust AlliesMask is only the raw bitfield primitive; House/catalog/codec integration and executed parity tests remain outstanding.
+See [House construction and effective defaults](Utility/House-Construction-and-Defaults-6U-B-F.15.md) for the exact Map constructor factory sequence, inherited/default property assignment, self-alliance retention and RA-specific effective defaults. `editor_house.rs` implements the common House record, RA settings, self-alliance and active-map AlliesMask name conversion. Typed INI integration and executed parity tests remain outstanding.
 
 
 ## Editor House model boundary — 6U-B-F.16

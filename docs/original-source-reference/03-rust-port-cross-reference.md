@@ -128,7 +128,7 @@ See [MapModel-Contracts.md](MAP_EDITOR/MapModel-Contracts.md) and the per-file g
 |---|---|---|
 | CnCTDRAMapEditor/Model/BuildingType.cs | Building identity, localized name, owner/theatre/fake/turret/factory metadata, base/full occupancy masks, bib expansion and preview. | No typed BuildingType/catalog in map-editor-model; CellLayers stores numeric IDs only. |
 | CnCTDRAMapEditor/Model/DirectionType.cs | Byte ID, name and FacingType with cross-type equality. | No DirectionType catalog or selector adapter in map-editor-model. |
-| CnCTDRAMapEditor/Model/HouseType.cs | House ID/name, unit/building team colors and per-type color overrides. | No HouseType catalog or color resolver. |
+| CnCTDRAMapEditor/Model/HouseType.cs | House ID/name, unit/building team colors, override map, constructor overloads and equality/hash/string behavior. | Static TD/RA catalog subset maps to `map-editor-model::editor_house::EditorHouseType`; general constructor, mutable dictionary, duplicate-key, object equality/hash/string and Unicode parity remain open (6U-B-F.18). |
 | CnCTDRAMapEditor/Model/InfantryType.cs | Infantry identity, owner, tile-index-4 lookup, center-slot preview. | No typed InfantryType/InfantryGroup catalog. |
 | CnCTDRAMapEditor/Model/OverlayType.cs | Resource/wall/crate/flag bitfields, placeability rule and one-cell occupancy. | CellLayers.overlay is only an optional numeric ID; no typed flags/catalog. |
 | CnCTDRAMapEditor/Model/SmudgeType.cs | Logical size, render size, bib bit flags and theatre image fitting. | No typed SmudgeType catalog or bib metadata. |
@@ -142,11 +142,11 @@ See [MapModel-Contracts.md](MAP_EDITOR/MapModel-Contracts.md) and the per-file g
 | CnCTDRAMapEditor/Interface/ITechnoType.cs | sbyte ID and Name getters. | No typed techno definition identity trait. |
 
 | CnCTDRAMapEditor/RedAlert/DirectionTypes.cs | 16-entry RA direction byte catalog, canonical Facing values and reflection enumeration. | No Rust direction catalog; body reviewed. |
-| CnCTDRAMapEditor/RedAlert/HouseTypes.cs | 20 RA houses, colors and faction/base-player helper. | No typed RA house/color catalog; body reviewed. |
+| CnCTDRAMapEditor/RedAlert/HouseTypes.cs | 20 RA houses, colors and faction/base-player helper. | Rust-mapped to `editor_house::RA_HOUSE_TYPES` and `get_base_player`; tests authored, not executed. |
 | CnCTDRAMapEditor/RedAlert/InfantryTypes.cs | 26 RA infantry IDs, tokens, text keys and owner strings. | No typed RA infantry catalog; body reviewed. |
 | CnCTDRAMapEditor/RedAlert/UnitTypes.cs | 22 ground + 7 air + 7 vessels; encoded sbyte masks and flags. | No typed RA unit catalog; body reviewed. |
 | CnCTDRAMapEditor/TiberianDawn/DirectionTypes.cs | 16-entry TD direction catalog, same encoded values as RA. | No Rust direction catalog; body reviewed. |
-| CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs | 10 TD houses, split BadGuy colors and harv/mcv overrides. | No typed TD house/color catalog; body reviewed. |
+| CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs | 10 TD houses, split BadGuy colors and harv/mcv overrides. | Rust-mapped to `editor_house::TD_HOUSE_TYPES` and `get_base_player`; tests authored, not executed. |
 | CnCTDRAMapEditor/TiberianDawn/InfantryTypes.cs | 20 TD infantry; field E7 aliases Name token e6. | No typed TD infantry catalog; body reviewed. |
 | CnCTDRAMapEditor/TiberianDawn/UnitTypes.cs | 22 ground + 5 air; no vessels. | No typed TD unit catalog; body reviewed. |
 
@@ -381,7 +381,7 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 
 ## MapContext and house alliance conversion — 6U-B-F.11
 
-[MapContext and house allies codec](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) documents the ITypeDescriptorContext adapter, percentage-conversion mode, AlliesMask bit contract, case-insensitive house-name conversion, House serialization exclusions/defaults, and Map BeginUpdate/EndUpdate failure behavior. The original House.cs is Body reviewed; no equivalent typed Rust House/AlliesMask codec or executed parity tests are claimed.
+[MapContext and house allies codec](MAP_EDITOR/Utility/MapContext-and-House-Allies-Codec-6U-B-F.11.md) documents the ITypeDescriptorContext adapter, percentage-conversion mode, AlliesMask bit contract, case-insensitive house-name conversion, House serialization exclusions/defaults, and Map BeginUpdate/EndUpdate failure behavior. The original House.cs remains Body reviewed; common House state and contextual map-level name conversion are implemented in `editor_house.rs`, while typed INI conversion/context flags and executed parity tests remain open.
 
 
 ## House alliance bitfield primitive
@@ -393,7 +393,7 @@ The complete pinned `Utility/ExtensionMethods.cs` body is documented in [Extensi
 
 ## TD/RA HouseType catalogs — 6U-B-F.14
 
-The pinned TD and RA static HouseType catalogs are compared in [the HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md). TD has 10 IDs (0–9), RA has 20 (0–19); TD BadGuy has separate unit/building colors and harv/mcv overrides. Their GetBasePlayer rules differ. Both source files were already Body reviewed; no inventory status changed. Rust HouseType catalogs, variant rules, contextual name codec and executed tests remain outstanding.
+The pinned TD and RA static HouseType catalogs are compared in [the HouseType catalog audit](MAP_EDITOR/Utility/HouseType-Catalogs-6U-B-F.14.md). TD has 10 IDs (0–9), RA has 20 (0–19); TD BadGuy has separate unit/building colors and harv/mcv overrides. Their GetBasePlayer rules differ. Both variant HouseTypes.cs paths are now Rust-mapped to explicit arrays and variant rules in `map-editor-model::editor_house`; tests remain unexecuted. The shared HouseType.cs general-purpose API parity gaps are documented in [6U-B-F.18](MAP_EDITOR/Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md).
 
 
 ## House construction and effective defaults — 6U-B-F.15
