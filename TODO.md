@@ -517,3 +517,13 @@
 
 - [x] Implement the shared `AlliesMask` signed 32-bit bitfield primitive with checked IDs 0–31, ascending iteration, and deterministic unit-test coverage authored. Tests remain unexecuted until a Rust toolchain is available.
 - [ ] Implement the context-dependent `AlliesMaskTypeConverter`, common House model, TD/RA House extensions, and INI integration.
+
+
+## Milestone 1 — map-editor House model implementation
+
+- [x] Add a separate editor-domain HouseType catalog for TD and RA; do not reuse the TD runtime HouseTypeClass.
+- [x] Implement common editor House defaults, self-alliance initialization, RA-only settings, TD BadGuy team-color overrides, and variant-specific base-player rules.
+- [x] Add active-map ordered AlliesMask parse/write operations and integrate the House catalog into MapDocument construction.
+- [ ] Execute Rust formatting, compilation, unit tests and Clippy when a Rust toolchain is available.
+- [ ] Add .NET differential parity for ordinal case-insensitive behavior and complete TD/RA House INI serialization.
+

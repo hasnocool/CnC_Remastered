@@ -1,6 +1,7 @@
 //! Initial portable map-editor document model.
 
 pub mod allies_mask;
+pub mod editor_house;
 pub mod cell_metrics;
 pub mod ini_document;
 pub mod mission_catalogs;
@@ -9,6 +10,7 @@ pub mod team_type;
 pub mod team_trigger_codec;
 pub mod trigger;
 pub use allies_mask::{AlliesMask, AlliesMaskIter, InvalidAllyId};
+pub use editor_house::{convert_allies_from, convert_allies_to, get_base_player, house_types, EditorHouse, EditorHouseType, RedAlertHouseSettings, RA_HOUSE_TYPES, TD_HOUSE_TYPES};
 pub use cell_metrics::CellMetrics;
 pub use mission_catalogs::{action_types, event_types, mission_types, team_mission_types};
 pub use new_map::{NewMapSelection, TheaterSlot};
@@ -51,6 +53,7 @@ pub struct MapDocument {
     waypoints: BTreeMap<u16, CellCoord>,
     team_types: Vec<TeamType>,
     triggers: Vec<Trigger>,
+    houses: Vec<EditorHouse>,
 }
 
 impl MapDocument {
@@ -73,6 +76,7 @@ impl MapDocument {
             waypoints: BTreeMap::new(),
             team_types: Vec::new(),
             triggers: Vec::new(),
+            houses: house_types(variant).iter().map(|house_type| EditorHouse::new(house_type, variant)).collect(),
         })
     }
 
@@ -82,6 +86,22 @@ impl MapDocument {
 
     pub const fn dimensions(&self) -> MapDimensions {
         self.dimensions
+    }
+
+    /// Editor Houses in the exact variant catalog order established at Map construction.
+    pub fn houses(&self) -> &[EditorHouse] { &self.houses }
+
+    /// Mutable access to editor House state without changing catalog ordering.
+    pub fn houses_mut(&mut self) -> &mut [EditorHouse] { &mut self.houses }
+
+    /// Parses the source House Allies field against this document's active House array.
+    pub fn parse_allies(&self, value: &str) -> Result<AlliesMask, InvalidAllyId> {
+        convert_allies_from(Some(&self.houses), Some(value))?.ok_or(InvalidAllyId { id: -1 })
+    }
+
+    /// Formats the source House Allies field against this document's active House array.
+    pub fn format_allies(&self, value: &AlliesMask) -> String {
+        convert_allies_to(Some(&self.houses), Some(value)).unwrap_or_default()
     }
 
     /// Read-only row-major cell storage for renderers and editor serialization.

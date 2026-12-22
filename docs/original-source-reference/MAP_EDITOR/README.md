@@ -300,3 +300,8 @@ See [House construction and effective defaults](Utility/House-Construction-and-D
 ## Editor House model boundary — 6U-B-F.16
 
 The existing `rts_core::house` module is a TD runtime HouseTypeClass/palette model, not the map-editor HouseType/House model. Keep a separate editor-domain record and catalog in `map-editor-model`; see [the boundary audit](Utility/Editor-House-Model-Boundary-6U-B-F.16.md). No editor House Rust mapping or parity tests are claimed.
+
+
+## Editor House model and alliance codec — 6U-B-F.17
+
+The editor-domain House catalog and record are implemented in [editor_house.rs](../../../crates/map-editor-model/src/editor_house.rs), exported by the crate and initialized in MapDocument using the active variant's source-ordered catalog. The module includes contextual AlliesMask name conversion. Six unit tests are authored but not executed; this is not yet a verified 1:1 serialization port.

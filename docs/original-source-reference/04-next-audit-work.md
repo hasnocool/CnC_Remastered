@@ -641,3 +641,15 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 3. Add common House state, RA-only fields and explicit defaults while preserving constructor self-alliance.
 4. Implement active-map contextual AlliesMask name parse/write and keep Enabled out of INI serialization.
 5. Add and execute tests for catalog identities, lookup, overrides, base-player rules, defaults, bit 31, unknown names and variant-specific contexts before claiming Rust-mapped/Tested.
+
+
+## Tranche 6U-B-F.17 — editor House model and alliance primitive integration
+
+- Refreshed target main at f2442d49c2e5921ffa0e336e484c4b872b5d3429; target recursive tree response reports 601 entries and truncated=false. Pinned upstream f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae; recursive tree reports 1,375 entries and truncated=false (1,331 blobs).
+- Re-read complete pinned bodies: shared HouseType.cs (75a4a14ab3c2ef27a46a1b9ae7a95df4bcc94ce5), House.cs (7723d921757338ddcb82a0f97e82c6c66db178d1), TD HouseTypes.cs (9c9477bbae056736a85a0bd198fa8602cf8bc0b0), RA HouseTypes.cs (af4f886fd39ea0ad220674df21d55ba07137d8d8), TD House.cs (777b05a281b5b04322bfbbec287087c4d16726bc), and RA House.cs (f08dcac66295480947e810c5a502905dfc739b5d).
+- Implemented crates/map-editor-model/src/editor_house.rs: source-ordered 10-entry TD and 20-entry RA catalogs; nullable named unit/building colors; TD BadGuy harv/mcv overrides; variant-specific GetBasePlayer; common defaults and self-alliance; RA-only five settings; contextual AlliesMask parse/write with first-match map ordering, unknown-name omission, ascending bit order and missing-ID omission.
+- Integrated the editor House catalog into MapDocument construction, exposed ordered House access, and added parse_allies/format_allies boundaries. Exported the module and public types from lib.rs. Existing rts_core runtime HouseTypeClass remains separate.
+- Added six deterministic unit tests for catalog IDs/order, color overrides, base-player behavior, defaults, self-alliance and alliance conversion edge cases. Tests are authored but not executed because this environment does not provide cargo/rustc or a mounted repository checkout. No formatting, compile, Clippy, .NET differential or retail validation is claimed.
+- No source inventory status was promoted: original House files were already Body reviewed; concrete Rust code is integrated but uncompiled/unverified. Existing inventory path set is unchanged.
+- Review caveat: Rust name matching uses ASCII-insensitive comparison; all names in the two pinned static catalogs are ASCII. General arbitrary Unicode behavior of .NET OrdinalIgnoreCase is not claimed. The public HouseType constructor in C# permits arbitrary names, so broader parity remains a future test/implementation requirement.
+- Next: integrate these House records with the existing ordered INI document and TD/RA GamePlugin serialization paths; verify Enabled exclusion, exact conversion context matrix and round-trip behavior with executed tests.

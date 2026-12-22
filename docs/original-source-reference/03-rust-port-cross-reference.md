@@ -404,3 +404,8 @@ The pinned TD and RA static HouseType catalogs are compared in [the HouseType ca
 ## Editor House model is separate from runtime HouseTypeClass — 6U-B-F.16
 
 The existing `rts_core::house` module is the TD runtime `HouseTypeClass` / palette catalog, not the map-editor `HouseType` and editable `House` records. Keep these domains separate; see [Editor House model boundary](MAP_EDITOR/Utility/Editor-House-Model-Boundary-6U-B-F.16.md) for the concrete field/semantic comparison and required adapter boundary. The editor module still needs explicit TD/RA catalogs, common/RA House fields and contextual AlliesMask serialization. No mapping or tests are claimed.
+
+
+## Editor House model and contextual alliance conversion — 6U-B-F.17
+
+The separate editor-domain implementation is in [editor_house.rs](../../crates/map-editor-model/src/editor_house.rs) and is integrated into MapDocument. It defines the 10-entry TD and 20-entry RA catalogs, named team colors, TD BadGuy harv/mcv overrides, variant-specific GetBasePlayer rules, common House defaults, RA-only fields, self-alliance, and ordered active-map AlliesMask conversion. The existing rts-core runtime HouseTypeClass remains a distinct domain. Code and six focused tests are authored; tests have not been executed, so no Tested/Complete status is claimed.
