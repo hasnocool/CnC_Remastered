@@ -660,3 +660,14 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Inventory file: docs/original-source-reference/02-original-file-inventory.md. Exact source path set preserved: 1,331 unique paths, no duplicates.
 - Compared against the pinned upstream recursive tree: 1,331 blobs; inventory missing paths 0; extra paths 0.
 - Recomputed row counts after two justified Rust-mapped promotions: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. Total 1,331.
+
+
+## Tranche 6U-B-F.18 — shared HouseType Rust parity boundary (completed source/code comparison)
+
+- Refreshed target main at `4582219382c2d8326e4f22c6957dd6790a00ede8`; commit tree `405b5cd918c1ad06b8f8b711f243a768095eeec4`; complete recursive target tree 603 entries, `truncated=false`. Pinned upstream remains `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; complete recursive upstream tree 1,375 entries, `truncated=false`.
+- Re-read complete pinned shared `HouseType.cs`, shared `House.cs`, TD/RA HouseTypes and concrete TD/RA House subclasses. Re-read complete target `map-editor-model/src/editor_house.rs`, crate exports and MapDocument House initialization/access/conversion methods.
+- Confirmed the TD/RA catalog mappings are concrete and integrated: 10 and 20 ordered entries, nullable named colors, TD BadGuy object overrides, separate base-player policies, common House defaults, RA-only settings, self-alliance and active-map AlliesMask name conversion.
+- Identified precise shared-class parity gaps: C# public arbitrary/dynamic constructors and nullable values; duplicate override-key rejection by `ToDictionary`; mutable exposed dictionary; object-dispatch equality; ID-based HashCode; Name-returning ToString; and general Unicode `OrdinalIgnoreCase` semantics. Rust currently models immutable static catalog entries with `&'static str`, static override slices and explicit typed comparison methods. This is sufficient for the observed static catalogs, not a general replacement for every public C# HouseType construction behavior.
+- Added [Shared HouseType Rust parity boundary — 6U-B-F.18](MAP_EDITOR/Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md); corrected stale House mapping descriptions in the cross-reference and appended this tranche to the roadmap.
+- No original-source inventory status changed. TD/RA HouseTypes.cs remain Rust-mapped; shared HouseType.cs and shared/concrete House.cs rows remain Body reviewed. Six Rust tests remain authored but unexecuted; no Tested/Complete promotion.
+- Next: typed House INI section codec integration, including exact TD/RA MapContext flags, Enabled exclusion, and successful/failed load/save behavior. Then run Cargo tests/format/Clippy and pinned-source differential fixtures when a toolchain is available.

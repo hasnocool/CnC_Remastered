@@ -111,3 +111,8 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 ## House construction and effective defaults — 6U-B-F.15
 
 [House construction and effective defaults](MAP_EDITOR/Utility/House-Construction-and-Defaults-6U-B-F.15.md) traces the shared House constructor, TD/RA concrete factory path and reflection-based SetDefault behavior. It establishes effective common and RA-only defaults, explains why the self-alliance bit survives, and separates Enabled editor state from INI serialization. Rust House records and contextual codecs remain outstanding.
+
+
+## Shared HouseType Rust parity boundary — 6U-B-F.18
+
+[Shared HouseType Rust parity boundary](MAP_EDITOR/Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md) compares the full C# HouseType API with the integrated static-catalog adapter in `map-editor-model::editor_house`. The TD/RA static catalogs are Rust-mapped; the shared class's arbitrary constructors, mutable override dictionary, duplicate-key behavior, object equality/hash/string adapters and general Unicode case folding remain explicitly open. Six tests are authored but unexecuted.

@@ -308,3 +308,8 @@ The editor-domain House catalog and record are implemented in [editor_house.rs](
 
 
 The TD and RA HouseTypes.cs catalog files are now Rust-mapped to `map-editor-model::editor_house` (explicit source-order catalogs and variant-specific base-player rules). Six tests are authored but not executed; these paths are not Tested/Complete.
+
+
+## Shared HouseType Rust parity boundary — 6U-B-F.18
+
+See [HouseType Rust parity gaps](Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md) for the distinction between the now-integrated static TD/RA catalog adapter and the full public C# HouseType class contract. The two variant HouseTypes.cs files are Rust-mapped; the shared HouseType.cs remains Body reviewed pending general constructor/equality/hash/string parity decisions. No tests have been executed.
