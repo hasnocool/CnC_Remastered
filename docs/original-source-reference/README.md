@@ -116,3 +116,6 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 ## Shared HouseType Rust parity boundary — 6U-B-F.18
 
 [Shared HouseType Rust parity boundary](MAP_EDITOR/Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md) compares the full C# HouseType API with the integrated static-catalog adapter in `map-editor-model::editor_house`. The TD/RA static catalogs are Rust-mapped; the shared class's arbitrary constructors, mutable override dictionary, duplicate-key behavior, object equality/hash/string adapters and general Unicode case folding remain explicitly open. Six tests are authored but unexecuted.
+
+
+- [House section serialization context matrix — 6U-B-F.19](MAP_EDITOR/Utility/House-Serialization-Context-Matrix-6U-B-F.19.md) — TD/RA House parse/write flags, Enabled presence semantics, reflection codec and AlliesMask conversion.

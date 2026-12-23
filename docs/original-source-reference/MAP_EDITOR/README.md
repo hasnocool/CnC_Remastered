@@ -313,3 +313,8 @@ The TD and RA HouseTypes.cs catalog files are now Rust-mapped to `map-editor-mod
 ## Shared HouseType Rust parity boundary — 6U-B-F.18
 
 See [HouseType Rust parity gaps](Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md) for the distinction between the now-integrated static TD/RA catalog adapter and the full public C# HouseType class contract. The two variant HouseTypes.cs files are Rust-mapped; the shared HouseType.cs remains Body reviewed pending general constructor/equality/hash/string parity decisions. No tests have been executed.
+
+
+## House section serialization context matrix — 6U-B-F.19
+
+[House serialization context audit](Utility/House-Serialization-Context-Matrix-6U-B-F.19.md) records TD/RA parse/write context flags, section-presence Enabled behavior, save filtering, reflection converter gates and the active-map AlliesMask contract. Rust model helpers are not yet wired into typed INI parse/save.

@@ -414,3 +414,8 @@ The separate editor-domain implementation is in [editor_house.rs](../../crates/m
 ### Inventory status transition — 6U-B-F.17
 
 The exact source paths `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` and `CnCTDRAMapEditor/RedAlert/HouseTypes.cs` are now Rust-mapped to `crates/map-editor-model/src/editor_house.rs`. Their static catalog data and variant-specific GetBasePlayer behavior have concrete integrated Rust implementations. Tests are authored but unexecuted; no Tested or Complete status is claimed. The shared HouseType.cs, shared House.cs and concrete House subclass source paths remain Body reviewed pending their remaining compatibility/serialization work.
+
+
+## House section serialization context matrix — 6U-B-F.19
+
+See [the pinned-source context matrix](MAP_EDITOR/Utility/House-Serialization-Context-Matrix-6U-B-F.19.md). House contexts are TD parse/write false/false and RA true/true. Basic/Map/Steam have a different RA save policy (parse true, write false). Section presence controls Enabled; disabled and negative-ID Houses are omitted on save. Rust active-map AlliesMask helpers exist, but no typed INI section codec or plugin load/save integration calls them yet.

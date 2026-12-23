@@ -35,6 +35,8 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | **Total** | **1331** |
 
 > Recomputed from all 1,331 inventory rows. Documentation review, concrete Rust mapping and executed testing are separate states.
+
+Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)

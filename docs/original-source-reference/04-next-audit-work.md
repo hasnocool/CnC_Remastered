@@ -671,3 +671,17 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Added [Shared HouseType Rust parity boundary — 6U-B-F.18](MAP_EDITOR/Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md); corrected stale House mapping descriptions in the cross-reference and appended this tranche to the roadmap.
 - No original-source inventory status changed. TD/RA HouseTypes.cs remain Rust-mapped; shared HouseType.cs and shared/concrete House.cs rows remain Body reviewed. Six Rust tests remain authored but unexecuted; no Tested/Complete promotion.
 - Next: typed House INI section codec integration, including exact TD/RA MapContext flags, Enabled exclusion, and successful/failed load/save behavior. Then run Cargo tests/format/Clippy and pinned-source differential fixtures when a toolchain is available.
+
+
+## Tranche 6U-B-F.19 — House serialization context matrix (completed call-site audit)
+
+- Refreshed target main `44fe423e866f36527f08f36de7e633dd1b42ed71`, parent `807fd90b31f3563c70af29d5d9998089a910f934`, tree `52318188d19b5126a600e64af6bb5204c9ba1b47`; recursive target tree 604 entries, complete. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive upstream tree 1,375 entries, complete.
+- Re-fetched inventory, roadmap, cross-reference, indexes, current Rust editor_house.rs/MapDocument, and pinned House.cs, Map.cs, INI.cs, TD GamePlugin.cs and RA GamePlugin.cs. Exact blob identities are in the new guide.
+- Confirmed House contexts: TD parse false/write false; RA parse true/write true. Basic/Map/Steam use TD parse/write false and RA parse true/write false.
+- Confirmed a present House section sets Enabled true; absent sets false. Negative-ID Houses are skipped on parse; negative-ID or disabled Houses are skipped on save.
+- Re-traced generic INI reflection behavior and AlliesMask converter. AlliesMask itself ignores FractionalPercentages, but a generic codec must preserve operation-specific context for other property converters.
+- Rust has static catalogs, House state/defaults and active-map AlliesMask helpers; no typed INI section codec or plugin load/save integration invokes them.
+- Added `MAP_EDITOR/Utility/House-Serialization-Context-Matrix-6U-B-F.19.md`; updated inventory reconciliation note, Rust cross-reference, root README, MAP_EDITOR README and roadmap.
+- Recounted 1,331 inventory source bullets: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source path status changed.
+- No Rust implementation changed. No Cargo/.NET tests, formatter, Clippy, differential fixtures or retail round-trip executed. No Tested/Complete promotion.
+- Next: implement a typed ordered House-section codec with explicit operation/variant context; wire TD/RA parse/save; test section presence, Enabled filtering, context matrix, malformed properties and AlliesMask parity.
