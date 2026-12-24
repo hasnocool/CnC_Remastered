@@ -419,3 +419,6 @@ The exact source paths `CnCTDRAMapEditor/TiberianDawn/HouseTypes.cs` and `CnCTDR
 ## House section serialization context matrix — 6U-B-F.19
 
 See [the pinned-source context matrix](MAP_EDITOR/Utility/House-Serialization-Context-Matrix-6U-B-F.19.md). House contexts are TD parse/write false/false and RA true/true. Basic/Map/Steam have a different RA save policy (parse true, write false). Section presence controls Enabled; disabled and negative-ID Houses are omitted on save. Rust active-map AlliesMask helpers exist, but no typed INI section codec or plugin load/save integration calls them yet.
+
+
+| CnCTDRAMapEditor/Model/House.cs, RedAlert/House.cs, TiberianDawn/House.cs | Shared House fields, RA-only fields, contextual AlliesMask conversion, section parse/write and Enabled exclusion | crates/map-editor-model/src/editor_house.rs and house_ini_codec.rs; MapDocument section extraction/writing integrated. Full GamePlugin file/container lifecycle and .NET converter differential parity remain outstanding. |

@@ -318,3 +318,8 @@ See [HouseType Rust parity gaps](Utility/HouseType-Rust-Parity-Gaps-6U-B-F.18.md
 ## House section serialization context matrix — 6U-B-F.19
 
 [House serialization context audit](Utility/House-Serialization-Context-Matrix-6U-B-F.19.md) records TD/RA parse/write context flags, section-presence Enabled behavior, save filtering, reflection converter gates and the active-map AlliesMask contract. Rust model helpers are not yet wired into typed INI parse/save.
+
+
+## House INI section codec — 6U-B-F.20
+
+crates/map-editor-model/src/house_ini_codec.rs parses and writes shared House fields plus RA-only fields against the active ordered House catalog. MapDocument::load_house_sections extracts known House sections, enables present Houses after successful parsing and disables missing Houses; write_house_sections emits enabled Houses in catalog order. The codec omits Enabled and preserves unrelated keys in existing sections. This is a concrete partial mapping, not the complete TD/RA GamePlugin file/container lifecycle. Three tests are authored but unexecuted; no Tested/Complete status is claimed.

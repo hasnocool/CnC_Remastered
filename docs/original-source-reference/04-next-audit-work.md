@@ -685,3 +685,15 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Recounted 1,331 inventory source bullets: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source path status changed.
 - No Rust implementation changed. No Cargo/.NET tests, formatter, Clippy, differential fixtures or retail round-trip executed. No Tested/Complete promotion.
 - Next: implement a typed ordered House-section codec with explicit operation/variant context; wire TD/RA parse/save; test section presence, Enabled filtering, context matrix, malformed properties and AlliesMask parity.
+
+
+## Run 11 — 6U-B-F.20 House INI codec implementation (2026-12-23)
+
+- Refreshed target main: 5318d1570f0b535b6fd7b01c4287f16abbc688f6; target commit tree 0ee6f98346573db81d803d6f58fa10ee93e10386; recursive target tree 605 entries / 556 blobs, complete (truncated=false).
+- Verified pinned upstream commit f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae, tree 04a18029c7f15ec50860ec4a01848904500d7f3c; recursive upstream tree 1,375 entries / 1,331 blobs, complete.
+- Reconciled all 1,331 inventory paths against upstream blobs: 0 missing, 0 extra, 0 duplicate.
+- Re-read Model/House.cs, both variant House subclasses, both GamePlugin House section loops and Utility/INI.cs ParseSection/WriteSection. TD House parse/write uses MapContext(false); RA House parse/write uses MapContext(true). Present sections parse then set Enabled=true; absent sections set Enabled=false. Save skips negative IDs and disabled Houses. Enabled is excluded by NonSerializedINIKeyAttribute.
+- Added house_ini_codec.rs for shared and RA-specific typed fields, contextual AlliesMask conversion, Enabled omission and unknown-key retention. Added MapDocument section extraction/writing methods.
+- Added three deterministic tests; authored, not executed. No cargo, rustc, rustfmt, Clippy, .NET differential or retail validation result is claimed.
+- Inventory rows unchanged. Recomputed row-derived counts: 1,062 Inventory only; 102 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete.
+- Next: integrate into the full TD/RA import/export coordinator, preserve MapContext flags and extra-section ordering, then run executable parity tests.

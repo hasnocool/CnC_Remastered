@@ -527,3 +527,13 @@
 - [ ] Execute Rust formatting, compilation, unit tests and Clippy when a Rust toolchain is available.
 - [ ] Add .NET differential parity for ordinal case-insensitive behavior and complete TD/RA House INI serialization.
 
+
+
+## Map-editor House INI codec — 6U-B-F.20
+
+- [x] Implement typed shared House fields and RA-only field parsing/writing over ordered INI sections.
+- [x] Preserve missing-key defaults, unknown-key retention, Enabled serialization exclusion, and section-presence Enabled behavior.
+- [x] Integrate ordered House section extraction/writing into MapDocument; unmatched sections remain for the caller.
+- [ ] Integrate into the complete TD/RA GamePlugin file/container lifecycle, including extraSections and per-variant MapContext flags.
+- [ ] Verify exact .NET TypeConverter scalar parsing/formatting and reflection/property enumeration with differential tests.
+- [ ] Execute Rust formatting, compilation, unit tests and Clippy on a Rust 1.85+ toolchain; no local Rust toolchain was available in this run.

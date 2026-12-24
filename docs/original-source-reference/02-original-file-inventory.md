@@ -26,10 +26,10 @@ This is the complete path inventory at the pinned commit. A path being listed do
 | Inventory only | 1062 |
 | Partially reviewed | 102 |
 | Header reviewed | 32 |
-| Body reviewed | 91 |
+| Body reviewed | 89 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 15 |
-| Rust-mapped | 6 |
+| Rust-mapped | 8 |
 | Tested | 0 |
 | Complete | 0 |
 | **Total** | **1331** |

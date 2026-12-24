@@ -4,12 +4,14 @@ pub mod allies_mask;
 pub mod editor_house;
 pub mod cell_metrics;
 pub mod ini_document;
+pub mod house_ini_codec;
 pub mod mission_catalogs;
 pub mod new_map;
 pub mod team_type;
 pub mod team_trigger_codec;
 pub mod trigger;
 pub use allies_mask::{AlliesMask, AlliesMaskIter, InvalidAllyId};
+pub use house_ini_codec::{parse_house_section, write_house_section, HouseIniCodecError};
 pub use editor_house::{convert_allies_from, convert_allies_to, get_base_player, house_types, EditorHouse, EditorHouseType, RedAlertHouseSettings, RA_HOUSE_TYPES, TD_HOUSE_TYPES};
 pub use cell_metrics::CellMetrics;
 pub use mission_catalogs::{action_types, event_types, mission_types, team_mission_types};
@@ -447,5 +449,41 @@ mod tests {
             Err(MapDocumentError::DuplicateWaypoint(3))
         );
         assert_eq!(map.waypoint(3), Some(coordinate));
+    }
+}
+
+
+impl MapDocument {
+    /// Extracts and parses known House sections in source House-array order.
+    /// Present sections enable their House after successful parsing; absent
+    /// sections disable it. Unmatched sections remain for plugin-level handling.
+    pub fn load_house_sections(
+        &mut self,
+        sections: &mut ini_document::IniSectionCollection,
+    ) -> Result<(), HouseIniCodecError> {
+        let map_houses = self.houses().to_vec();
+        for house in self.houses_mut() {
+            if house.house_type.id() < 0 { continue; }
+            if let Some(section) = sections.extract(house.house_type.name()) {
+                parse_house_section(house, &map_houses, &section)?;
+                house.enabled = true;
+            } else {
+                house.enabled = false;
+            }
+        }
+        Ok(())
+    }
+
+    /// Writes enabled Houses in catalog order, retaining unrelated keys.
+    pub fn write_house_sections(
+        &self,
+        sections: &mut ini_document::IniSectionCollection,
+    ) -> Result<(), HouseIniCodecError> {
+        for house in self.houses() {
+            if house.house_type.id() < 0 || !house.enabled { continue; }
+            let section = sections.add(house.house_type.name());
+            write_house_section(house, self.houses(), section)?;
+        }
+        Ok(())
     }
 }
