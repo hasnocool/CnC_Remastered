@@ -710,3 +710,10 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Next: explicit operation/variant context boundary; add partial-mutation and section-extraction failure tests plus all-field/enable/filter tests; integrate codec into TD/RA coordinator; execute Cargo tests, workspace tests, formatting and Clippy in a Rust-enabled environment.
 
 
+
+
+## Run 12 follow-up — Boolean converter whitespace parity
+
+- Source comparison exposed a mismatch in `house_ini_codec.rs`: Rust rejected surrounding whitespace for Boolean `true`/`false`, while the .NET Boolean converter accepts it. Corrected the parser to trim only for `true`/`false`; retained exact (case-insensitive) `yes`/`no` fallback behavior because upstream catches FormatException and compares `value.ToLower()` without trimming.
+- Added a focused regression test covering both sides of this distinction. Test authored, not executed. No Tested promotion.
+- Updated the 6U-B-F.21 guide. No original-source inventory row or status changed.

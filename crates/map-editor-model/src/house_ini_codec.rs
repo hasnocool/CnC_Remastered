@@ -19,9 +19,17 @@ fn parse_integer(section: &IniSection, key: &'static str) -> Result<Option<i32>,
 }
 fn parse_boolean(section: &IniSection, key: &'static str) -> Result<Option<bool>, HouseIniCodecError> {
     let Some(value) = section.keys.get(key) else { return Ok(None) };
-    let parsed = if value.eq_ignore_ascii_case("true") || value.eq_ignore_ascii_case("yes") {
+    // BooleanConverter/Boolean.Parse accepts surrounding whitespace for
+    // true/false. The upstream FormatException fallback lowercases but does
+    // not trim yes/no, so keep those tokens exact apart from case.
+    let trimmed = value.trim();
+    let parsed = if trimmed.eq_ignore_ascii_case("true") {
         true
-    } else if value.eq_ignore_ascii_case("false") || value.eq_ignore_ascii_case("no") {
+    } else if trimmed.eq_ignore_ascii_case("false") {
+        false
+    } else if value.eq_ignore_ascii_case("yes") {
+        true
+    } else if value.eq_ignore_ascii_case("no") {
         false
     } else {
         return Err(HouseIniCodecError::InvalidBoolean { key, value: value.to_owned() });
@@ -109,6 +117,22 @@ mod tests {
         assert_eq!(section.keys.get("PlayerControl"), Some("False"));
         assert_eq!(section.keys.get("Enabled"), None);
         assert_eq!(section.keys.get("FutureField"), Some("keep"));
+    }
+    #[test]
+    fn boolean_whitespace_matches_boolean_converter_and_yes_no_fallback() {
+        let houses = map_houses(GameVariant::RedAlert);
+        let mut house = houses[0].clone();
+        let mut section = IniSection::new("Spain");
+        section.keys.insert("PlayerControl", "  TRUE  ");
+        parse_house_section(&mut house, &houses, &section).unwrap();
+        assert!(house.red_alert.unwrap().player_control);
+
+        let mut house = houses[0].clone();
+        section.keys.insert("PlayerControl", " yes ");
+        assert!(matches!(
+            parse_house_section(&mut house, &houses, &section),
+            Err(HouseIniCodecError::InvalidBoolean { key: "PlayerControl", .. })
+        ));
     }
     #[test]
     fn td_ignores_ra_only_fields_and_bad_integers_fail() {

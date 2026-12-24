@@ -426,3 +426,6 @@ See [the pinned-source context matrix](MAP_EDITOR/Utility/House-Serialization-Co
 ## House INI typed codec comparison — 6U-B-F.21
 
 See [House INI codec source comparison](MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md). The typed Rust codec covers the known common and RA-only House fields and is integrated with MapDocument section extraction/writing. It is not the generic TypeDescriptor codec or full TD/RA file/container coordinator. Its tests are authored, not executed; no Tested/Complete status is claimed.
+
+
+House codec follow-up: Boolean parsing now trims only the true/false converter path and leaves yes/no fallback untrimmed, matching the pinned TypeDescriptor/FormatException behavior. Regression test is authored but unexecuted.
