@@ -422,3 +422,7 @@ See [the pinned-source context matrix](MAP_EDITOR/Utility/House-Serialization-Co
 
 
 | CnCTDRAMapEditor/Model/House.cs, RedAlert/House.cs, TiberianDawn/House.cs | Shared House fields, RA-only fields, contextual AlliesMask conversion, section parse/write and Enabled exclusion | crates/map-editor-model/src/editor_house.rs and house_ini_codec.rs; MapDocument section extraction/writing integrated. Full GamePlugin file/container lifecycle and .NET converter differential parity remain outstanding. |
+
+## House INI typed codec comparison — 6U-B-F.21
+
+See [House INI codec source comparison](MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md). The typed Rust codec covers the known common and RA-only House fields and is integrated with MapDocument section extraction/writing. It is not the generic TypeDescriptor codec or full TD/RA file/container coordinator. Its tests are authored, not executed; no Tested/Complete status is claimed.

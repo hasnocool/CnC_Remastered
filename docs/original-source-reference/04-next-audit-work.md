@@ -697,3 +697,16 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Added three deterministic tests; authored, not executed. No cargo, rustc, rustfmt, Clippy, .NET differential or retail validation result is claimed.
 - Inventory rows unchanged. Recomputed row-derived counts: 1,062 Inventory only; 102 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete.
 - Next: integrate into the full TD/RA import/export coordinator, preserve MapContext flags and extra-section ordering, then run executable parity tests.
+
+## Run 12 — 6U-B-F.21 House codec source-to-Rust review (2026-12-24)
+
+- Refreshed target main at `870ed6346ad3a74b9c9edd84edf298e9cc32a53b`, tree `cd57d47a6c83ff14012e0ee8fbd59aa53657c193`; recursive target tree 607 entries, complete. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive upstream tree 1,375 entries, complete.
+- Re-fetched inventory, roadmap, Rust cross-reference, both READMEs, complete Rust House codec/editor House/INI document files, pinned INI.cs, shared House.cs and both complete GamePlugin files. Verified upstream blobs: INI `644962ee1633100acb4e1c9e5733b480f8bdaa9d`; House `7723d921757338ddcb82a0f97e82c6c66db178d1`; TD plugin `ae24699eb1e213ad19ba09f55e50f42aa1a809dc`; RA plugin `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57`.
+- Confirmed generic ParseSection sequential reflection mutation, NonSerialized skip, converter capability gate, immediate setter invocation and FormatException-only Boolean yes/no fallback. WriteSection uses getter enumeration, null-reference omission, converter capability gate and immediate key writes.
+- Confirmed TD House parse/write MapContext(false), RA House parse/write MapContext(true); present sections enable after parse, absent sections disable; negative-ID Houses are skipped; save skips disabled Houses. Enabled is NonSerialized.
+- Audited Rust `house_ini_codec.rs` and `MapDocument` integration. Concrete typed codec exists for five shared fields and five RA-only fields; active-map Allies conversion, Enabled omission, unknown-key preservation and ordered House iteration are present. Three tests are authored. No Cargo/CI execution is evidenced; push workflow query for run-start commit returned no runs.
+- Recorded remaining generic-context, schema-maintenance, failure-order, section-extraction and integration test gaps. No code or original-source inventory row was changed/promoted. Inventory remains 1,331 rows; current row-derived snapshot remains Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0.
+- Added `MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md`; updated inventory note, Rust cross-reference, root README, MAP_EDITOR README and this roadmap.
+- Next: explicit operation/variant context boundary; add partial-mutation and section-extraction failure tests plus all-field/enable/filter tests; integrate codec into TD/RA coordinator; execute Cargo tests, workspace tests, formatting and Clippy in a Rust-enabled environment.
+
+

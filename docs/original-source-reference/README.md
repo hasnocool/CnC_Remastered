@@ -119,3 +119,7 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 
 
 - [House section serialization context matrix — 6U-B-F.19](MAP_EDITOR/Utility/House-Serialization-Context-Matrix-6U-B-F.19.md) — TD/RA House parse/write flags, Enabled presence semantics, reflection codec and AlliesMask conversion.
+
+## House INI codec audit — 6U-B-F.21
+
+[House INI codec source comparison](MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md) compares the typed Rust House codec and MapDocument integration with the pinned INI reflection methods and both variant plugin call sites. Tests remain unexecuted; the full file/container lifecycle is still open.

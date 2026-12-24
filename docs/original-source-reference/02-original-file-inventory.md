@@ -1382,3 +1382,5 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `TIBERIANDAWN/WINSTUB.CPP` — Inventory only
 - `TIBERIANDAWN/WWALLOC.H` — Inventory only
 - `TIBERIANDAWN/WWFILE.H` — Inventory only
+
+> Run 12 (2026-12-24): reviewed the implemented Rust House INI codec against pinned INI.cs and both GamePlugin House section loops. No original-source status changed; 1,331 source-path rows remain intact. See MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md.
