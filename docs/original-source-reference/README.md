@@ -123,3 +123,6 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 ## House INI codec audit — 6U-B-F.21
 
 [House INI codec source comparison](MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md) compares the typed Rust House codec and MapDocument integration with the pinned INI reflection methods and both variant plugin call sites. Tests remain unexecuted; the full file/container lifecycle is still open.
+
+
+The latest House codec follow-up documents non-transactional section parse/write failure behavior and the missing explicit TD/RA operation context: [6U-B-F.22](MAP_EDITOR/Utility/House-Codec-Failure-Semantics-6U-B-F.22.md).

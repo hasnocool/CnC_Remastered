@@ -717,3 +717,16 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Source comparison exposed a mismatch in `house_ini_codec.rs`: Rust rejected surrounding whitespace for Boolean `true`/`false`, while the .NET Boolean converter accepts it. Corrected the parser to trim only for `true`/`false`; retained exact (case-insensitive) `yes`/`no` fallback behavior because upstream catches FormatException and compares `value.ToLower()` without trimming.
 - Added a focused regression test covering both sides of this distinction. Test authored, not executed. No Tested promotion.
 - Updated the 6U-B-F.21 guide. No original-source inventory row or status changed.
+
+
+## Run 13 — 6U-B-F.22 House codec failure semantics and context boundary (2026-12-25)
+
+- Refreshed target main at `a26718977d30b755eeac8a15af27bc45f6223711`; commit tree `e42561572b03f16074bb5467fe038c90eb9711e2`; recursive target tree 608 entries, complete.
+- Re-fetched the 1,331-path inventory, this roadmap, Rust cross-reference, both documentation indexes, House codec, INI document, MapDocument integration and exact pinned upstream INI/House/TD GamePlugin/RA GamePlugin bodies.
+- Reconfirmed upstream blob identities: INI `644962ee1633100acb4e1c9e5733b480f8bdaa9d`; House `7723d921757338ddcb82a0f97e82c6c66db178d1`; TD GamePlugin `ae24699eb1e213ad19ba09f55e50f42aa1a809dc`; RA GamePlugin `c7e4f0ef32ceb50c7e31676f98cf01ca62179e57`. Rust blobs: codec `6a197c3327ebefa7513cdad1cda591ab1f921f44`; MapDocument/lib `cc726a86caf8796307945c8f7b97b64979c19b26`; INI document `11afca28264c5337375cf39fb6d450e58c9bf3f8`.
+- New finding: `load_house_sections` extracts before parsing; failure leaves the section extracted and current House not enabled, while earlier mutations remain. `write_house_sections` creates the section before fallible conversion; failures can leave empty/partially written sections. These are code-order findings, not executed tests.
+- Confirmed explicit context gap: all four Rust House codec/MapDocument entry points omit variant/operation context even though upstream TD uses false/false and RA true/true for parse/write. The House fields currently audited do not prove that the percentage flag changes their conversion; retaining the context is nevertheless required for faithful shared codec architecture.
+- Added `MAP_EDITOR/Utility/House-Codec-Failure-Semantics-6U-B-F.22.md`; updated this roadmap, Rust cross-reference and MAP_EDITOR index.
+- No original-source inventory status changed. Existing row-derived counts remain 1,062 Inventory only; 102 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 legacy Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete (1,331 total).
+- No Cargo/rustc/rustfmt/Clippy/.NET differential or retail round-trip execution is claimed.
+- Next: implement typed variant/operation context at the House codec boundary; add failure-order and map-level section state tests; then integrate into a TD/RA scenario coordinator. Keep the 1,331 source-path inventory unchanged until an original source file's own status evidence advances.

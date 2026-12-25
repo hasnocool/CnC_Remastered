@@ -327,3 +327,8 @@ crates/map-editor-model/src/house_ini_codec.rs parses and writes shared House fi
 ## House INI typed codec — 6U-B-F.21
 
 See [House INI codec source comparison](Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md) for the exact generic converter gates, TD/RA context values, section-presence Enabled behavior, current typed field coverage and remaining integration/failure-path tests.
+
+
+## House codec failure semantics and context — 6U-B-F.22
+
+[House codec failure semantics](Utility/House-Codec-Failure-Semantics-6U-B-F.22.md) traces MapDocument section extraction/insertion order against the pinned reflection serializer and records the missing TD/RA operation context plus required failure-path tests.
