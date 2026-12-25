@@ -1384,3 +1384,6 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `TIBERIANDAWN/WWFILE.H` — Inventory only
 
 > Run 12 (2026-12-24): reviewed the implemented Rust House INI codec against pinned INI.cs and both GamePlugin House section loops. No original-source status changed; 1,331 source-path rows remain intact. See MAP_EDITOR/Utility/House-INI-Codec-Source-Comparison-6U-B-F.21.md.
+
+
+Run 13 reconciliation (2026-12-25): parsed all per-path inventory rows (1,331 unique paths; 0 duplicates). Counts: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No original-source status changed in 6U-B-F.22; Rust codec failure/context analysis is not evidence to promote an upstream C# file.
