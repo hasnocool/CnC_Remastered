@@ -3213,7 +3213,6 @@ pub enum AircraftAiStep {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AircraftAiTickOutcome {
-    InvalidInactiveAtStart,
     BaseAiDestroyedAircraft,
     LandingTakeoffHandled,
     EdgeOfWorldHandled,
@@ -3234,12 +3233,7 @@ pub struct AircraftAiTickPlan {
 /// performed by the delegated base-class AI.
 pub fn aircraft_ai_tick_plan(input: AircraftAiTickInput) -> AircraftAiTickPlan {
     let mut steps = Vec::with_capacity(12);
-    if !input.active_at_start {
-        return AircraftAiTickPlan {
-            steps,
-            outcome: AircraftAiTickOutcome::InvalidInactiveAtStart,
-        };
-    }
+    debug_assert!(input.active_at_start);
 
     if !input.landing_before_base_ai && !input.taking_off_before_base_ai {
         steps.push(AircraftAiStep::CommenceBeforeBaseAi);
@@ -3380,14 +3374,14 @@ mod tests {
         ]);
     }
 
+    #[cfg(debug_assertions)]
     #[test]
-    fn ai_tick_rejects_inactive_start_without_scheduling_callbacks() {
-        let plan = aircraft_ai_tick_plan(AircraftAiTickInput {
+    #[should_panic]
+    fn ai_tick_debug_asserts_active_start_like_the_source_assert() {
+        let _ = aircraft_ai_tick_plan(AircraftAiTickInput {
             active_at_start: false,
             ..ai_tick_input()
         });
-        assert_eq!(plan.outcome, AircraftAiTickOutcome::InvalidInactiveAtStart);
-        assert!(plan.steps.is_empty());
     }
 
     fn candidate(kind: EvacueeKind, civilian: bool, technician: bool) -> CivEvacCandidate {

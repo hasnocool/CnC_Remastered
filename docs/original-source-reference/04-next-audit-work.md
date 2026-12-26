@@ -745,3 +745,6 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Promoted only the RA AIRCRAFT source inventory row from Inventory only to Partially reviewed based on the selected full method-body inspections. TD remains Partially reviewed based on its existing function index only. No Complete/Rust-mapped/Tested promotion.
 - Execution limitation: container has Git 2.47.3 but no cargo, rustc or rustfmt; GitHub DNS from the container failed. The Rust code and tests were committed through GitHub Git objects, but no compile, test, fmt or Clippy command ran. The code must be treated as uncompiled until verified on a Rust 1.95+ environment.
 - Next: audit RA AIRCRAFT::AI delegated method bodies and connect the ordered plan to a real deterministic aircraft scheduler; then port Receive_Message radio state and Read_INI spawn/cleanup semantics. Independently begin the TD AIRCRAFT body audit; do not infer TD from RA.
+
+
+- Run 14 review correction: the upstream `AI` method uses an assertion for active-at-entry, not a release-mode early return. The Rust planner now uses `debug_assert!` and continues with the source operation plan in release builds; its debug-only test expects the assertion. The earlier inactive-start early-return representation was removed. This correction is not compiled or executed in this environment.
