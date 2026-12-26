@@ -748,3 +748,21 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 
 
 - Run 14 review correction: the upstream `AI` method uses an assertion for active-at-entry, not a release-mode early return. The Rust planner now uses ordered `debug_assert!` checks for registry identity and active-at-entry, then continues with the source operation plan in release builds; debug-only tests expect each assertion. The earlier inactive-start early-return representation was removed. This correction is not compiled or executed in this environment.
+
+
+## Run 15 — Red Alert AircraftClass delegated AI operations (2026-12-26)
+
+- Refreshed current main commit search: latest commit was `452cc19ffde42ddff50189bc0229fbb174464715`, a follow-up correcting the Rust AI planner's registry-identity assertion. Preserved that concurrent commit by basing the new tree on the previously verified `fdd56886` tree, reapplying the exact latest versions of its three changed paths, and creating the new commit with `452cc19` as parent. Expected-SHA update uses `452cc19`, force=false.
+- Re-fetched pinned upstream RA `AIRCRAFT.CPP` blob `729ecd1a983006da02df42aba7d060d4c4fb032c` (4,451 lines), `AIRCRAFT.H` blob `719419c8d7ce1eb1b00482569df03b2016f60e63` (252 lines), and TD `AIRCRAFT.CPP` blob `739c06d9bd774e60c67b327d95413c418ffb12c4` to keep variant behavior isolated. Pinned upstream commit: `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`.
+- Read complete RA bodies for Rotation_AI, Movement_AI, Edge_Of_World_AI, Look, In_Which_Layer, Assign_Destination, Overlap_List and Per_Cell_Process; cross-checked AI order and class declarations.
+- Source findings: ground/air Movement_AI use different Mark sequences; fixed-wing Rotation_AI copies primary facing before secondary rotation; retreat-only out-of-radar handling detaches/deletes cargo, sets civilian evacuation/team departure flags, stuns and deletes the aircraft; in-radar sets IsLocked; Look's ground override is still gated by AI's nonzero declared SightRange; destination equality with NavCom returns before base delegation; PARTIAL builds add a shape-dimension spill branch to Overlap_List.
+- Compared Rust helpers: static overlap lists and top-layer predicate have partial counterparts; live physics, marks, sight, radar/ownership, attached-object deletion, FootClass delegation and PARTIAL spill are not integrated. No Rust code or tests changed/executed.
+- Extended RA AIRCRAFT.CPP guide, inventory row description (status remains Partially reviewed), Rust cross-reference, root README and roadmap. Inventory counts remain: 1,061 Inventory only; 103 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 legacy Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete (1,331 total).
+- Next: trace Landing_Takeoff_AI and Process_Landing/Process_Take_Off, then Rotation_Adjust/Physics/Mark/FootClass callbacks. Keep self-delete terminal and never dereference after deletion.
+
+## Persistent gates
+
+- Recompute all status counts from the 1,331 unique source-path rows; status-key definitions are not source paths.
+- Do not promote RA AIRCRAFT.CPP beyond Partially reviewed until all method bodies, header members, dependencies/callers/callees and build-conditional branches are inspected.
+- Rust-mapped requires concrete live integration; Tested requires executed evidence; Complete requires full source-to-Rust parity.
+- Commit with a base-tree update and expected-SHA ref lease, force=false. Verify ref/commit, full recursive tree and every changed blob. On lease conflict, refresh/reconcile; never force-push.

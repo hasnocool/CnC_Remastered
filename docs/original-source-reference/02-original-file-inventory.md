@@ -336,7 +336,7 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/ABSTRACT.H` — Inventory only
 - `REDALERT/ADATA.CPP` — Inventory only
 - `REDALERT/ADPCM.CPP` — Inventory only
-- `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
+- `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Rotation_AI`, `Movement_AI`, `Edge_Of_World_AI`, `Look`, `In_Which_Layer`, `Assign_Destination`, `Overlap_List`, `Per_Cell_Process`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
 - `REDALERT/AIRCRAFT.H` — Inventory only
 - `REDALERT/ANIM.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `REDALERT/ANIM.H` — Inventory only
@@ -1390,3 +1390,6 @@ Run 13 reconciliation (2026-12-25): parsed all per-path inventory rows (1,331 un
 
 
 Run 14 reconciliation (2026-12-25): 1,331 unique inventory paths match the 1,331 pinned upstream blobs with no missing, extra or duplicate paths. Current row counts: Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. `REDALERT/AIRCRAFT.CPP` moved from Inventory only to Partially reviewed after selected complete method-body inspection; no Rust-mapped/Tested/Complete promotion.
+
+
+Run 15 (2026-12-26): extended the RA AIRCRAFT.CPP partial body audit with Rotation_AI, Movement_AI, Edge_Of_World_AI, Look, In_Which_Layer, Assign_Destination, Overlap_List and Per_Cell_Process. Source status remains Partially reviewed; no Rust-mapped/Tested/Complete promotion. Inventory path set remains 1,331.

@@ -441,3 +441,11 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 | Original file | Original responsibility | Current Rust location / status |
 |---|---|---|
 | `REDALERT/AIRCRAFT.CPP::AircraftClass::AI` | Source-ordered per-tick orchestration around base FootClass AI, mission commencement, rotation/movement, marking, sighting, landing/takeoff transitions, redraw and edge-of-world handling. | `rts-core::red_alert_aircraft_helpers::aircraft_ai_tick_plan` models operation order and early-return gates. It is a pure plan, not a live AircraftClass scheduler or implementation of delegated engine callbacks. See [REDALERT/AIRCRAFT.CPP audit](REDALERT/AIRCRAFT.CPP.md). |
+
+
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Rotation_AI` | Primary/secondary facing rotation, fixed-wing facing copy and redraw marks. | Facing primitives exist; live aircraft rotation/mark callback integration is not mapped. See [RA aircraft audit](REDALERT/AIRCRAFT.CPP.md#delegated-ai-tick-operations--run-15-2026-12-26). |
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Movement_AI` | NavCom/mission repair, speed gate, ground versus airborne Mark/Physics order. | Existing tick plan does not execute Physics or the distinct Mark lifecycle; host callback adapter remains required. |
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Edge_Of_World_AI` | Retreat-only out-of-radar cargo detach, evacuation/team flags, stun and self-delete; in-radar lock. | No live radar/ownership/detach/delete mapping. Self-deletion must be a terminal tick outcome. |
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Look` / `In_Which_Layer` | Ground sight-range override and fixed-wing top-layer rule. | `uses_top_layer` covers the layer predicate; sight service and AI gate remain unintegrated. |
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Assign_Destination` | NavCom equality early return, takeoff transition and base destination delegation. | `destination_assignment_plan` models part of the decision; actual FootClass mutation remains external. |
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::Overlap_List` | Standard/Badger lists, grounded fallback and conditional PARTIAL shape spill. | `overlap_offsets` covers static lists/fallback; PARTIAL shape-dimension branch remains unmapped. |

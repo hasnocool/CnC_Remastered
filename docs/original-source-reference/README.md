@@ -128,3 +128,8 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 The latest House codec follow-up documents non-transactional section parse/write failure behavior and the missing explicit TD/RA operation context: [6U-B-F.22](MAP_EDITOR/Utility/House-Codec-Failure-Semantics-6U-B-F.22.md).
 
 - [REDALERT/AIRCRAFT.CPP](REDALERT/AIRCRAFT.CPP.md) — bounded body audit of AI, radio, INI, unload and voice-response methods; partial Rust tick-order plan and outstanding engine integration.
+
+
+## Red Alert aircraft AI delegated operations — Run 15
+
+[The RA AIRCRAFT.CPP guide](REDALERT/AIRCRAFT.CPP.md#delegated-ai-tick-operations--run-15-2026-12-26) documents the Rotation_AI, Movement_AI, Edge_Of_World_AI, Look, In_Which_Layer, Assign_Destination, Overlap_List and Per_Cell_Process bodies. The source row remains Partially reviewed; live scheduler/callback integration and executable parity remain outstanding.

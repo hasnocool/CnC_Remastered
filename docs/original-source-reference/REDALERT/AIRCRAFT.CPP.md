@@ -68,3 +68,61 @@ This is deliberately a pure command plan, consistent with the existing isolated 
 - Port mission, movement, combat, rendering, save/load and damage lifecycle.
 - Audit TD AIRCRAFT.CPP independently; no TD behavior may be inferred from RA.
 - Execute Rust tests, format, Clippy and differential tests on a Rust 1.95+ toolchain. No such execution is claimed in this run.
+
+
+## Delegated AI tick operations — Run 15 (2026-12-26)
+
+Pinned source: `REDALERT/AIRCRAFT.CPP`, blob `729ecd1a983006da02df42aba7d060d4c4fb032c`, commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`. Complete method bodies at source lines 4205–4451 and AI at lines 882–958 were read. The translation unit remains **Partially reviewed** because many of its 60 method bodies, class dependencies and integration paths remain open.
+
+### `AircraftClass::Rotation_AI()`
+
+- If `PrimaryFacing.Is_Rotating()`, mark `MARK_CHANGE_REDRAW` before adjustment; call `Rotation_Adjust(Class->ROT)`; mark again only when it reports a change.
+- For fixed-wing classes, copy `PrimaryFacing` into `SecondaryFacing` before secondary adjustment.
+- If `SecondaryFacing.Is_Rotating()`, apply the same pre-mark / adjust / conditional post-mark sequence. The copy precedes this check; rotation is independent of translational Speed.
+
+### `AircraftClass::Movement_AI()`
+
+- Repair an inconsistent command state first: legal `NavCom` plus `MISSION_GUARD` and no queued mission assigns `MISSION_MOVE`.
+- Movement is gated by `Speed != 0`.
+- Ground path: `Mark(MARK_UP)`, `Physics(Coord, PrimaryFacing)`, then `Mark(MARK_DOWN)` unconditionally.
+- Air path: mark `MARK_CHANGE_REDRAW`, run Physics, and issue a second change-redraw mark only when Physics returns non-`RESULT_NONE`. These paths must not be collapsed into one generic redraw operation.
+
+### `AircraftClass::Edge_Of_World_AI()`
+
+- Tests `Map.In_Radar(Coord_Cell(Coord))`.
+- Outside radar with a non-retreat mission: returns false, does not delete the aircraft, and does not set `IsLocked`.
+- Outside radar while retreating: repeatedly detaches every attached object. Each object is checked by `_Counts_As_Civ_Evac`; qualifying objects set their owning House's `IsCivEvacuated`. Valid attached Teams get `IsLeaveMap=true`; each detached object is deleted.
+- Then the aircraft's own valid Team is marked `IsLeaveMap`; it is stunned, `delete this` executes, and true is returned. The caller must immediately stop using the object.
+- Inside radar, `IsLocked=true`; returns false. The commented Cargo exception and `#ifdef OLD` refund block are not active in the pinned body.
+
+### `AircraftClass::Look(bool incremental)` and layer selection
+
+- Look asserts active and not in limbo. It starts with `Techno_Type_Class()->SightRange`; Height==0 overrides to one cell. A nonzero range calls `Map.Sight_From(Coord_Cell(Coord), sight_range, House, incremental)`.
+- `In_Which_Layer` returns `LAYER_TOP` only for fixed-wing aircraft with Height>0; otherwise delegates to `FootClass::In_Which_Layer()`.
+- AI calls Look only for a human House, nonzero class SightRange and zero SightTimer, then sets the timer to `TICKS_PER_SECOND`. The ground override does not bypass the AI's declared-SightRange gate.
+
+### `AircraftClass::Assign_Destination(TARGET dest)`
+
+- Asserts active; exact equality with NavCom returns before any base call.
+- A legal destination on fixed-wing aircraft triggers `Process_Take_Off()` and `Status=0` when landing or when an existing NavCom is legal.
+- It then delegates to `FootClass::Assign_Destination(dest)`. Preserve this order and the equality early return.
+
+### `AircraftClass::Overlap_List(bool redraw)` and per-cell callback
+
+- Static standard and Badger offset lists terminate with `REFRESH_EOL`; Badger has the wider 26-offset footprint, standard has 16 entries including terminator.
+- If redraw is requested or Height is nonzero, the source normally returns the aircraft-specific list. Under `PARTIAL`, unselected fixed-wing aircraft with dimension data use shape-derived spill rectangles, expanded by five pixels and unioned with the height-shifted rectangle.
+- Grounded non-redraw queries delegate to `Class->Overlap_List()`.
+- `Per_Cell_Process(PCPType why)` pairs `BStart(BENCH_PCP)`, `FootClass::Per_Cell_Process(why)`, and `BEnd(BENCH_PCP)`.
+
+### Rust comparison and gaps
+
+The current `rts-core/src/red_alert_aircraft_helpers.rs` has isolated counterparts for overlap offsets, sort-Y wrapping, pose direction, top-layer selection and other aircraft calculations. `overlap_offsets` represents normal static lists and grounded fallback, but not the source's `PARTIAL` shape-dimension spill branch. `aircraft_ai_tick_plan` remains a pure ordered plan: it does not connect rotation, movement Physics, Mark lifecycle, sight service, radar deletion, attached-object ownership, team evacuation flags or FootClass callbacks to a live scheduler.
+
+No Rust code changed. No Rust test, formatter, Clippy, C++ build or runtime scenario was executed. These methods are source-body reviewed only; `REDALERT/AIRCRAFT.CPP` remains Partially reviewed and is not Rust-mapped, Tested or Complete.
+
+### Next bounded source work
+
+1. Trace `Landing_Takeoff_AI` and complete Process_Landing / Process_Take_Off call chains, including Height/Speed/facing mutations.
+2. Trace `Rotation_Adjust`, `Physics`, `Mark` and FootClass callbacks to owning implementations and headers.
+3. Port callback effects behind an explicit deterministic aircraft-tick host interface; represent self-deletion as a terminal outcome, never as a stale object reference.
+4. Add source-derived tests for ground/air Mark paths, fixed-wing facing copy, retreat detach/delete order and non-retreat edge behavior. Do not claim execution until run in a Rust-enabled environment.
