@@ -55,7 +55,7 @@ Fixed-wing aircraft assign NavCom as target and delegate to Hunt. Rotorcraft use
 
 ## Rust mapping added in this tranche
 
-`aircraft_ai_tick_plan` and its input/step/outcome types model the exact ordering and early-return gates of `AircraftClass::AI`. Five deterministic tests are authored for complete ordering, base-AI destruction, landing/takeoff early return, conditional Commence/Mark/Look behavior and the source-equivalent debug assertion for an inactive start.
+`aircraft_ai_tick_plan` and its input/step/outcome types model the exact ordering and early-return gates of `AircraftClass::AI`. Six deterministic tests are authored for complete ordering, base-AI destruction, landing/takeoff early return, conditional Commence/Mark/Look behavior and the source-equivalent debug assertions for registry identity and an inactive start.
 
 This is deliberately a pure command plan, consistent with the existing isolated aircraft helper architecture. It does not call FootClass, Map, renderer, sight, mission or object scheduler services. Therefore it is not a complete or live AircraftClass::AI port and does not qualify the translation unit as Rust-mapped.
 

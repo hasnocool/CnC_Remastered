@@ -3180,6 +3180,7 @@ pub const fn spied_by_flags(
 /// this function preserves their source order and all early-return gates.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AircraftAiTickInput {
+    pub registered_id_matches: bool,
     pub active_at_start: bool,
     pub landing_before_base_ai: bool,
     pub taking_off_before_base_ai: bool,
@@ -3233,6 +3234,7 @@ pub struct AircraftAiTickPlan {
 /// performed by the delegated base-class AI.
 pub fn aircraft_ai_tick_plan(input: AircraftAiTickInput) -> AircraftAiTickPlan {
     let mut steps = Vec::with_capacity(12);
+    debug_assert!(input.registered_id_matches);
     debug_assert!(input.active_at_start);
 
     if !input.landing_before_base_ai && !input.taking_off_before_base_ai {
@@ -3292,6 +3294,7 @@ mod tests {
     
     fn ai_tick_input() -> AircraftAiTickInput {
         AircraftAiTickInput {
+            registered_id_matches: true,
             active_at_start: true,
             landing_before_base_ai: false,
             taking_off_before_base_ai: false,
@@ -3372,6 +3375,17 @@ mod tests {
             AircraftAiStep::LandingTakeoffAi,
             AircraftAiStep::EdgeOfWorldAi,
         ]);
+    }
+
+
+    #[cfg(debug_assertions)]
+    #[test]
+    #[should_panic]
+    fn ai_tick_debug_asserts_registry_identity_like_the_source_assert() {
+        let _ = aircraft_ai_tick_plan(AircraftAiTickInput {
+            registered_id_matches: false,
+            ..ai_tick_input()
+        });
     }
 
     #[cfg(debug_assertions)]
