@@ -3174,9 +3174,222 @@ pub const fn spied_by_flags(
     }
 }
 
+
+/// Ordered side-effect plan for the pinned REDALERT/AIRCRAFT.CPP
+/// AircraftClass::AI routine. Engine callbacks remain explicit host operations;
+/// this function preserves their source order and all early-return gates.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AircraftAiTickInput {
+    pub active_at_start: bool,
+    pub landing_before_base_ai: bool,
+    pub taking_off_before_base_ai: bool,
+    pub active_after_base_ai: bool,
+    pub landing_after_base_ai: bool,
+    pub taking_off_after_base_ai: bool,
+    pub is_ground_layer: bool,
+    pub house_is_human: bool,
+    pub sight_range_nonzero: bool,
+    pub sight_timer_expired: bool,
+    pub landing_takeoff_handled: bool,
+    pub cell_in_view: bool,
+    pub edge_of_world_handled: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AircraftAiStep {
+    CommenceBeforeBaseAi,
+    BaseAi,
+    CommenceAfterBaseAi,
+    RotationAi,
+    MovementAi,
+    Mark,
+    Look,
+    ResetSightTimer,
+    LandingTakeoffAi,
+    FlagMapRedraw,
+    SetDisplayRedraw,
+    EdgeOfWorldAi,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AircraftAiTickOutcome {
+    InvalidInactiveAtStart,
+    BaseAiDestroyedAircraft,
+    LandingTakeoffHandled,
+    EdgeOfWorldHandled,
+    Completed,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AircraftAiTickPlan {
+    pub steps: Vec<AircraftAiStep>,
+    pub outcome: AircraftAiTickOutcome,
+}
+
+/// Mirrors the control-flow order in REDALERT/AIRCRAFT.CPP:
+/// pre-Commence, FootClass::AI and active check, post-Commence, rotation,
+/// movement, airborne marking, human-house sighting/timer reset,
+/// landing/takeoff early return, visible-cell redraw, and edge-of-world
+/// early return. The before/after fields intentionally model state mutations
+/// performed by the delegated base-class AI.
+pub fn aircraft_ai_tick_plan(input: AircraftAiTickInput) -> AircraftAiTickPlan {
+    let mut steps = Vec::with_capacity(12);
+    if !input.active_at_start {
+        return AircraftAiTickPlan {
+            steps,
+            outcome: AircraftAiTickOutcome::InvalidInactiveAtStart,
+        };
+    }
+
+    if !input.landing_before_base_ai && !input.taking_off_before_base_ai {
+        steps.push(AircraftAiStep::CommenceBeforeBaseAi);
+    }
+
+    steps.push(AircraftAiStep::BaseAi);
+    if !input.active_after_base_ai {
+        return AircraftAiTickPlan {
+            steps,
+            outcome: AircraftAiTickOutcome::BaseAiDestroyedAircraft,
+        };
+    }
+
+    if !input.landing_after_base_ai && !input.taking_off_after_base_ai {
+        steps.push(AircraftAiStep::CommenceAfterBaseAi);
+    }
+
+    steps.push(AircraftAiStep::RotationAi);
+    steps.push(AircraftAiStep::MovementAi);
+    if !input.is_ground_layer {
+        steps.push(AircraftAiStep::Mark);
+    }
+
+    if input.house_is_human && input.sight_range_nonzero && input.sight_timer_expired {
+        steps.push(AircraftAiStep::Look);
+        steps.push(AircraftAiStep::ResetSightTimer);
+    }
+
+    steps.push(AircraftAiStep::LandingTakeoffAi);
+    if input.landing_takeoff_handled {
+        return AircraftAiTickPlan {
+            steps,
+            outcome: AircraftAiTickOutcome::LandingTakeoffHandled,
+        };
+    }
+
+    if input.cell_in_view {
+        steps.push(AircraftAiStep::FlagMapRedraw);
+        steps.push(AircraftAiStep::SetDisplayRedraw);
+    }
+
+    steps.push(AircraftAiStep::EdgeOfWorldAi);
+    AircraftAiTickPlan {
+        steps,
+        outcome: if input.edge_of_world_handled {
+            AircraftAiTickOutcome::EdgeOfWorldHandled
+        } else {
+            AircraftAiTickOutcome::Completed
+        },
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    
+    fn ai_tick_input() -> AircraftAiTickInput {
+        AircraftAiTickInput {
+            active_at_start: true,
+            landing_before_base_ai: false,
+            taking_off_before_base_ai: false,
+            active_after_base_ai: true,
+            landing_after_base_ai: false,
+            taking_off_after_base_ai: false,
+            is_ground_layer: false,
+            house_is_human: true,
+            sight_range_nonzero: true,
+            sight_timer_expired: true,
+            landing_takeoff_handled: false,
+            cell_in_view: true,
+            edge_of_world_handled: false,
+        }
+    }
+
+    #[test]
+    fn ai_tick_preserves_source_order_and_conditional_operations() {
+        let plan = aircraft_ai_tick_plan(ai_tick_input());
+        assert_eq!(plan.outcome, AircraftAiTickOutcome::Completed);
+        assert_eq!(plan.steps, vec![
+            AircraftAiStep::CommenceBeforeBaseAi,
+            AircraftAiStep::BaseAi,
+            AircraftAiStep::CommenceAfterBaseAi,
+            AircraftAiStep::RotationAi,
+            AircraftAiStep::MovementAi,
+            AircraftAiStep::Mark,
+            AircraftAiStep::Look,
+            AircraftAiStep::ResetSightTimer,
+            AircraftAiStep::LandingTakeoffAi,
+            AircraftAiStep::FlagMapRedraw,
+            AircraftAiStep::SetDisplayRedraw,
+            AircraftAiStep::EdgeOfWorldAi,
+        ]);
+    }
+
+    #[test]
+    fn ai_tick_stops_immediately_when_base_ai_destroys_aircraft() {
+        let plan = aircraft_ai_tick_plan(AircraftAiTickInput {
+            active_after_base_ai: false,
+            ..ai_tick_input()
+        });
+        assert_eq!(plan.outcome, AircraftAiTickOutcome::BaseAiDestroyedAircraft);
+        assert_eq!(plan.steps, vec![
+            AircraftAiStep::CommenceBeforeBaseAi,
+            AircraftAiStep::BaseAi,
+        ]);
+    }
+
+    #[test]
+    fn ai_tick_landing_transition_early_return_precedes_map_redraw() {
+        let plan = aircraft_ai_tick_plan(AircraftAiTickInput {
+            landing_takeoff_handled: true,
+            ..ai_tick_input()
+        });
+        assert_eq!(plan.outcome, AircraftAiTickOutcome::LandingTakeoffHandled);
+        assert_eq!(plan.steps.last(), Some(&AircraftAiStep::LandingTakeoffAi));
+        assert!(!plan.steps.contains(&AircraftAiStep::FlagMapRedraw));
+        assert!(!plan.steps.contains(&AircraftAiStep::EdgeOfWorldAi));
+    }
+
+    #[test]
+    fn ai_tick_suppresses_commence_mark_and_sighting_under_source_conditions() {
+        let plan = aircraft_ai_tick_plan(AircraftAiTickInput {
+            landing_before_base_ai: true,
+            taking_off_after_base_ai: true,
+            is_ground_layer: true,
+            house_is_human: false,
+            cell_in_view: false,
+            edge_of_world_handled: true,
+            ..ai_tick_input()
+        });
+        assert_eq!(plan.outcome, AircraftAiTickOutcome::EdgeOfWorldHandled);
+        assert_eq!(plan.steps, vec![
+            AircraftAiStep::BaseAi,
+            AircraftAiStep::RotationAi,
+            AircraftAiStep::MovementAi,
+            AircraftAiStep::LandingTakeoffAi,
+            AircraftAiStep::EdgeOfWorldAi,
+        ]);
+    }
+
+    #[test]
+    fn ai_tick_rejects_inactive_start_without_scheduling_callbacks() {
+        let plan = aircraft_ai_tick_plan(AircraftAiTickInput {
+            active_at_start: false,
+            ..ai_tick_input()
+        });
+        assert_eq!(plan.outcome, AircraftAiTickOutcome::InvalidInactiveAtStart);
+        assert!(plan.steps.is_empty());
+    }
+
     fn candidate(kind: EvacueeKind, civilian: bool, technician: bool) -> CivEvacCandidate {
         CivEvacCandidate { is_infantry: true, kind, is_civilian: civilian, is_technician: technician }
     }

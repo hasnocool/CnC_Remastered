@@ -434,3 +434,10 @@ House codec follow-up: Boolean parsing now trims only the true/false converter p
 ## House codec failure and context boundary — 6U-B-F.22
 
 The Rust House codec is a concrete typed implementation but its map-level section integration remains non-transactional: parse extracts before conversion (failed sections remain extracted and earlier mutations persist); write inserts the section before fallible conversion (empty/partial output can remain). The four codec/MapDocument entry points currently omit the upstream operation/variant context. Preserve TD parse/write `FractionalPercentages=false` and RA parse/write `true` in a typed boundary. See [House codec failure semantics — 6U-B-F.22](MAP_EDITOR/Utility/House-Codec-Failure-Semantics-6U-B-F.22.md). These are source/code-inspection findings; tests are not executed.
+
+
+## Red Alert aircraft tick orchestration (partial)
+
+| Original file | Original responsibility | Current Rust location / status |
+|---|---|---|
+| `REDALERT/AIRCRAFT.CPP::AircraftClass::AI` | Source-ordered per-tick orchestration around base FootClass AI, mission commencement, rotation/movement, marking, sighting, landing/takeoff transitions, redraw and edge-of-world handling. | `rts-core::red_alert_aircraft_helpers::aircraft_ai_tick_plan` models operation order and early-return gates. It is a pure plan, not a live AircraftClass scheduler or implementation of delegated engine callbacks. See [REDALERT/AIRCRAFT.CPP audit](REDALERT/AIRCRAFT.CPP.md). |

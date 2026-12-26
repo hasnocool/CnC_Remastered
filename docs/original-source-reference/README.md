@@ -126,3 +126,5 @@ The [MapContext and house allies audit](MAP_EDITOR/Utility/MapContext-and-House-
 
 
 The latest House codec follow-up documents non-transactional section parse/write failure behavior and the missing explicit TD/RA operation context: [6U-B-F.22](MAP_EDITOR/Utility/House-Codec-Failure-Semantics-6U-B-F.22.md).
+
+- [REDALERT/AIRCRAFT.CPP](REDALERT/AIRCRAFT.CPP.md) — bounded body audit of AI, radio, INI, unload and voice-response methods; partial Rust tick-order plan and outstanding engine integration.

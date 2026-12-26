@@ -730,3 +730,18 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - No original-source inventory status changed. Existing row-derived counts remain 1,062 Inventory only; 102 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 legacy Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete (1,331 total).
 - No Cargo/rustc/rustfmt/Clippy/.NET differential or retail round-trip execution is claimed.
 - Next: implement typed variant/operation context at the House codec boundary; add failure-order and map-level section state tests; then integrate into a TD/RA scenario coordinator. Keep the 1,331 source-path inventory unchanged until an original source file's own status evidence advances.
+
+
+## Run 14 — Red Alert AircraftClass::AI orchestration slice (2026-12-25)
+
+- Refreshed target main at `fdd56886f7d630f8c137e105295a28604502347f`, parent `3339c34cebbba00f9a1e82c8a4ca937daeaedbec`, tree `78727baa190800ed3c0f3d1a61d83f7de2e75c31`; recursive target tree 609 entries / 560 blobs, complete.
+- Verified pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`, tree `04a18029c7f15ec50860ec4a01848904500d7f3c); recursive upstream tree 1,375 entries / 1,331 blobs, complete.
+- Reconciled all 1,331 upstream blob paths against `02-original-file-inventory.md`: 1,331 unique rows, no duplicates, missing paths or extra paths. Status counts after the justified review transition: Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0.
+- Parsed `docs/CPP_PORT_INVENTORY.md`: 494 C++ translation-unit rows; 281 Complete, 2 Partial, 211 Not started. The 281 figure is the repository's declared C++ inventory status, not independently revalidated implementation parity in this run. REDALERT/AIRCRAFT.CPP remains Partial; TIBERIANDAWN/AIRCRAFT.CPP remains Not started in that ledger.
+- Verified upstream AIRCRAFT blobs: RA `729ecd1a983006da02df42aba7d060d4c4fb032c`; TD `739c06d9bd774e60c67b327d95413c418ffb12c4`.
+- Inspected complete RA method bodies for `AircraftClass::AI`, `Receive_Message`, `Read_INI`, `Mission_Unload`, `Response_Select`, `Response_Attack`, and `Response_Move`. AI source order and early returns are documented in the per-file guide. TD source was retrieved but its behavior was not inferred from RA.
+- Added `aircraft_ai_tick_plan` to `rts-core/src/red_alert_aircraft_helpers.rs`, modelling both Commence gates, FootClass AI destruction check, rotation/movement, airborne Mark, human-house Look/timer reset, landing/takeoff early return, in-view redraw and edge-of-world handling. Added five deterministic unit tests.
+- This is a pure ordered operation plan, not live engine integration; it does not implement FootClass, Map, renderer, sight, mission or object scheduler callbacks. No source row is Rust-mapped or Tested.
+- Promoted only the RA AIRCRAFT source inventory row from Inventory only to Partially reviewed based on the selected full method-body inspections. TD remains Partially reviewed based on its existing function index only. No Complete/Rust-mapped/Tested promotion.
+- Execution limitation: container has Git 2.47.3 but no cargo, rustc or rustfmt; GitHub DNS from the container failed. The Rust code and tests were committed through GitHub Git objects, but no compile, test, fmt or Clippy command ran. The code must be treated as uncompiled until verified on a Rust 1.95+ environment.
+- Next: audit RA AIRCRAFT::AI delegated method bodies and connect the ordered plan to a real deterministic aircraft scheduler; then port Receive_Message radio state and Read_INI spawn/cleanup semantics. Independently begin the TD AIRCRAFT body audit; do not infer TD from RA.
