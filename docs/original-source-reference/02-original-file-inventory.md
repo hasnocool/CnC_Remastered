@@ -36,7 +36,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 > Recomputed from all 1,331 inventory rows. Documentation review, concrete Rust mapping and executed testing are separate states.
 
-Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
+Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
@@ -1387,3 +1387,6 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 
 
 Run 13 reconciliation (2026-12-25): parsed all per-path inventory rows (1,331 unique paths; 0 duplicates). Counts: Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No original-source status changed in 6U-B-F.22; Rust codec failure/context analysis is not evidence to promote an upstream C# file.
+
+
+Run 14 reconciliation (2026-12-25): 1,331 unique inventory paths match the 1,331 pinned upstream blobs with no missing, extra or duplicate paths. Current row counts: Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. `REDALERT/AIRCRAFT.CPP` moved from Inventory only to Partially reviewed after selected complete method-body inspection; no Rust-mapped/Tested/Complete promotion.

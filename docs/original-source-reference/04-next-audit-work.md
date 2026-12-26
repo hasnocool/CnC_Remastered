@@ -735,7 +735,7 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 ## Run 14 — Red Alert AircraftClass::AI orchestration slice (2026-12-25)
 
 - Refreshed target main at `fdd56886f7d630f8c137e105295a28604502347f`, parent `3339c34cebbba00f9a1e82c8a4ca937daeaedbec`, tree `78727baa190800ed3c0f3d1a61d83f7de2e75c31`; recursive target tree 609 entries / 560 blobs, complete.
-- Verified pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`, tree `04a18029c7f15ec50860ec4a01848904500d7f3c); recursive upstream tree 1,375 entries / 1,331 blobs, complete.
+- Verified pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`, tree `04a18029c7f15ec50860ec4a01848904500d7f3c`; recursive upstream tree 1,375 entries / 1,331 blobs, complete.
 - Reconciled all 1,331 upstream blob paths against `02-original-file-inventory.md`: 1,331 unique rows, no duplicates, missing paths or extra paths. Status counts after the justified review transition: Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0.
 - Parsed `docs/CPP_PORT_INVENTORY.md`: 494 C++ translation-unit rows; 281 Complete, 2 Partial, 211 Not started. The 281 figure is the repository's declared C++ inventory status, not independently revalidated implementation parity in this run. REDALERT/AIRCRAFT.CPP remains Partial; TIBERIANDAWN/AIRCRAFT.CPP remains Not started in that ledger.
 - Verified upstream AIRCRAFT blobs: RA `729ecd1a983006da02df42aba7d060d4c4fb032c`; TD `739c06d9bd774e60c67b327d95413c418ffb12c4`.
