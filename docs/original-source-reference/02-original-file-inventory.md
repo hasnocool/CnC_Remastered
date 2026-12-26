@@ -336,7 +336,7 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/ABSTRACT.H` — Inventory only
 - `REDALERT/ADATA.CPP` — Inventory only
 - `REDALERT/ADPCM.CPP` — Inventory only
-- `REDALERT/AIRCRAFT.CPP` — Inventory only
+- `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
 - `REDALERT/AIRCRAFT.H` — Inventory only
 - `REDALERT/ANIM.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `REDALERT/ANIM.H` — Inventory only
