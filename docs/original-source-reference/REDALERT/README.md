@@ -12,3 +12,8 @@ Red Alert's original game implementation lives under `REDALERT/`. It shares a la
 - [MIXFILE.CPP](MIXFILE.CPP.md) and [MIXFILE.H](MIXFILE.H.md): archive access.
 
 The complete original path inventory is in [02-original-file-inventory.md](../02-original-file-inventory.md). Differences from Tiberian Dawn are recorded explicitly; similar filenames are not proof of identical behavior.
+
+
+## Aircraft state machine
+
+- [AIRCRAFT.CPP](AIRCRAFT.CPP.md#landingtakeoff-state-machine--run-16-2026-12-27): Run 16 source-body audit of fixed-wing/rotorcraft takeoff and landing stages, altitude/layer transitions, forced touchdown destruction, blocked landing correction and radio/map side effects. Rust plans exist but are not live engine integration.

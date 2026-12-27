@@ -336,7 +336,7 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/ABSTRACT.H` — Inventory only
 - `REDALERT/ADATA.CPP` — Inventory only
 - `REDALERT/ADPCM.CPP` — Inventory only
-- `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Rotation_AI`, `Movement_AI`, `Edge_Of_World_AI`, `Look`, `In_Which_Layer`, `Assign_Destination`, `Overlap_List`, `Per_Cell_Process`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
+- `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Rotation_AI`, `Movement_AI`, `Edge_Of_World_AI`, `Look`, `In_Which_Layer`, `Assign_Destination`, `Overlap_List`, `Per_Cell_Process`, `Process_Take_Off`, `Process_Landing`, `Landing_Takeoff_AI`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
 - `REDALERT/AIRCRAFT.H` — Inventory only
 - `REDALERT/ANIM.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `REDALERT/ANIM.H` — Inventory only
@@ -1393,3 +1393,6 @@ Run 14 reconciliation (2026-12-25): 1,331 unique inventory paths match the 1,331
 
 
 Run 15 (2026-12-26): extended the RA AIRCRAFT.CPP partial body audit with Rotation_AI, Movement_AI, Edge_Of_World_AI, Look, In_Which_Layer, Assign_Destination, Overlap_List and Per_Cell_Process. Source status remains Partially reviewed; no Rust-mapped/Tested/Complete promotion. Inventory path set remains 1,331.
+
+
+Run 16 reconciliation (2026-12-27): rechecked the 1,331-path inventory ledger and added exact RA AIRCRAFT.CPP method coverage for Process_Take_Off (line 2932), Process_Landing (line 2997), Landing_Takeoff_AI (line 4073), and the In_Which_Layer dependency (line 4398). The RA AIRCRAFT.CPP row remains Partially reviewed; no Rust-mapped/Tested/Complete promotion. Counts remain Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331 total). Existing Rust plans/tests were inspected but not executed.

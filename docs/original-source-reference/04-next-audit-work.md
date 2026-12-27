@@ -766,3 +766,15 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Do not promote RA AIRCRAFT.CPP beyond Partially reviewed until all method bodies, header members, dependencies/callers/callees and build-conditional branches are inspected.
 - Rust-mapped requires concrete live integration; Tested requires executed evidence; Complete requires full source-to-Rust parity.
 - Commit with a base-tree update and expected-SHA ref lease, force=false. Verify ref/commit, full recursive tree and every changed blob. On lease conflict, refresh/reconcile; never force-push.
+
+
+## Run 16 — Red Alert landing/takeoff transition audit (2026-12-27)
+
+- Refreshed current main via GitHub commit search: `5473f1c63e89893c8446c7938bc817e3dba70b0d`; its parent chain includes the Run 15 aircraft audit and concurrent follow-up fixes. The preceding verified tree checkpoint was `3f337fce9d6db228e0b001d5f2a2638db84c4485`.
+- Reconfirmed pinned upstream commit `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`. RA AIRCRAFT.CPP blob `729ecd1a983006da02df42aba7d060d4c4fb032c` (4,451 lines), AIRCRAFT.H blob `719419c8d7ce1eb1b00482569df03b2016f60e63` (252 lines).
+- Read complete bodies of Process_Take_Off (line 2932), Process_Landing (line 2997), Landing_Takeoff_AI (line 4073), and In_Which_Layer (line 4398). Re-read Rust process_take_off (274–361), process_landing (374–429), landing_takeoff_ai (1265–1347), and the existing aircraft AI planner/tests.
+- Source findings: fixed-wing Process_Take_Off returns true at FLIGHT_LEVEL while leaving IsTakingOff set; rotorcraft uses exact height equality stages; fixed-wing landing only adjusts secondary facing beyond distance 0x0100 and uses LandingSpeed / House AirspeedBias; rotorcraft midpoint stops; Landing_Takeoff_AI gates on closed door, marks altitude changes, can destroy fixed-wing aircraft at touchdown before MARK_DOWN, performs blocked-landing corrective lift, changes map layers, and sends tether/un-tether/radio/sight effects.
+- Rust plans preserve the major state predicates and ordered effects, but do not perform engine callbacks. The layer boundary is reduced to ground/non-ground and needs validation against FootClass's full LayerType contract. All radio/map/damage/mark effects remain caller-supplied or unintegrated.
+- Extended REDALERT/AIRCRAFT.CPP.md, inventory row method list, Rust cross-reference, root and Red Alert indexes, and this roadmap. No original-source status transition; RA AIRCRAFT.CPP remains Partially reviewed. Recomputed status counts remain 1,061 Inventory only; 103 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 legacy Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete (1,331).
+- No Cargo/rustc/rustfmt/Clippy/C++/retail test execution is claimed. Existing unit tests in the Rust helper file are authored only.
+- Next: inspect FootClass::In_Which_Layer and the full Map/Mark/Physics/radio/damage call chain; determine whether the Boolean layer transition adapter is sufficient or must become a LayerType-valued transition. Then wire the plans into the live deterministic aircraft scheduler.

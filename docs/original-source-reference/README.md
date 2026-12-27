@@ -133,3 +133,8 @@ The latest House codec follow-up documents non-transactional section parse/write
 ## Red Alert aircraft AI delegated operations — Run 15
 
 [The RA AIRCRAFT.CPP guide](REDALERT/AIRCRAFT.CPP.md#delegated-ai-tick-operations--run-15-2026-12-26) documents the Rotation_AI, Movement_AI, Edge_Of_World_AI, Look, In_Which_Layer, Assign_Destination, Overlap_List and Per_Cell_Process bodies. The source row remains Partially reviewed; live scheduler/callback integration and executable parity remain outstanding.
+
+
+## Red Alert aircraft transition audit — Run 16
+
+[The aircraft guide](REDALERT/AIRCRAFT.CPP.md#landingtakeoff-state-machine--run-16-2026-12-27) now documents the complete Process_Take_Off, Process_Landing and Landing_Takeoff_AI bodies with source-line anchors, fixed-wing/rotorcraft differences, exact early returns, map/radio/render side effects and comparison with the current Rust plans. The RA AIRCRAFT.CPP inventory row remains Partially reviewed; tests are authored but not executed.
