@@ -8,7 +8,7 @@ Blob: `b02163e4640749cef92eeed26d7696a6962bb255` · 74 lines.
 - `ImpactType : unsigned char`: IMPACT_NONE, IMPACT_NORMAL, IMPACT_EDGE.
 - `FlyClass` is a public base for flying objects.
 - Normal constructor initializes private SpeedAccum=0 and SpeedAdd=MPH_IMMOBILE.
-- NoInit constructor's inline body intentionally leaves both fields untouched; containing-object load/fixup must restore them.
+- NoInit constructor's inline body intentionally leaves both fields untouched. The exact containing-object load/fixup path was not traced in this tranche; consumers must establish valid state before calling Physics.
 - Destructor is empty.
 
 ## Public API
