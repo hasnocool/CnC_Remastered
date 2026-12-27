@@ -138,3 +138,10 @@ The latest House codec follow-up documents non-transactional section parse/write
 ## Red Alert aircraft transition audit — Run 16
 
 [The aircraft guide](REDALERT/AIRCRAFT.CPP.md#landingtakeoff-state-machine--run-16-2026-12-27) now documents the complete Process_Take_Off, Process_Landing and Landing_Takeoff_AI bodies with source-line anchors, fixed-wing/rotorcraft differences, exact early returns, map/radio/render side effects and comparison with the current Rust plans. The RA AIRCRAFT.CPP inventory row remains Partially reviewed; tests are authored but not executed.
+
+
+## Red Alert movement primitive audit — Run 17
+
+- [FLY.CPP](REDALERT/FLY.CPP.md) — complete fixed-point movement and Fly_Speed body audit.
+- [FLY.H](REDALERT/FLY.H.md) — complete FlyClass/ImpactType header contract.
+- [Aircraft dependency trace](REDALERT/AIRCRAFT.CPP.md#movement-dependency-trace--run-17-2026-12-27) resolves the ground/top layer boundary and traces Mark callbacks; live Rust physics integration and tests remain outstanding.

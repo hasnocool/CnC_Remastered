@@ -493,9 +493,9 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/FIXED.H` — Inventory only
 - `REDALERT/FLASHER.CPP` — Inventory only
 - `REDALERT/FLASHER.H` — Inventory only
-- `REDALERT/FLY.CPP` — Inventory only
-- `REDALERT/FLY.H` — Inventory only
-- `REDALERT/FOOT.CPP` — Partially reviewed (function index; detailed body/header audit pending)
+- `REDALERT/FLY.CPP` — Body reviewed (complete 132-line translation unit; Physics and Fly_Speed; see REDALERT/FLY.CPP.md)
+- `REDALERT/FLY.H` — Header reviewed (complete FlyClass/ImpactType contract; see REDALERT/FLY.H.md)
+- `REDALERT/FOOT.CPP` — Partially reviewed (selected FootClass::Mark, AI and Per_Cell_Process body inspection; full audit pending)
 - `REDALERT/FOOT.H` — Inventory only
 - `REDALERT/FTIMER.H` — Inventory only
 - `REDALERT/FUNCTION.H` — Partially reviewed ([FIXIT_ANTS/build guide](REDALERT/DEFINES.H.md); include chain confirms DEFINES.H at line286; full declaration header remains open)
@@ -655,7 +655,7 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/NULLDLG.CPP` — Inventory only
 - `REDALERT/NULLMGR.CPP` — Inventory only
 - `REDALERT/NULLMGR.H` — Inventory only
-- `REDALERT/OBJECT.CPP` — Partially reviewed (function index; detailed body/header audit pending)
+- `REDALERT/OBJECT.CPP` — Partially reviewed (ObjectClass::In_Which_Layer inspected; full audit pending)
 - `REDALERT/OBJECT.H` — Inventory only
 - `REDALERT/OCIDL.H` — Inventory only
 - `REDALERT/ODATA.CPP` — Inventory only
@@ -779,7 +779,7 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/TEAM.H` — Inventory only
 - `REDALERT/TEAMTYPE.CPP` — Inventory only
 - `REDALERT/TEAMTYPE.H` — Inventory only
-- `REDALERT/TECHNO.CPP` — Partially reviewed (function index; detailed body/header audit pending)
+- `REDALERT/TECHNO.CPP` — Partially reviewed (TechnoClass::Mark inspected; full audit pending)
 - `REDALERT/TECHNO.H` — Inventory only
 - `REDALERT/TEMPLATE.CPP` — Body reviewed ([complete 239-line guide](REDALERT/TEMPLATE.CPP.md); Init, Mark, pool allocation/free and constructor flow inspected; Rust gaps separate)
 - `REDALERT/TEMPLATE.H` — Header reviewed ([complete class guide](REDALERT/TEMPLATE.H.md); inheritance, fields, constructors/destructor, pool operators, mark/query/render/file-I/O declarations and padding inspected)
@@ -1396,3 +1396,6 @@ Run 15 (2026-12-26): extended the RA AIRCRAFT.CPP partial body audit with Rotati
 
 
 Run 16 reconciliation (2026-12-27): rechecked the 1,331-path inventory ledger and added exact RA AIRCRAFT.CPP method coverage for Process_Take_Off (line 2932), Process_Landing (line 2997), Landing_Takeoff_AI (line 4073), and the In_Which_Layer dependency (line 4398). The RA AIRCRAFT.CPP row remains Partially reviewed; no Rust-mapped/Tested/Complete promotion. Counts remain Inventory only 1,061; Partially reviewed 103; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331 total). Existing Rust plans/tests were inspected but not executed.
+
+
+Run 17 reconciliation (2026-12-27): FLY.CPP advanced Inventory only → Body reviewed; FLY.H advanced Inventory only → Header reviewed. Selected FootClass::Mark/AI, TechnoClass::Mark and ObjectClass::In_Which_Layer inspected; their translation units remain Partially reviewed. Counts: Inventory only 1,059; Partially reviewed 103; Header reviewed 33; Body reviewed 90; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331 total).

@@ -453,3 +453,9 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 
 | `REDALERT/AIRCRAFT.CPP::Process_Take_Off` / `Process_Landing` | Exact fixed-wing and rotorcraft height-stage state transitions, speed/facing changes and completion returns. | `process_take_off` / `process_landing` produce pure action plans. Fixed-wing takeoff's return-true-with-`IsTakingOff`-still-set quirk is preserved. Side effects remain caller-owned. |
 | `REDALERT/AIRCRAFT.CPP::Landing_Takeoff_AI` | Door gate, old/new layer transition, per-pixel altitude steps, fixed-wing touchdown destruction, blocked rotorcraft landing correction, map remove/submit, tether/radio/sight side effects and early returns. | `landing_takeoff_ai` returns ordered effects and preserves major branch order. It uses a ground/non-ground layer boundary and caller-supplied snapshots; live Map/Radio/Mark/Damage integration and full FootClass layer contract remain open. |
+
+
+| `REDALERT/FLY.CPP::FlyClass::Physics` | Stateful subpixel accumulator, coordinate movement, no-op detection, edge rollback and ImpactType. | No stateful Rust equivalent; aircraft_movement_ai only plans call order. |
+| `REDALERT/FLY.CPP::FlyClass::Fly_Speed` | Maximum MPH × fixed(throttle,256) into SpeedAdd. | effective_flight_speed is a different AircraftClass speed adjustment. |
+| `REDALERT/FOOT.CPP::FootClass::Mark` / `TECHNO.CPP::TechnoClass::Mark` | PARTIAL normalization, Map pick-up/place-down, overlap/occupy refresh and tether redraw. | Ordering plan only; live callbacks absent. |
+| `REDALERT/OBJECT.CPP::ObjectClass::In_Which_Layer` | Ground/top threshold; aircraft fixed-wing override is top for any positive Height. | Confirms Boolean ground/non-ground is sufficient for this aircraft path. |

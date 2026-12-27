@@ -171,3 +171,32 @@ Existing source-derived unit tests cover fixed-wing/rotorcraft takeoff stages an
 - Inspect `FootClass::In_Which_Layer`, `FootClass::Physics`, `Mark`, `Map.Remove/Submit`, `Is_LZ_Clear`, radio contact and `Take_Damage` implementations before replacing the Boolean layer boundary.
 - Audit the state transition's interactions with `AI`, `Process_Fly_To`, mission dispatch and save/load flags.
 - Integrate an explicit deterministic host interface with terminal destruction outcomes; preserve source order and do not access an aircraft after forced damage destroys it.
+
+
+## Movement dependency trace — Run 17 (2026-12-27)
+
+Pinned dependency blobs: FOOT.CPP `3e813c68d3265ae92ca36d024f19bd4e099835c9`; TECHNO.CPP `a29078577ac77218d2cff4e2dcd549455ac27f48`; OBJECT.CPP `2e3a38df26b561f0d500e08f28e70a658985cff2`; FLY.CPP `584c781abe818acee79f4d5ded5f1620aaa5d176`; FOOT.H `244833b8fb58458327826a7b28edf64f0e1c6e86`; FLY.H `b02163e4640749cef92eeed26d7696a6962bb255`.
+
+### Layer contract resolved
+
+AircraftClass::In_Which_Layer returns LAYER_TOP for fixed-wing aircraft whenever Height>0; otherwise it delegates through FootClass to ObjectClass::In_Which_Layer. ObjectClass returns LAYER_GROUND when Height < FLIGHT_LEVEL - FLIGHT_LEVEL/3 and LAYER_TOP otherwise. Thus this aircraft path has only ground/top outcomes: the Run 16 ground/non-ground Boolean is sufficient for this specific transition, but is not a general LayerType replacement.
+
+### Mark callback chain
+
+- FootClass::Mark (FOOT.CPP:253) asserts active and calls TechnoClass::Mark; false from the base suppresses map work.
+- Non-PARTIAL builds rewrite non-ground MARK_UP/MARK_DOWN to MARK_CHANGE.
+- MARK_UP calls Map.Pick_Up; MARK_DOWN calls Map.Place_Down; MARK_CHANGE_REDRAW refreshes Overlap_List(true) and Occupy_List; default refreshes Overlap_List() and Occupy_List().
+- TechnoClass::Mark (TECHNO.CPP:851) delegates to RadioClass::Mark and, on success, sends RADIO_REDRAW when tethered.
+- This is why the ground UP/Physics/DOWN and airborne CHANGE_REDRAW/Physics/conditional CHANGE_REDRAW sequences must remain distinct. PARTIAL also changes the non-ground mark normalization and enables the aircraft's shape-dimension overlap spill branch.
+
+### FlyClass physics
+
+FlyClass::Physics(COORDINATE&, DirType), FLY.CPP:59, returns ImpactType. MPH_IMMOBILE bypasses movement. Otherwise it adds SpeedAdd + SpeedAccum, divides by PIXEL_LEPTON_W, stores the remainder, and moves only when the quotient is nonzero. Coord_Move computes the candidate; unchanged coordinate returns IMPACT_NONE. A candidate outside HIGH_COORD_MASK restores the old coordinate and returns IMPACT_EDGE; valid movement returns IMPACT_NORMAL. The accumulator remainder is retained even when the edge coordinate is rolled back.
+
+FlyClass::Fly_Speed(int speed, MPHType maximum), line 125, sets SpeedAdd = maximum * fixed(speed, 256). Normal construction initializes SpeedAccum=0 and SpeedAdd=MPH_IMMOBILE; NoInit construction leaves these fields for the containing load/fixup path.
+
+### Rust mapping and gaps
+
+aircraft_movement_ai preserves when to call Physics and the ground/air mark order; it does not implement the persistent SpeedAccum integrator, Coord_Move, edge rollback or ImpactType. effective_flight_speed models AircraftClass class/house speed adjustment, not FlyClass::Fly_Speed. No live FootClass/TechnoClass Map/Radio/Mark callbacks are integrated. FootClass::AI calls TechnoClass::AI; its extra destination-clearing block is under OBSOLETE. The inspected Per_Cell_Process body was only partial.
+
+No Rust/C++ source changed and no tests/builds ran. AIRCRAFT.CPP remains Partially reviewed, not Rust-mapped/Tested/Complete.

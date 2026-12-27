@@ -778,3 +778,16 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Extended REDALERT/AIRCRAFT.CPP.md, inventory row method list, Rust cross-reference, root and Red Alert indexes, and this roadmap. No original-source status transition; RA AIRCRAFT.CPP remains Partially reviewed. Recomputed status counts remain 1,061 Inventory only; 103 Partially reviewed; 32 Header reviewed; 89 Body reviewed; 23 Resource reviewed; 15 legacy Reviewed; 8 Rust-mapped; 0 Tested; 0 Complete (1,331).
 - No Cargo/rustc/rustfmt/Clippy/C++/retail test execution is claimed. Existing unit tests in the Rust helper file are authored only.
 - Next: inspect FootClass::In_Which_Layer and the full Map/Mark/Physics/radio/damage call chain; determine whether the Boolean layer transition adapter is sufficient or must become a LayerType-valued transition. Then wire the plans into the live deterministic aircraft scheduler.
+
+
+## Run 17 — Red Alert movement primitives and layer contract (2026-12-27)
+
+- Audited complete REDALERT/FLY.CPP (132 lines; blob `584c781abe818acee79f4d5ded5f1620aaa5d176`) and FLY.H (74 lines; blob `b02163e4640749cef92eeed26d7696a6962bb255`).
+- Inspected FootClass::Mark (FOOT.CPP:253), TechnoClass::Mark (TECHNO.CPP:851), ObjectClass::In_Which_Layer (OBJECT.CPP:342), and relevant FOOT.H declarations.
+- Resolved Run 16: aircraft's layer domain is ground/top only; the ground/non-ground helper boundary is sufficient for this AircraftClass transition.
+- Mark chain preserves base gating, tether redraw, PARTIAL-specific normalization and Map pick-up/place-down/refresh behavior.
+- FlyClass::Physics uses persistent SpeedAccum remainder, Coord_Move, edge coordinate rollback and ImpactType. Fly_Speed applies maximum * fixed(speed,256). No integrated Rust equivalent exists; aircraft_movement_ai only plans ordering.
+- FLY.CPP promoted Inventory only → Body reviewed; FLY.H promoted Inventory only → Header reviewed. FOOT.CPP, OBJECT.CPP and TECHNO.CPP remain Partially reviewed; selected bodies only.
+- Updated aircraft guide, added FLY.CPP.md and FLY.H.md, updated inventory/xref/indexes/roadmap. Counts: Inventory only 1,059; Partially reviewed 103; Header reviewed 33; Body reviewed 90; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331).
+- No Rust/C++ source changed. No Cargo/rustfmt/Clippy/C++ build/retail tests executed.
+- Next: trace Map.Pick_Up/Place_Down/Refresh_Cells, Occupy_List and Coord_Move; then implement persistent FlyClass integrator and connect ImpactType to aircraft edge/retreat handling.

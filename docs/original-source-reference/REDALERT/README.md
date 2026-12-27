@@ -17,3 +17,9 @@ The complete original path inventory is in [02-original-file-inventory.md](../02
 ## Aircraft state machine
 
 - [AIRCRAFT.CPP](AIRCRAFT.CPP.md#landingtakeoff-state-machine--run-16-2026-12-27): Run 16 source-body audit of fixed-wing/rotorcraft takeoff and landing stages, altitude/layer transitions, forced touchdown destruction, blocked landing correction and radio/map side effects. Rust plans exist but are not live engine integration.
+
+
+## Movement primitives
+
+- [FLY.CPP](FLY.CPP.md): complete FlyClass Physics and Fly_Speed audit.
+- [FLY.H](FLY.H.md): complete FlyClass public/private state contract.
