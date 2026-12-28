@@ -4,17 +4,17 @@ Pinned source: [electronicarts/CnC_Remastered_Collection](https://github.com/ele
 Upstream commit: `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`
 
 - Total C++ translation units: **494**
-- Fully ported: **281**
-- Not yet fully ported: **213**
+- Fully ported: **279**
+- Not yet fully ported: **215**
 - A translation unit is complete only when its active behavior has a Rust implementation. Intentionally empty source files are identified explicitly; placeholders do not count.
 
 ## Coverage by directory
 
 | Upstream directory | C++ files | Complete | Remaining |
 |---|---:|---:|---:|
-| `REDALERT/` | 275 | 147 | 128 |
+| `REDALERT/` | 275 | 146 | 129 |
 | `REDALERT/WIN32LIB/` | 26 | 25 | 1 |
-| `TIBERIANDAWN/` | 161 | 64 | 97 |
+| `TIBERIANDAWN/` | 161 | 63 | 98 |
 | `TIBERIANDAWN/WIN32LIB/` | 32 | 31 | 1 |
 
 ## File-by-file coverage
@@ -108,7 +108,7 @@ Upstream commit: `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`
 | Not started | `REDALERT/FINDPATH.CPP` | — |
 | Complete | `REDALERT/FIXED.CPP` | rts-core/src/fixed16.rs — Q16.16 constructors, arithmetic helpers, ASCII conversion. |
 | Complete | `REDALERT/FLASHER.CPP` | rts-core/src/flasher.rs — global countdown, IsBlushing parity, per-player countdowns, flashing bitmask and optional debug text. |
-| Complete | `REDALERT/FLY.CPP` | rts-core/src/fly.rs — speed scaling via fixed(speed,256), pixel-quantized movement accumulation, Coord_Move, and edge rollback. |
+| Partial | `REDALERT/FLY.CPP` | rts-core/src/fly.rs — stateful movement and RA Q16.16 throttle helper exist; RA NoInit restoration, object integration and executed parity verification remain open. |
 | Not started | `REDALERT/FOOT.CPP` | — |
 | Complete | `REDALERT/FUSE.CPP` | rts-core/src/fuse.rs — fuse timer/arming countdown, proximity detonation, HeadTo and raw eight-byte timer/arming/coordinate/proximity save/load format. |
 | Not started | `REDALERT/GADGET.CPP` | — |
@@ -386,7 +386,7 @@ Upstream commit: `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`
 | Complete | `TIBERIANDAWN/FIELD.CPP` | rts-core/src/field.rs — shared field serialization and endian conversion behavior. |
 | Not started | `TIBERIANDAWN/FINDPATH.CPP` | — |
 | Complete | `TIBERIANDAWN/FLASHER.CPP` | rts-core/src/flasher.rs — shared per-player flashing state implementation. |
-| Complete | `TIBERIANDAWN/FLY.CPP` | rts-core/src/fly.rs — Fixed_To_Cardinal speed conversion and shared flying-object physics. |
+| Partial | `TIBERIANDAWN/FLY.CPP` | rts-core/src/fly.rs — stateful movement and corrected 8-bit Fixed_To_Cardinal throttle conversion; TD pointer-fixup declarations, object integration and executed parity verification remain open. |
 | Not started | `TIBERIANDAWN/FOOT.CPP` | — |
 | Complete | `TIBERIANDAWN/FUSE.CPP` | rts-core/src/fuse.rs — shared fuse timing and proximity algorithm with identical eight-byte save format; ICON_LEPTON_W is supplied by the caller as a game-definition constant. |
 | Not started | `TIBERIANDAWN/GADGET.CPP` | — |

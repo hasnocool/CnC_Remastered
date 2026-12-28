@@ -39,12 +39,18 @@ impl FlyState {
         self.speed_add = ((product.wrapping_add(128)) / 256) as u16;
     }
 
-    /// Tiberian Dawn passes the fixed-point speed value directly to
-    /// Fixed_To_Cardinal(base, fixed), whose assembly computes
-    /// (base * fixed + 0x8000) >> 16.
-    pub fn fly_speed_tiberian_dawn(&mut self, speed_fixed: u32, maximum: u16) {
-        let product = (maximum as u64).wrapping_mul(speed_fixed as u64);
-        self.speed_add = (product.wrapping_add(0x8000) >> 16) as u16;
+    /// Tiberian Dawn calls its 8-bit Fixed_To_Cardinal(base, fixed)
+    /// assembly routine with the integer throttle (normally 0..=255). It
+    /// multiplies in 32 bits, adds 0x80, saturates when the high byte is set,
+    /// and otherwise shifts right by eight.
+    pub fn fly_speed_tiberian_dawn(&mut self, speed: i32, maximum: u16) {
+        let product = u32::from(maximum).wrapping_mul(speed as u32);
+        let adjusted = product.wrapping_add(0x80);
+        self.speed_add = if adjusted & 0xFF00_0000 != 0 {
+            u16::MAX
+        } else {
+            (adjusted >> 8) as u16
+        };
     }
 
     pub fn speed(&self) -> u16 { self.speed_add }
@@ -94,12 +100,32 @@ mod tests {
     }
 
     #[test]
-    fn tiberian_dawn_uses_fixed_to_cardinal_assembly_rounding() {
+    fn tiberian_dawn_uses_8_bit_fixed_to_cardinal_rounding() {
         let mut fly = FlyState::new();
-        fly.fly_speed_tiberian_dawn(0x8000, 100);
+        fly.fly_speed_tiberian_dawn(128, 100);
         assert_eq!(fly.speed(), 50);
-        fly.fly_speed_tiberian_dawn(0x1_0000, 100);
+        fly.fly_speed_tiberian_dawn(255, 100);
+        assert_eq!(fly.speed(), 99);
+        fly.fly_speed_tiberian_dawn(256, 100);
         assert_eq!(fly.speed(), 100);
+    }
+
+    #[test]
+    fn tiberian_dawn_fixed_to_cardinal_saturates_on_high_result_byte() {
+        let mut fly = FlyState::new();
+        fly.fly_speed_tiberian_dawn(257, u16::MAX);
+        assert_eq!(fly.speed(), u16::MAX);
+    }
+
+    #[test]
+    fn fly_speed_changes_do_not_reset_fractional_movement_accumulator() {
+        let mut fly = FlyState { speed_accum: 7, speed_add: 9 };
+        fly.fly_speed_tiberian_dawn(128, 100);
+        assert_eq!(fly.speed(), 50);
+        assert_eq!(fly.speed_accum, 7);
+        fly.fly_speed_red_alert(128, 100);
+        assert_eq!(fly.speed(), 50);
+        assert_eq!(fly.speed_accum, 7);
     }
 
     #[test]

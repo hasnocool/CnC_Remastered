@@ -791,3 +791,17 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Updated aircraft guide, added FLY.CPP.md and FLY.H.md, updated inventory/xref/indexes/roadmap. Counts: Inventory only 1,059; Partially reviewed 103; Header reviewed 33; Body reviewed 90; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331).
 - No Rust/C++ source changed. No Cargo/rustfmt/Clippy/C++ build/retail tests executed.
 - Next: trace Map.Pick_Up/Place_Down/Refresh_Cells, Occupy_List and Coord_Move; then implement persistent FlyClass integrator and connect ImpactType to aircraft edge/retreat handling.
+
+
+## Run 18 — Tiberian Dawn FlyClass parity correction (2026-12-27)
+
+- Refreshed target main: `f2d551ffba49d65b4fb005e844184e96ffaec02e`, parent `536cd9adc471f3245d27143c0eeee3e7a3de05e1`, tree `f6cc317855d7d8be75115d964d37ebfd6fae965e`; recursive target tree 612 entries / 563 blobs, complete.
+- Verified pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive tree 1,375 entries / 1,331 blobs, complete. Exact blobs: RA FLY.CPP `584c781abe818acee79f4d5ded5f1620aaa5d176`, RA FLY.H `b02163e4640749cef92eeed26d7696a6962bb255`, TD FLY.CPP `d68ab5d2d172ecb809fb36903d1287f316bea00e`, TD FLY.H `e0818ed88ac567d6a4da5bde26e50f1d2a4e9bac`, TD COORDA.ASM `398ab7c02116f5dcfda475a8f67f0a49d596edc9`.
+- Read both complete FLY.CPP bodies and both FLY.H contracts. Physics shares the accumulator/quantization/edge rollback flow; TD uses literal `0xC000C000L`. TD has an initializing constructor and Code_Pointers/Decode_Pointers declarations but no NoInit constructor. RA has an empty NoInit constructor that leaves SpeedAccum/SpeedAdd untouched and no TD pointer-code declarations.
+- Found a concrete TD speed bug: Rust accepted a Q16.16 speed and shifted by 16, but TD assembly accepts integer throttle and computes low-32-bit `base * speed + 0x80`, saturates to `0xFFFF` if mask `0xFF000000` is set, else shifts right by eight. Corrected the Rust helper; replaced the invalid test with 128/255/256 vectors and added saturation and accumulator-preservation tests.
+- Added TD FLY.CPP/H per-file guide; updated TD subsystem README, cross-reference, inventory, TODO, C++ TU ledger and this roadmap.
+- TD FLY.CPP moved Inventory only → Body reviewed; TD FLY.H moved Inventory only → Header reviewed. RA FLY.CPP remains Body reviewed; RA FLY.H remains Header reviewed.
+- Exact inventory path reconciliation: upstream 1,331 blobs; inventory 1,331 rows and 1,331 unique paths; missing 0, extra 0; upstream tree not truncated. Recomputed statuses: Inventory only 1,057; Partially reviewed 103; Header reviewed 34; Body reviewed 91; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331 total).
+- Corrected separate C++ TU ledger: both FLY.CPP rows Complete → Partial because persistence, integration and executed verification are outstanding. Totals: 279 Complete, 4 Partial, 211 Not started (494 total); REDALERT 146 complete/129 remaining; TIBERIANDAWN 63 complete/98 remaining.
+- `command -v cargo` and `command -v rustc` returned no path; Git is `/usr/bin/git`. New tests are authored, not executed. No fmt, Clippy, C++ build, .NET differential or retail validation is claimed.
+- Next: trace TD Code_Pointers/Decode_Pointers and RA NoInit containing-object restore; verify Coord_Move's third-parameter type/narrowing; connect FlyState to a real object and scheduler. Keep both translation units Partial until persistence, call sites and executed parity tests are complete.

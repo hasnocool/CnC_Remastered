@@ -139,7 +139,7 @@
 
 - [x] Port both variants' FLASHER.CPP per-player countdowns, IsBlushing state, flashing bitmask and debug text.
 
-- [x] Port both FLY.CPP variants' speed scaling, pixel-lepton movement accumulation, coordinate movement and edge rollback to `rts-core::fly`.
+- [ ] Complete both FLY.CPP variants in `rts-core::fly`: stateful FlyState/Physics exists and Run 18 corrected TD's 8-bit Fixed_To_Cardinal throttle conversion. TD Code_Pointers/Decode_Pointers, RA NoInit restoration, Coord_Move width proof, live object integration and executed differential tests remain open.
 
 - [x] Port both IPX95.CPP disabled THIPX32 providers and fixed stub return values to `rts-core::ipx95`.
 

@@ -36,7 +36,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 > Recomputed from all 1,331 inventory rows. Documentation review, concrete Rust mapping and executed testing are separate states.
 
-Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,062; Partially reviewed 102; Header reviewed 32; Body reviewed 89; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
+Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,057; Partially reviewed 103; Header reviewed 34; Body reviewed 91; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
@@ -1070,8 +1070,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `TIBERIANDAWN/FINDPATH.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `TIBERIANDAWN/FLASHER.CPP` — Inventory only
 - `TIBERIANDAWN/FLASHER.H` — Inventory only
-- `TIBERIANDAWN/FLY.CPP` — Inventory only
-- `TIBERIANDAWN/FLY.H` — Inventory only
+- `TIBERIANDAWN/FLY.CPP` — Body reviewed (complete 132-line translation unit; Physics and TD 8-bit Fixed_To_Cardinal speed conversion; see TIBERIANDAWN/FLY.CPP.md)
+- `TIBERIANDAWN/FLY.H` — Header reviewed (FlyClass state, constructor, public file-I/O declarations and private members; see TIBERIANDAWN/FLY.CPP.md#header-contract)
 - `TIBERIANDAWN/FOOT.CPP` — Partially reviewed (function index; detailed body/header audit pending)
 - `TIBERIANDAWN/FOOT.H` — Inventory only
 - `TIBERIANDAWN/FTIMER.H` — Inventory only

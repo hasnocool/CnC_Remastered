@@ -18,3 +18,8 @@ Tiberian Dawn's original game code lives under `TIBERIANDAWN/`. It includes the 
 - [MIXFILE.CPP](MIXFILE.CPP.md) and [MIXFILE.H](MIXFILE.H.md): archive lookup and file retrieval.
 
 The complete path inventory is in [02-original-file-inventory.md](../02-original-file-inventory.md). This guide will grow to cover every source/header pair and all remaining files. The map and template files must be read together; none is a standalone “terrain atlas” implementation.
+
+
+## Flying-object movement primitives — Run 18
+
+- [FLY.CPP and FLY.H](FLY.CPP.md): TD FlyClass movement accumulator, edge rollback, 8-bit Fixed_To_Cardinal throttle conversion, and TD-only Code_Pointers/Decode_Pointers declarations. Compare with Red Alert's distinct [FLY.CPP](../REDALERT/FLY.CPP.md) and [FLY.H](../REDALERT/FLY.H.md).
