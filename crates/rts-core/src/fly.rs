@@ -104,8 +104,10 @@ mod tests {
         let mut fly = FlyState::new();
         fly.fly_speed_tiberian_dawn(128, 100);
         assert_eq!(fly.speed(), 50);
-        fly.fly_speed_tiberian_dawn(255, 100);
+        fly.fly_speed_tiberian_dawn(254, 100);
         assert_eq!(fly.speed(), 99);
+        fly.fly_speed_tiberian_dawn(255, 100);
+        assert_eq!(fly.speed(), 100);
         fly.fly_speed_tiberian_dawn(256, 100);
         assert_eq!(fly.speed(), 100);
     }

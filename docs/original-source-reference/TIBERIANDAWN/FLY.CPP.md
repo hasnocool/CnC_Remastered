@@ -40,7 +40,7 @@ The pinned assembly multiplies base by fixed into EDX:EAX, adds 0x80 to EAX, che
 
 ## Rust mapping and evidence
 
-`crates/rts-core/src/fly.rs` provides FlyState, stateful Physics, and separate RA/TD speed methods. Run 18 corrected the TD method to accept integer throttle and reproduce 8-bit rounding/saturation. Tests cover throttle 128/255/256, saturation, and the fact that Fly_Speed does not reset SpeedAccum.
+`crates/rts-core/src/fly.rs` provides FlyState, stateful Physics, and separate RA/TD speed methods. Run 18 corrected the TD method to accept integer throttle and reproduce 8-bit rounding/saturation. Tests cover throttle 128/254/255/256, saturation, and the fact that Fly_Speed does not reset SpeedAccum.
 
 This is partial mapping only. TD pointer-fixup and containing-object persistence, RA NoInit restore, exact Coord_Move argument-width proof, live scheduler integration and executed differential tests remain open. Tests authored in Run 18 are unexecuted.
 
