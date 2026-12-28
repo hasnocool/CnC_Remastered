@@ -31,3 +31,21 @@ aircraft_movement_ai only plans Physics call order. effective_flight_speed is th
 ## Verification and required port
 
 Both method bodies in the complete 132-line translation unit were inspected. Status: **Body reviewed**. No Rust implementation or executed test. Implement persistent per-aircraft accumulator state, exact integer remainder behavior, Coord_Move parity, edge rollback and ImpactType; test immobile, subpixel, whole-pixel, no-op and edge cases.
+
+## Coord_Move ABI boundary — Run 19
+
+Pinned RA `COORD.CPP` blob: `cbeb4bf632436abf4a90a8035e485ad5e635b371`.
+
+The exact signature at line 348 is:
+
+`COORDINATE Coord_Move(COORDINATE start, register DirType dir, unsigned short distance)`
+
+The wrapper passes references to the low and high 16-bit halves of the packed coordinate to `Move_Point`, then returns the mutated packed value. The parameter is **unsigned short**, not a 32-bit distance.
+
+`Move_Point(short &x, short &y, DirType dir, unsigned short distance)` begins at line 468. It uses static 256-entry cosine and sine byte tables, reinterprets their bytes as signed values, and calls `calcx` / `calcy` to produce the signed coordinate deltas. The active path uses those helper routines; the older inline-assembly calculation is under `OBSOLETE`.
+
+In `FlyClass::Physics`, `actual - remainder` is an `int` passed to this 16-bit parameter. C++ therefore narrows at the call boundary. Rust `FlyState::physics` currently mirrors that boundary with `quantized as u16`; do not widen it to a 32-bit coordinate delta without an intentional compatibility change.
+
+The movement helper itself does not check the world edge. FlyClass checks `HIGH_COORD_MASK` after the candidate coordinate is returned, restores the old coordinate on edge, and retains the already-updated speed accumulator remainder.
+
+Rust `rts-core::coordinate` contains the lookup-table coordinate movement implementation; `rts-core::fly` owns the current narrowing and edge rollback. These are source-derived implementations with authored tests, not executed parity evidence.

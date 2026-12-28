@@ -51,3 +51,35 @@ Red Alert includes explicit bridge operations and zone connectivity logic in thi
 ## Rust port mapping
 
 A complete Red Alert runtime map implementation is not present. The existing map editor model is only an initial editor-side data model, not the original `MapClass`.
+
+## Selected placement and overlap bodies — Run 19
+
+Pinned source blob: `193f6db41a45b136969f6bebfe0bcb90ad4a335f` (2,294 lines). Related header blob: `2ca2661ae3351228392ac4114ea368e2a5fd9004` (183 lines).
+
+### MapClass state relevant to placement
+
+The public map window is represented by `MapCellX`, `MapCellY`, `MapCellWidth`, and `MapCellHeight`; the protected backing cell vector is `Array`, with `XSize`, `YSize`, and `Size`. Cell accessors index the array by either packed coordinate via `Coord_Cell` or a `CELL` value. The complete class declaration remains only partially reviewed.
+
+### `Place_Down(CELL cell, ObjectClass *object)` — line 698
+
+- Null object returns immediately.
+- Work proceeds only when the object's type reports `IsFootprint` and `In_Which_Layer()==LAYER_GROUND`.
+- Copies `Occupy_List()` into a local 32-element short array; walks until `REFRESH_EOL`.
+- Each `cell + offset` is accepted only when its unsigned value is less than `MAP_CELL_TOTAL`. For accepted cells it calls `Occupy_Down`, `Recalc_Attributes`, then `Redraw_Objects`.
+- Copies and walks `Overlap_List()` with the same bound check; calls `Overlap_Down` then redraw.
+- Occupancy is therefore established before visual-overlap entries.
+
+### `Pick_Up(CELL cell, ObjectClass *object)` — line 746
+
+Uses the same null/footprint/ground gates and list traversal. Occupy offsets call `Occupy_Up`, recalculate attributes and redraw; overlap offsets call `Overlap_Up` and redraw. The fixed 32-entry copy buffer and sentinel/list-copy contract are dependencies; maximum-list behavior is not established by this method alone.
+
+### `Overlap_Down` / `Overlap_Up` — lines 797 / 837
+
+These only modify overlap lists and redraw affected cells. They do not change occupant chains or recalculate ground attributes. This distinction is used for visual footprint changes that must not alter logical occupancy.
+
+### Boundary and integration notes
+
+- `FootClass::Mark` invokes `Map.Pick_Up` and `Map.Place_Down` for ordinary marks; `MARK_CHANGE_REDRAW` and default change paths call `Map.Refresh_Cells`.
+- The inspected `MAP.CPP`, `MAP.H`, `GSCREEN.CPP`, and `GSCREEN.H` do not establish the implementation/declaration of `Refresh_Cells`; its defining include or translation unit remains an explicit unresolved dependency.
+- Rust `rts_core::map::MapDimensions` currently provides dimensions, containment, indexing and region calculations. It does not model object occupancy chains, overlap slots, radar updates, visibility reveals, attribute recalculation or redraw callbacks.
+- Status remains **Partially reviewed**: selected bodies and related declarations were inspected; the remainder of MAP.CPP/MAP.H, callers, persistence and runtime parity remain open.

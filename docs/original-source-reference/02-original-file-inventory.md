@@ -393,8 +393,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/CDATA.CPP` — Partially reviewed ([CDATA.CPP guide](REDALERT/CDATA.CPP.md); AntHill descriptor, 209+192 ordered registrations, theatre initialization and As_Reference inspected; remaining translation unit open)
 - `REDALERT/CDFILE.CPP` — Inventory only
 - `REDALERT/CDFILE.H` — Inventory only
-- `REDALERT/CELL.CPP` — Partially reviewed (function index; detailed body/header audit pending)
-- `REDALERT/CELL.H` — Inventory only
+- `REDALERT/CELL.CPP` — Partially reviewed (occupancy/overlap bodies inspected; remaining cell behavior pending)
+- `REDALERT/CELL.H` — Partially reviewed (occupier/overlap storage and method declarations; full member audit pending)
 - `REDALERT/CHECKBOX.CPP` — Inventory only
 - `REDALERT/CHECKBOX.H` — Inventory only
 - `REDALERT/CHEKLIST.CPP` — Inventory only
@@ -420,9 +420,9 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/CONST.CPP` — Inventory only
 - `REDALERT/CONTROL.CPP` — Inventory only
 - `REDALERT/CONTROL.H` — Inventory only
-- `REDALERT/COORD.CPP` — Inventory only
-- `REDALERT/COORDA.ASM` — Inventory only
-- `REDALERT/COORDA.h` — Inventory only
+- `REDALERT/COORD.CPP` — Partially reviewed (Coord_Move/Move_Point body inspected; remaining coordinate routines pending)
+- `REDALERT/COORDA.ASM` — Body reviewed
+- `REDALERT/COORDA.h` — Header reviewed
 - `REDALERT/CPUID.ASM` — Inventory only
 - `REDALERT/CRATE.CPP` — Inventory only
 - `REDALERT/CRATE.H` — Inventory only
@@ -604,8 +604,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/LZWSTRAW.CPP` — Inventory only
 - `REDALERT/LZWSTRAW.H` — Inventory only
 - `REDALERT/License.txt` — Inventory only
-- `REDALERT/MAP.CPP` — Inventory only
-- `REDALERT/MAP.H` — Inventory only
+- `REDALERT/MAP.CPP` — Partially reviewed (placement/removal/overlap bodies; full map audit pending)
+- `REDALERT/MAP.H` — Partially reviewed (MapClass state and accessors; full member audit pending)
 - `REDALERT/MAPEDDLG.CPP` — Inventory only
 - `REDALERT/MAPEDIT.CPP` — Inventory only
 - `REDALERT/MAPEDIT.H` — Inventory only
@@ -1025,8 +1025,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `TIBERIANDAWN/CONTROL.CPP` — Inventory only
 - `TIBERIANDAWN/CONTROL.H` — Inventory only
 - `TIBERIANDAWN/COORD.CPP` — Inventory only
-- `TIBERIANDAWN/COORDA.ASM` — Partially reviewed (assembly purpose/directives/PROC labels; ABI and instruction audit pending)
-- `TIBERIANDAWN/COORDA.h` — Inventory only
+- `TIBERIANDAWN/COORDA.ASM` — Body reviewed
+- `TIBERIANDAWN/COORDA.h` — Header reviewed
 - `TIBERIANDAWN/CREDITS.CPP` — Inventory only
 - `TIBERIANDAWN/CREDITS.H` — Inventory only
 - `TIBERIANDAWN/CREW.CPP` — Inventory only

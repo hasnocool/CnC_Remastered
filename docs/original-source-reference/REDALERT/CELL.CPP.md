@@ -27,3 +27,42 @@ Related modules: `crates/rts-core/src/map.rs`, `coordinate.rs`, `region_size.rs`
 
 ## Remaining audit
 Inspect `CELL.H` for every member and flag; trace exact Tiberium tick conditions, adjacency order, save/load layout, and renderer calls.
+
+## Occupancy and overlap bodies — Run 19
+
+Pinned source blob: `6a26debad7f6206bb8067c86b49e65b217934bc7` (3,331 lines). Related header blob: `7754c044ed6d6a2f664faa003fc9aa131bbb6b7e` (340 lines).
+
+### Storage contract
+
+`CellClass` stores a private `ObjectClass * OccupierPtr` and a public overlap pointer array. Its capacity is 10 under `SORTDRAW`, otherwise 6. The header declares `Occupy_Down`, `Occupy_Up`, `Overlap_Down`, and `Overlap_Up`; the class also exposes Save/Load and pointer-code methods that are not audited here.
+
+### `Occupy_Down(ObjectClass *object)` — line 594
+
+- Asserts a valid cell index and active non-null object, then retains a defensive null return.
+- Buildings append to the end of the single linked occupant chain when one already exists. The loop asserts that the chain does not already contain the building and that intermediate occupants are not buildings.
+- Other objects are inserted at the head: their `Next` becomes the old occupant and `OccupierPtr` becomes the new object.
+- Updates the radar pixel.
+- Reveals the object to the local player in ordinary/non-GlyphX sessions according to mapped/session conditions. In GlyphX multiplayer, iterates session players and reveals to each house whose cell visibility bit is set.
+- Sets the special Building, Vehicle (vessel/aircraft/unit), or Monolith (terrain) occupancy flag according to RTTI.
+
+### `Occupy_Up(ObjectClass *object)` — line 688
+
+Unlinks the object from the occupant chain, either at the head or by finding its predecessor. It clears the removed object's `Next`, updates radar, and clears the matching special occupancy flag. The local `found` value is not used after the loop and its assertion is commented out; the special flag is cleared even when the object was not found. That is source behavior, and a potential stale-removal hazard if callers violate the expected membership invariant.
+
+### `Overlap_Down(ObjectClass *object)` — line 757
+
+- Returns if the object is already present.
+- Scans the fixed overlap array and remembers an empty slot.
+- If full and the incoming object is a building, scans for the first occupant that is neither a building nor terrain and replaces it.
+- Inserts into the remembered empty slot when one exists.
+- Reveals the object when the cell is mapped.
+
+**Edge case:** the comment says buildings must always succeed, but if the array is full and every existing entry is a building or terrain, no replacement slot is selected and the incoming building is not inserted. This is a source-confirmed branch outcome; whether game data can reach it is unverified.
+
+### `Overlap_Up(ObjectClass *object)` — line 817
+
+Clears the first matching overlap slot and stops. It does not compact the array or clear any other matching duplicates.
+
+### Rust mapping
+
+The current `rts-core::map::MapDimensions` is a geometry/indexing primitive, not a CellClass implementation. No Rust occupant linked list, overlap array, reveal/radar callbacks or cell-attribute recalculation equivalent is established. No tests were executed. Status remains **Partially reviewed**.

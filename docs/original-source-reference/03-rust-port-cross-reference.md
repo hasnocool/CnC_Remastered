@@ -461,3 +461,10 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 | `REDALERT/OBJECT.CPP::ObjectClass::In_Which_Layer` | Ground/top threshold; aircraft fixed-wing override is top for any positive Height. | Confirms Boolean ground/non-ground is sufficient for this aircraft path. |
 
 | `TIBERIANDAWN/FLY.CPP::FlyClass::Fly_Speed` | 8-bit `Fixed_To_Cardinal(maximum, speed)`: low-32-bit product, +0x80, high-byte saturation, >>8. | `FlyState::fly_speed_tiberian_dawn`; corrected in Run 18. TD pointer fixups and object integration remain open. |
+
+| `REDALERT/MAP.CPP::MapClass::Pick_Up/Place_Down/Overlap_Up/Overlap_Down` | Footprint/layer gates, 32-offset list copies, cell bounds checks, occupancy-before-overlap ordering and redraw/recalc side effects. | No runtime map occupancy/overlap implementation; `rts-core::map::MapDimensions` is geometry only. |
+| `REDALERT/CELL.CPP::CellClass::Occupy_Down/Up` | Linked occupant chain, building append rule, radar/reveal effects and special occupancy bits. | No occupant-chain or reveal/radar parity implementation. |
+| `REDALERT/CELL.CPP::CellClass::Overlap_Down/Up` | Fixed 6/10-slot overlap list, duplicate suppression, building eviction and first-match removal. | No overlap-slot parity implementation; full protected-slot building case is a source-confirmed no-insert branch. |
+| `REDALERT/COORD.CPP::Coord_Move/Move_Point` | 16-bit distance ABI, packed coordinate halves, 256-entry signed trig tables and coordinate delta calculation. | `rts-core::coordinate` implements table-driven movement; FlyState narrows quantized distance to u16. Tests not executed. |
+| `REDALERT/COORDA.ASM` / `TIBERIANDAWN/COORDA.ASM` | Variant-specific fixed-point conversion ABI: RA 16.16/no high-byte saturation; TD 8.8/high-byte saturation. | Variant-specific FlyState speed helpers; TD correction is source-derived. Differential tests not executed. |
+| `REDALERT/COORDA.h` / `TIBERIANDAWN/COORDA.h` | Shared prototypes/commented 8.8 contract; active RA assembly differs at 16.16. | Preserve per-variant assembly behavior; do not treat the shared comment as RA implementation authority. |

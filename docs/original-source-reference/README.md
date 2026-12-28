@@ -23,6 +23,11 @@ This directory explains the original Electronic Arts / Westwood Command & Conque
 
 - [TD and RA House subclass audit](MAP_EDITOR/Utility/Variant-House-Subclasses-6U-B-F.13.md) — concrete house types, RA-only properties, defaults and Rust mapping.
 
+## Recent Red Alert map/coordinate work
+
+- [MAP.CPP](REDALERT/MAP.CPP.md) and [CELL.CPP](REDALERT/CELL.CPP.md) now document selected placement, occupancy and overlap bodies; both translation units remain Partially reviewed.
+- [COORD.CPP](REDALERT/COORD.CPP.md) records the 16-bit Coord_Move boundary; [COORDA.ASM](REDALERT/COORDA.ASM.md) compares the TD 8.8 and RA 16.16 implementations and the shared-header discrepancy.
+
 ## What each file guide contains
 
 - The job of the file, in everyday language.
@@ -145,3 +150,16 @@ The latest House codec follow-up documents non-transactional section parse/write
 - [FLY.CPP](REDALERT/FLY.CPP.md) — complete fixed-point movement and Fly_Speed body audit.
 - [FLY.H](REDALERT/FLY.H.md) — complete FlyClass/ImpactType header contract.
 - [Aircraft dependency trace](REDALERT/AIRCRAFT.CPP.md#movement-dependency-trace--run-17-2026-12-27) resolves the ground/top layer boundary and traces Mark callbacks; live Rust physics integration and tests remain outstanding.
+
+## Red Alert map and coordinate movement — Run 19
+
+- Refreshed target `main` to `3b39bb3a0a776e8d957ce3e30e7bc7c17aee0452`; commit metadata/tree were fetched. Complete recursive target tree: 613 entries, `truncated=false`. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; complete recursive tree: 1,375 entries / 1,331 blobs, `truncated=false`.
+- Audited selected RA `MapClass::Place_Down` (MAP.CPP:698), `Pick_Up` (746), `Overlap_Down` (797), and `Overlap_Up` (837). Both placement/removal methods gate on non-null footprint objects in LAYER_GROUND, copy Occupy_List and Overlap_List into 32-short buffers, stop at REFRESH_EOL, bounds-check unsigned cell offsets, and sequence cell occupancy/attribute/reveal/redraw operations. Overlap-only methods do not change logical occupancy.
+- Audited RA CellClass Occupy_Down/Up and Overlap_Down/Up (CELL.CPP:594, 688, 757, 817) and related CELL.H fields. OccupierPtr is a linked chain; Overlapper has 6 slots or 10 under SORTDRAW. Building occupancy appends; other objects prepend. Occupy updates radar, multiplayer visibility reveals and special occupancy bits. Overlap duplicates are ignored; a full list may evict the first non-building/non-terrain entry for a building. If every slot is building/terrain, the incoming building is not inserted despite the comment saying it must always succeed. Occupy_Up clears special flags even when the object was not found; the local found assertion is commented out.
+- Audited RA Coord_Move (COORD.CPP:348) and the complete Move_Point body (468 onward): unsigned-short distance, packed coordinate halfword references, 256-entry sine/cosine tables, signed-byte reinterpretation and calcx/calcy coordinate deltas. The FlyClass call passes an int quantized distance through this 16-bit ABI; Rust FlyState's `as u16` preserves narrowing.
+- Audited both complete COORDA.ASM files and shared COORDA.h. TD active assembly is 8.8 with high-byte saturation; RA active assembly is 16.16 without that saturation. Shared header comments describe 8.8 and are stale for active RA assembly. RA Fly_Speed uses a separate C++ fixed(speed,256) path.
+- Traced RA NoInit/save-load boundary: AircraftClass(NoInit) calls empty FlyClass(NoInit); SAVELOAD calls Aircraft.Save/Load and Aircraft.Code_Pointers/Decode_Pointers in the save/load fixup sequence. Scalar restoration details still require ArrayOf/stream construction trace; do not infer raw member restoration from pointer fixups alone.
+- Updated MAP.CPP.md, CELL.CPP.md and FLY.CPP.md; added COORD.CPP.md and COORDA.ASM.md; updated inventory, Rust cross-reference, REDALERT README, root README and roadmap. MAP.CPP, MAP.H, CELL.H and COORD.CPP moved Inventory only → Partially reviewed; REDALERT COORDA.ASM moved Inventory only → Body reviewed; both COORDA.h rows moved Inventory only → Header reviewed; TD COORDA.ASM moved Partially reviewed → Body reviewed. CELL.CPP remains Partially reviewed with expanded selected-body evidence.
+- Status counts recomputed from 1,331 source rows: Inventory only 1,050; Partially reviewed 106; Header reviewed 36; Body reviewed 93; Resource reviewed 23; Legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0.
+- Rust map foundations do not implement object occupancy/overlap/radar/reveal/redraw. FlyState and coordinate table code exist, but tests were not executed; no C++ build or retail validation.
+- Next: trace ArrayOf::Load/Save and object placement construction to prove FlyClass scalar restoration; locate TD FlyClass Code_Pointers/Decode_Pointers definitions/call resolution; audit GScreen/Refresh_Cells actual provider; then connect FlyState to live aircraft objects and scheduler. Continue MAP/CELL full-body and header audit, including cell Save/Load, triggers, Tiberium and renderer consumers.

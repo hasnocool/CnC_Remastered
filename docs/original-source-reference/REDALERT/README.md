@@ -23,3 +23,35 @@ The complete original path inventory is in [02-original-file-inventory.md](../02
 
 - [FLY.CPP](FLY.CPP.md): complete FlyClass Physics and Fly_Speed audit.
 - [FLY.H](FLY.H.md): complete FlyClass public/private state contract.
+- [MAP.CPP](MAP.CPP.md) / [CELL.CPP](CELL.CPP.md): Run 19 selected occupancy and overlap body audit.
+- [COORD.CPP](COORD.CPP.md) / [COORDA.ASM](COORDA.ASM.md): packed movement ABI and TD/RA fixed-point assembly comparison.
+
+## Fixed-point assembly and restore boundary — Run 19
+
+Pinned blobs:
+- RA `COORDA.ASM`: `d9510b73e1904eaeb89904042cdfd67234e5a1cd` (127 lines).
+- TD `COORDA.ASM`: `398ab7c02116f5dcfda475a8f67f0a49d596edc9` (132 lines).
+- Shared `COORDA.h`: `912c662ed5e6038db56209f0698695e5fe22363e` (141 lines).
+
+### Tiberian Dawn assembly
+
+`Cardinal_To_Fixed` returns `0xFFFF` when base is zero; otherwise it computes `(cardinal << 8) / base`. `Fixed_To_Cardinal` computes the low 32-bit product `base * fixed`, adds `0x80`, returns `0xFFFF` when mask `0xFF000000` is set, and otherwise shifts right eight bits. The assembly uses 8.8 fixed-point scaling and saturation.
+
+### Red Alert assembly
+
+`Cardinal_To_Fixed` returns `0xFFFFFFFF` when base is zero; otherwise it computes `(cardinal << 16) / base`. `Fixed_To_Cardinal` multiplies base by fixed, adds `0x8000`, and shifts right 16 bits. There is no corresponding high-byte saturation branch. This is 16.16 scaling.
+
+### Shared header discrepancy
+
+The shared `COORDA.h` describes 1/256 precision and includes commented-out 8-bit assembly examples. The active RA `COORDA.ASM` is 16.16. Treat the header comment as stale/inaccurate for RA's active assembly implementation, not as authority over the assembled body. RA `FlyClass::Fly_Speed` separately uses the C++ `fixed(speed, 256)` expression; it does not call the active `Fixed_To_Cardinal` assembly routine in the inspected body.
+
+### FlyClass state and save/load boundary
+
+- RA `FLY.H` initializes `SpeedAccum=0` and `SpeedAdd=MPH_IMMOBILE` in its normal constructor; `FlyClass(NoInitClass const &)` is empty, leaving both scalar members untouched by that constructor.
+- RA `AircraftClass(NoInitClass const &)` delegates to `FlyClass(x)`.
+- RA `SAVELOAD.CPP` calls `Aircraft.Save` during save and `Aircraft.Load` during load; `Code_All_Pointers` includes `Aircraft.Code_Pointers`, and `Decode_All_Pointers` includes `Aircraft.Decode_Pointers`. Save pointer coding occurs before `Put_All`; the save path decodes pointers again afterward. Load decodes after the object collections and other state are loaded.
+- This establishes the containing-object save/load and pointer-fixup sequence, but does **not** by itself prove the exact byte-level persistence of FlyClass scalar fields or whether FlyClass pointer-code declarations are implemented elsewhere. The full ArrayOf/stream placement-construction path and TD Code_Pointers definitions remain open.
+
+### Rust comparison
+
+`rts-core::fly::FlyState` contains `speed_accum` and `speed_add`, with variant-specific speed conversion and shared physics. It is not yet connected to live AircraftClass persistence or the deterministic object scheduler. The source-to-Rust implementation has authored tests, but no tests or runtime differential checks were executed in this run.
