@@ -163,3 +163,10 @@ The latest House codec follow-up documents non-transactional section parse/write
 - Status counts recomputed from 1,331 source rows: Inventory only 1,050; Partially reviewed 106; Header reviewed 36; Body reviewed 93; Resource reviewed 23; Legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0.
 - Rust map foundations do not implement object occupancy/overlap/radar/reveal/redraw. FlyState and coordinate table code exist, but tests were not executed; no C++ build or retail validation.
 - Next: trace ArrayOf::Load/Save and object placement construction to prove FlyClass scalar restoration; locate TD FlyClass Code_Pointers/Decode_Pointers definitions/call resolution; audit GScreen/Refresh_Cells actual provider; then connect FlyState to live aircraft objects and scheduler. Continue MAP/CELL full-body and header audit, including cell Save/Load, triggers, Tiberium and renderer consumers.
+
+
+## Red Alert object persistence — Run 20
+
+- [HEAP.CPP](REDALERT/HEAP.CPP.md) and [HEAP.H](REDALERT/HEAP.H.md) document the typed fixed-index object heap's raw object save/load and pointer traversal contract.
+- [SAVELOAD.CPP](REDALERT/SAVELOAD.CPP.md) documents the global save ordering and the separate pointer-code/decode pass.
+- The previous uncertainty is resolved: RA AircraftClass/FlyClass scalar fields are persisted as part of the raw `sizeof(T)` heap object image; the empty FlyClass NoInit constructor preserves those bytes. Runtime round-trip parity is still untested.

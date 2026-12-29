@@ -49,3 +49,8 @@ In `FlyClass::Physics`, `actual - remainder` is an `int` passed to this 16-bit p
 The movement helper itself does not check the world edge. FlyClass checks `HIGH_COORD_MASK` after the candidate coordinate is returned, restores the old coordinate on edge, and retains the already-updated speed accumulator remainder.
 
 Rust `rts-core::coordinate` contains the lookup-table coordinate movement implementation; `rts-core::fly` owns the current narrowing and edge rollback. These are source-derived implementations with authored tests, not executed parity evidence.
+
+
+## Save/load scalar restoration — Run 20 correction
+
+The exact scalar restore mechanism is now established from pinned `HEAP.CPP`, not inferred from pointer fixups. `TFixedIHeapClass<T>::Save` writes `sizeof(T)` raw bytes for each active object after its physical heap index. `Load` reads those bytes into the preallocated slot and then runs `new(ptr) T(NoInitClass())`. For RA aircraft, `AircraftClass(NoInitClass)` delegates to `FlyClass(NoInitClass)`, whose constructor body is empty; therefore the raw `SpeedAccum` and `SpeedAdd` bytes remain intact. Pointer-coded fields are transformed in a separate pre-save pass and decoded after all relevant heaps load. This establishes the source contract, not a portable Rust serialization design or executed parity test.

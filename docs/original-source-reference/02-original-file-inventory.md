@@ -514,8 +514,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/GSCREEN.CPP` — Inventory only
 - `REDALERT/GSCREEN.H` — Inventory only
 - `REDALERT/HDATA.CPP` — Inventory only
-- `REDALERT/HEAP.CPP` — Inventory only
-- `REDALERT/HEAP.H` — Inventory only
+- `REDALERT/HEAP.CPP` — Partially reviewed (TFixedIHeap Save/Load and pointer traversal bodies inspected; FixedHeap/FixedIHeap remainder pending)
+- `REDALERT/HEAP.H` — Partially reviewed (FixedIHeap/TFixedIHeap declarations and active-pointer storage inspected; full header contract pending)
 - `REDALERT/HELP.CPP` — Inventory only
 - `REDALERT/HELP.H` — Inventory only
 - `REDALERT/HOUSE.CPP` — Inventory only

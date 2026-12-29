@@ -55,3 +55,9 @@ The shared `COORDA.h` describes 1/256 precision and includes commented-out 8-bit
 ### Rust comparison
 
 `rts-core::fly::FlyState` contains `speed_accum` and `speed_add`, with variant-specific speed conversion and shared physics. It is not yet connected to live AircraftClass persistence or the deterministic object scheduler. The source-to-Rust implementation has authored tests, but no tests or runtime differential checks were executed in this run.
+
+
+## Object heap and save/load — Run 20
+
+- [HEAP.H](HEAP.H.md) / [HEAP.CPP](HEAP.CPP.md): typed fixed-index heap contract, raw object image format, NoInit placement reconstruction and pointer traversal.
+- [SAVELOAD.CPP](SAVELOAD.CPP.md): object-heap save/load ordering, pointer coding/decoding and the aircraft persistence proof.

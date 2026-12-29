@@ -468,3 +468,13 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 | `REDALERT/COORD.CPP::Coord_Move/Move_Point` | 16-bit distance ABI, packed coordinate halves, 256-entry signed trig tables and coordinate delta calculation. | `rts-core::coordinate` implements table-driven movement; FlyState narrows quantized distance to u16. Tests not executed. |
 | `REDALERT/COORDA.ASM` / `TIBERIANDAWN/COORDA.ASM` | Variant-specific fixed-point conversion ABI: RA 16.16/no high-byte saturation; TD 8.8/high-byte saturation. | Variant-specific FlyState speed helpers; TD correction is source-derived. Differential tests not executed. |
 | `REDALERT/COORDA.h` / `TIBERIANDAWN/COORDA.h` | Shared prototypes/commented 8.8 contract; active RA assembly differs at 16.16. | Preserve per-variant assembly behavior; do not treat the shared comment as RA implementation authority. |
+
+
+## Red Alert object heap persistence — Run 20
+
+| Original source | Observed contract | Rust mapping / evidence |
+|---|---|---|
+| `REDALERT/HEAP.H::TFixedIHeapClass<T>` | Typed facade over `FixedIHeapClass`; exposes typed allocation/free, active `Ptr`, bounds-checked `Raw_Ptr`, Save/Load and pointer-code hooks. | No fixed indexed object heap/save-image equivalent established. |
+| `REDALERT/HEAP.CPP::TFixedIHeapClass<T>::Save` | Writes active count, then each object's physical heap index and exactly `sizeof(T)` raw bytes. | FlyState scalar fields must be represented in a compatible explicit codec if Rust save parity is pursued; no mapping yet. |
+| `REDALERT/HEAP.CPP::TFixedIHeapClass<T>::Load` | Reads count/index, activates the indexed slot, reads raw object bytes, then invokes `T(NoInitClass())` in-place. | Confirms RA FlyClass scalar bytes are restored before the NoInit constructor; constructor must not overwrite them. No executed round-trip test. |
+| `REDALERT/SAVELOAD.CPP::Put_All/Code_All_Pointers/Decode_All_Pointers` | Saves Aircraft heap in object sequence; pointer coding precedes raw serialization; pointer decoding follows object-heap loading, with Houses decoded before other object arrays. | No Rust object graph pointer-code / save restore pipeline. |
