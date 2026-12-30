@@ -23,20 +23,19 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1057 |
-| Partially reviewed | 103 |
-| Header reviewed | 34 |
-| Body reviewed | 91 |
+| Inventory only | 1046 |
+| Partially reviewed | 106 |
+| Header reviewed | 37 |
+| Body reviewed | 94 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 15 |
-| Rust-mapped | 8 |
+| Rust-mapped | 10 |
 | Tested | 0 |
 | Complete | 0 |
 | **Total** | **1331** |
 
-> Recomputed from all 1,331 inventory rows. Documentation review, concrete Rust mapping and executed testing are separate states.
+> Recomputed from all 1,331 original-source path rows at the Run 21 checkpoint. Rust mapping and executed testing remain separate evidence states.
 
-Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory only 1,057; Partially reviewed 103; Header reviewed 34; Body reviewed 91; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0. No source status changed in tranche 6U-B-F.19.
 ## CnCTDRAMapEditor (286 files)
 
 - `CnCTDRAMapEditor/App.config` — Reviewed (file role and configuration/resource declarations; build parity pending)
@@ -514,8 +513,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `REDALERT/GSCREEN.CPP` — Inventory only
 - `REDALERT/GSCREEN.H` — Inventory only
 - `REDALERT/HDATA.CPP` — Inventory only
-- `REDALERT/HEAP.CPP` — Partially reviewed (TFixedIHeap Save/Load and pointer traversal bodies inspected; FixedHeap/FixedIHeap remainder pending)
-- `REDALERT/HEAP.H` — Partially reviewed (FixedIHeap/TFixedIHeap declarations and active-pointer storage inspected; full header contract pending)
+- `REDALERT/HEAP.CPP` — Rust-mapped (complete 664-line implementation audit; FixedHeapClass/FixedIHeapClass and RA raw TFixedIHeap codec mapped to crates/rts-core/src/heap.rs; tests authored but not executed; see REDALERT/HEAP.CPP.md)
+- `REDALERT/HEAP.H` — Rust-mapped (complete declaration/member/visibility audit and typed heap mapping to crates/rts-core/src/heap.rs; portable handles replace native pointers; parity unexecuted; see REDALERT/HEAP.H.md)
 - `REDALERT/HELP.CPP` — Inventory only
 - `REDALERT/HELP.H` — Inventory only
 - `REDALERT/HOUSE.CPP` — Inventory only
@@ -1090,8 +1089,8 @@ Run 11 reconciliation (2026-12-23): 1,331 source-path bullets counted. Inventory
 - `TIBERIANDAWN/GSCREEN.CPP` — Inventory only
 - `TIBERIANDAWN/GSCREEN.H` — Inventory only
 - `TIBERIANDAWN/HDATA.CPP` — Inventory only
-- `TIBERIANDAWN/HEAP.CPP` — Inventory only
-- `TIBERIANDAWN/HEAP.H` — Inventory only
+- `TIBERIANDAWN/HEAP.CPP` — Body reviewed (all 556 lines inspected; base heap and indexed heap bodies documented; template Save/Load/Code/Decode duplicates are under #if (0), see TIBERIANDAWN/HEAP.CPP.md)
+- `TIBERIANDAWN/HEAP.H` — Header reviewed (all 349 lines inspected including inline TFixedIHeap Save/Load/Code_Pointers/Decode_Pointers bodies and variant-specific declarations; see TIBERIANDAWN/HEAP.H.md)
 - `TIBERIANDAWN/HELP.CPP` — Inventory only
 - `TIBERIANDAWN/HELP.H` — Inventory only
 - `TIBERIANDAWN/HOUSE.CPP` — Partially reviewed (function index; detailed body/header audit pending)

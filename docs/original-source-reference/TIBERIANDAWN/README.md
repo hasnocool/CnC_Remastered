@@ -23,3 +23,8 @@ The complete path inventory is in [02-original-file-inventory.md](../02-original
 ## Flying-object movement primitives — Run 18
 
 - [FLY.CPP and FLY.H](FLY.CPP.md): TD FlyClass movement accumulator, edge rollback, 8-bit Fixed_To_Cardinal throttle conversion, and TD-only Code_Pointers/Decode_Pointers declarations. Compare with Red Alert's distinct [FLY.CPP](../REDALERT/FLY.CPP.md) and [FLY.H](../REDALERT/FLY.H.md).
+
+
+## Object heap and persistence — Run 21
+
+- [HEAP.CPP](HEAP.CPP.md) and [HEAP.H](HEAP.H.md) — fixed/indexed heap implementation and active inline TFixedIHeap Save/Load/pointer traversal. The disabled duplicate template block in HEAP.CPP is not the active implementation.

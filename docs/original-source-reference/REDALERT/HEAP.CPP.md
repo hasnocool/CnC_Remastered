@@ -1,48 +1,65 @@
-# REDALERT/HEAP.CPP — fixed indexed heap implementation
+# REDALERT/HEAP.CPP — fixed and indexed heap implementation
 
 Upstream pin: `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`  
 Blob: `e6fc5d9361c369406a065b29763cd2992728b1ac` · 664 lines.
 
-## Purpose and reviewed scope
+## Review scope and purpose
 
-This translation unit implements fixed-size heap allocation and the active-object index used by the game object registries. This tranche inspected FixedIHeapClass::Free and Logical_ID plus the complete TFixedIHeapClass<T>::Save, Load, Code_Pointers and Decode_Pointers bodies (source lines 470–664). The other heap allocation/compaction methods remain unaudited. Status: **Partially reviewed**.
+The complete translation unit was inspected, including fixed-block allocation, active-object indexing, typed object serialization and pointer traversal. It explicitly instantiates TFixedIHeapClass for Red Alert runtime object/type classes, including AircraftClass, BuildingClass, HouseClass, InfantryClass, UnitClass, VesselClass and TemplateClass.
 
-## TFixedIHeapClass<T>::Save — line 524
+The header contract is in [HEAP.H](HEAP.H.md). The concrete Rust counterpart is `crates/rts-core/src/heap.rs`. Status: **Rust-mapped**; parity tests have not been executed.
 
-1. Writes `ActiveCount` as a native int.
-2. Iterates active entries from index 0 to ActiveCount-1.
-3. Resolves each object's physical heap slot using `ID(Ptr(i))` and writes that native int.
-4. Writes exactly `sizeof(T)` bytes beginning at the object pointer.
-5. Returns true unconditionally; individual Pipe::Put results are not checked in this body.
+## FixedHeapClass
 
-The stored physical index preserves the object's heap location, which the source comment ties to TARGET translation.
+- Constructor: stores supplied block Size; initializes IsAllocated=false, TotalCount=0, ActiveCount=0 and Buffer=null.
+- Destructor calls Clear.
+- Set_Heap(count, buffer) (166): clears prior state; rejects zero Size; count zero succeeds as a disabled heap; resizes FreeFlag; allocates count*Size bytes when no external buffer is supplied; records ownership and TotalCount. It does not explicitly reject negative count/size or check signed multiplication overflow.
+- Allocate() (222): when ActiveCount < TotalCount, finds the first false FreeFlag entry, marks it true, increments ActiveCount and returns that physical slot. Exhaustion returns null.
+- Free(pointer) (253): computes ID; checks only index < TotalCount, then tests/clears FreeFlag[index] and decrements ActiveCount. It does not test index >= 0 or require slot alignment.
+- ID(pointer) (287): returns pointer difference from Buffer divided by Size, or -1 for null/zero Size. It does not independently validate buffer ownership or alignment.
+- Clear() (312): deletes Buffer only when owned, resets Buffer/ownership/counts and clears FreeFlag. Caller-owned storage is not deleted.
+- Free_All() (343): sets ActiveCount to zero and resets every FreeFlag; object bytes are not zeroed.
 
-## TFixedIHeapClass<T>::Load — line 566
+## FixedIHeapClass
 
-1. Reads native-int `a_count`; rejects a short count read.
-2. Rejects only `a_count > TotalCount`. There is no explicit negative-count rejection.
-3. For each item, reads native-int `idx`; rejects a short index read.
-4. Obtains the object slot with `(*this)[idx]`, sets `FreeFlag[idx]=true`, increments ActiveCount and adds the pointer to ActivePointers.
-5. Reads `sizeof(T)` raw bytes into that slot. The return length from this object-byte read is ignored.
-6. Executes placement construction `new(ptr) T(NoInitClass())` after the raw bytes have been copied. The old per-object `ptr->Load(file)` path is commented out.
-7. Returns true.
+- Free_All() (369): deletes active-pointer entries, then calls base Free_All.
+- Clear() (392): clears base heap and active pointer vector.
+- Set_Heap(count, buffer) (417): clears, initializes base heap, calls ActivePointers.Resize(count), and returns true without checking the resize result.
+- Allocate() (443): base allocation; appends pointer to ActivePointers, zeroes exactly Size bytes with memset and returns pointer. The Add result is unchecked.
+- Free(pointer) (470): when base Free succeeds, deletes the pointer from ActivePointers, but returns false unconditionally. The heap/vector can be mutated even though the caller receives failure.
+- Logical_ID(pointer) (497): linear scan of active pointers, returning active-order index or -1; O(ActiveCount).
 
-**Source-confirmed malformed-input hazards:** negative a_count is accepted as an empty loop; idx is not range-checked before heap and FreeFlag indexing; a truncated object image is not detected by checking the Get return. These are code-level robustness defects if malformed input reaches the template. The enclosing digest/decryption validation and reachability of malformed bytes were not proven here, so exploitability is not asserted.
+ActivePointers order is distinct from physical slot order. A freed low slot can be reused by a later allocation but appended at the end of the active iteration order.
 
-## Pointer traversal — lines 633 and 656
+## TFixedIHeapClass serialization
 
-Code_Pointers and Decode_Pointers each iterate ActiveCount and invoke the corresponding virtual method on Ptr(i). They do not encode the heap's ActivePointers vector itself in these methods; the object methods transform pointer-bearing fields.
+Save (524) writes native ActiveCount, then each active object's physical ID and exactly sizeof(T) raw bytes. Iteration follows ActivePointers. Individual Pipe::Put results are not checked; the method returns true unconditionally.
 
-## Supporting active-index methods
+Load (566) reads ActiveCount and checks only short count-read and a_count > TotalCount. Each record reads a physical index, obtains (*this)[idx], sets FreeFlag[idx], increments ActiveCount, appends the pointer, reads sizeof(T) bytes without checking the returned byte count, then performs `new(ptr) T(NoInitClass())`. Negative count, invalid/negative index, duplicate IDs and truncated object payload are not rejected in this body.
 
-FixedIHeapClass::Free delegates to FixedHeapClass::Free and removes the pointer from ActivePointers only when the base Free reports success. Logical_ID linearly scans active pointers, returning the active-vector index for an exact pointer match or -1 for null/not-found. It is explicitly linear time.
+Code_Pointers (633) and Decode_Pointers (656) iterate ActivePointers order and dispatch each object's corresponding virtual method. They do not serialize ActivePointers themselves.
 
-## Aircraft persistence proof
+## Source-confirmed hazards
 
-RA SAVELOAD.CPP calls Aircraft.Save/Load as one of the object heaps. TFixedIHeapClass serializes each AircraftClass as a raw `sizeof(AircraftClass)` image. RA AircraftClass(NoInitClass) delegates to FlyClass(NoInitClass); the FlyClass NoInit constructor is empty. Consequently, serialized FlyClass scalar fields SpeedAccum and SpeedAdd are restored by the raw object read and are not overwritten by the NoInit constructor. This is a source-level proof of the persistence mechanism.
+1. Negative count bypasses the loop because only the upper bound is checked.
+2. Physical index is not validated before heap and FreeFlag indexing.
+3. Duplicate IDs are not rejected before ActiveCount increments.
+4. Truncated object image length is ignored.
+5. ID uses pointer subtraction/division without ownership or alignment validation; Free checks only the upper index bound.
+6. Successful FixedIHeap Free mutates storage/vector but returns false.
+7. ActivePointers.Resize and Add outcomes are ignored.
+8. Save ignores individual Put results.
 
-The pointer-code pass is separate: Code_All_Pointers invokes Aircraft.Code_Pointers before Put_All writes the heap image; Decode_All_Pointers invokes Aircraft.Decode_Pointers after the object heaps are loaded. Save_Game also decodes pointers after writing to restore the live process graph.
+These are source-level robustness defects. Outer archive authentication/decryption and malformed-input reachability were not established; no exploitability claim is made.
 
-## Rust mapping and evidence
+## Rust comparison
 
-No Rust equivalent of the original pointer-bearing fixed heap or raw object image is established. The safe port should use explicit versioned records, stable object IDs and typed pointer/reference fixups. Do not copy native C++ object bytes as a portable format. No Rust/C++/retail tests executed; source contract only.
+`crates/rts-core/src/heap.rs` implements FixedHeap, FixedIndexHeap, HeapHandle and HeapError. It maps first-free allocation, physical slots, active pointer order, zero-on-indexed-allocation, logical IDs, clear/free-all, RA raw records, TD callback codecs and active-object visitation. It preserves the unusual indexed Free=false return.
+
+Rust intentionally rejects negative counts, negative/out-of-range IDs, duplicate active slots and truncated raw records; checked multiplication prevents size overflow; byte-offset handles replace native pointers. Rust does not reproduce undefined C++ behavior from invalid pointer arithmetic. Rust `id` still divides offsets by block size without checking alignment; callers must validate range before slot access.
+
+Seven heap tests are authored in this module, including allocation/reuse, supplied storage, indexed free return behavior, RA raw round-trip, TD callback round-trip and disabled-heap behavior. They were not executed in this run.
+
+## Dependencies and callers
+
+Depends on BooleanVectorClass, DynamicVectorClass<void *>, Pipe, Straw, NoInitClass and each instantiated T's Save/Load/Code_Pointers/Decode_Pointers methods. SAVELOAD.CPP invokes object heaps; Aircraft is one concrete instantiation. The scalar aircraft persistence proof is in [SAVELOAD.CPP](SAVELOAD.CPP.md).

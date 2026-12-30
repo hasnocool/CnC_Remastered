@@ -478,3 +478,11 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 | `REDALERT/HEAP.CPP::TFixedIHeapClass<T>::Save` | Writes active count, then each object's physical heap index and exactly `sizeof(T)` raw bytes. | FlyState scalar fields must be represented in a compatible explicit codec if Rust save parity is pursued; no mapping yet. |
 | `REDALERT/HEAP.CPP::TFixedIHeapClass<T>::Load` | Reads count/index, activates the indexed slot, reads raw object bytes, then invokes `T(NoInitClass())` in-place. | Confirms RA FlyClass scalar bytes are restored before the NoInit constructor; constructor must not overwrite them. No executed round-trip test. |
 | `REDALERT/SAVELOAD.CPP::Put_All/Code_All_Pointers/Decode_All_Pointers` | Saves Aircraft heap in object sequence; pointer coding precedes raw serialization; pointer decoding follows object-heap loading, with Houses decoded before other object arrays. | No Rust object graph pointer-code / save restore pipeline. |
+
+
+## Object heap mapping — Run 21
+
+| Original source | Responsibility | Rust mapping / evidence |
+|---|---|---|
+| `REDALERT/HEAP.CPP`, `REDALERT/HEAP.H` | Fixed block allocator, active pointer order, raw object heap serialization and pointer traversal. | `crates/rts-core/src/heap.rs`: `FixedHeap`, `FixedIndexHeap`, stable `HeapHandle`, RA raw codec and active visitor. Concrete mapping; safety checks intentionally reject malformed count/index/short payload; tests authored, not executed. |
+| `TIBERIANDAWN/HEAP.CPP`, `TIBERIANDAWN/HEAP.H` | Fixed block allocator, active pointer order, per-object FileClass Save/Load and pointer traversal. | `crates/rts-core/src/heap.rs`: same heap core plus callback-based TD codecs. Structural mapping exists; object-level serialization/fixup parity remains open. |

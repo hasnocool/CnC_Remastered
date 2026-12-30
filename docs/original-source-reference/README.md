@@ -170,3 +170,9 @@ The latest House codec follow-up documents non-transactional section parse/write
 - [HEAP.CPP](REDALERT/HEAP.CPP.md) and [HEAP.H](REDALERT/HEAP.H.md) document the typed fixed-index object heap's raw object save/load and pointer traversal contract.
 - [SAVELOAD.CPP](REDALERT/SAVELOAD.CPP.md) documents the global save ordering and the separate pointer-code/decode pass.
 - The previous uncertainty is resolved: RA AircraftClass/FlyClass scalar fields are persisted as part of the raw `sizeof(T)` heap object image; the empty FlyClass NoInit constructor preserves those bytes. Runtime round-trip parity is still untested.
+
+
+## Fixed object heaps — Run 21
+
+- [Red Alert heap implementation](REDALERT/HEAP.CPP.md) and [header contract](REDALERT/HEAP.H.md) — complete source review and concrete mapping to `rts-core::heap`; save-format parity remains unexecuted.
+- [Tiberian Dawn heap implementation](TIBERIANDAWN/HEAP.CPP.md) and [header/inline templates](TIBERIANDAWN/HEAP.H.md) — complete source-body/header review, with TD per-object serialization distinguished from RA raw object images.

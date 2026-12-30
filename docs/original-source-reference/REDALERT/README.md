@@ -61,3 +61,8 @@ The shared `COORDA.h` describes 1/256 precision and includes commented-out 8-bit
 
 - [HEAP.H](HEAP.H.md) / [HEAP.CPP](HEAP.CPP.md): typed fixed-index heap contract, raw object image format, NoInit placement reconstruction and pointer traversal.
 - [SAVELOAD.CPP](SAVELOAD.CPP.md): object-heap save/load ordering, pointer coding/decoding and the aircraft persistence proof.
+
+
+## Object heap and persistence — Run 21
+
+- [HEAP.CPP](HEAP.CPP.md) and [HEAP.H](HEAP.H.md) — complete fixed/indexed heap audit, raw object-image serialization, active pointer ordering, pointer traversal and Rust mapping. The false return from successful FixedIHeapClass::Free and unchecked loader/allocation paths are recorded as source defects.
