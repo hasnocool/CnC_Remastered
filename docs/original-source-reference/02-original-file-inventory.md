@@ -23,9 +23,9 @@ This is the complete path inventory at the pinned commit. A path being listed do
 
 | Status | Files |
 |---|---:|
-| Inventory only | 1046 |
+| Inventory only | 1044 |
 | Partially reviewed | 106 |
-| Header reviewed | 37 |
+| Header reviewed | 39 |
 | Body reviewed | 94 |
 | Resource reviewed | 23 |
 | Legacy Reviewed | 15 |
@@ -336,7 +336,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `REDALERT/ADATA.CPP` — Inventory only
 - `REDALERT/ADPCM.CPP` — Inventory only
 - `REDALERT/AIRCRAFT.CPP` — Partially reviewed (complete bodies inspected for `AI`, `Rotation_AI`, `Movement_AI`, `Edge_Of_World_AI`, `Look`, `In_Which_Layer`, `Assign_Destination`, `Overlap_List`, `Per_Cell_Process`, `Process_Take_Off`, `Process_Landing`, `Landing_Takeoff_AI`, `Receive_Message`, `Read_INI`, `Mission_Unload`, and voice-response routines; full file/dependency audit remains open; see REDALERT/AIRCRAFT.CPP.md)
-- `REDALERT/AIRCRAFT.H` — Inventory only
+- `REDALERT/AIRCRAFT.H` — Header reviewed (complete 252-line declaration, inheritance, access sections, NoInit constructor and Pipe/Straw persistence signatures inspected; see REDALERT/AIRCRAFT.H.md)
 - `REDALERT/ANIM.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `REDALERT/ANIM.H` — Inventory only
 - `REDALERT/AUDIO.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
@@ -975,7 +975,7 @@ This is the complete path inventory at the pinned commit. A path being listed do
 - `TIBERIANDAWN/ABSTRACT.H` — Inventory only
 - `TIBERIANDAWN/ADATA.CPP` — Inventory only
 - `TIBERIANDAWN/AIRCRAFT.CPP` — Partially reviewed (function index; detailed body/header audit pending)
-- `TIBERIANDAWN/AIRCRAFT.H` — Inventory only
+- `TIBERIANDAWN/AIRCRAFT.H` — Header reviewed (complete 262-line declaration, inheritance, access sections, FileClass persistence and pointer-fixup signatures inspected; see TIBERIANDAWN/AIRCRAFT.H.md)
 - `TIBERIANDAWN/ALLOC.CPP` — Inventory only
 - `TIBERIANDAWN/ANIM.CPP` — Partially reviewed (source purpose, direct includes, and function index; header/body audit pending)
 - `TIBERIANDAWN/ANIM.H` — Inventory only
@@ -1398,3 +1398,14 @@ Run 16 reconciliation (2026-12-27): rechecked the 1,331-path inventory ledger an
 
 
 Run 17 reconciliation (2026-12-27): FLY.CPP advanced Inventory only → Body reviewed; FLY.H advanced Inventory only → Header reviewed. Selected FootClass::Mark/AI, TechnoClass::Mark and ObjectClass::In_Which_Layer inspected; their translation units remain Partially reviewed. Counts: Inventory only 1,059; Partially reviewed 103; Header reviewed 33; Body reviewed 90; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 8; Tested 0; Complete 0 (1,331 total).
+
+
+## Run 22 reconciliation — aircraft headers and persistence contract
+
+- Refreshed `main` at `7c013d250c5da6831d09d2b5625c929a404fee3d`; commit tree `19b0d7f1b3d5e93e22140b60d61e9c420cf1ea8b`; recursive target tree 619 entries / 570 blobs, complete. Pinned upstream `f1f0d42bc2dcd06d5d1df943c6150ab34bf307ae`; recursive tree 1,375 entries / 1,331 blobs, complete. Exact source blobs: RA AIRCRAFT.CPP `729ecd1a983006da02df42aba7d060d4c4fb032c`, RA AIRCRAFT.H `719419c8d7ce1eb1b00482569df03b2016f60e63`, TD AIRCRAFT.CPP `739c06d9bd774e60c67b327d95413c418ffb12c4`, TD AIRCRAFT.H `0abf3439c87c2d14d569efc282f97887d9a4f6d6`, RA SAVELOAD.CPP `5e4d8365afb3c5315b2969c5e8d109d4cf562c8f`, TD SAVELOAD.CPP `8f477c23fbc10034ac35c00c495139089ccb7ffc`.
+- Both complete AIRCRAFT.H declarations were inspected. RA AIRCRAFT.H and TD AIRCRAFT.H advanced Inventory only → Header reviewed. Their AIRCRAFT.CPP rows remain Partially reviewed; selected method bodies do not constitute complete translation-unit review.
+- Critical correction to the generic heap summary: RA `TFixedIHeapClass<T>::Save/Load` in HEAP.CPP writes/reads raw `sizeof(T)` bytes and the Load call to `ptr->Load(file)` is explicitly commented out. RA AircraftClass nevertheless declares `Save(Pipe&) const` / `Load(Straw&)`; those declarations are not called by this RA fixed-heap serialization path. TD's active template in HEAP.H calls `Ptr(i)->Save(file)` and `ptr->Load(file)`, so the per-object callbacks are active in TD. This is a material variant difference and narrows the scope of the earlier Run 21 wording.
+- RA AircraftClass(NoInitClass const&) explicitly delegates NoInit construction to FootClass, FlyClass, Class, SecondaryFacing and SightTimer. The heap restores raw object bytes before placement construction; the inspected NoInit initializers are intended to preserve the stored subobject state, but byte-for-byte runtime preservation has not been tested. RA AircraftClass does not redeclare Code_Pointers/Decode_Pointers; these are inherited virtual contracts from FootClass. TD AircraftClass explicitly declares overrides; their definitions were not found in TD AIRCRAFT.CPP and remain a cross-translation-unit resolution task.
+- SAVELOAD call-site order: both variants save Map before object heaps and include Aircraft in the heap sequence. TD checks each heap Save/Load result in a short-circuit chain; RA's displayed object-load sequence invokes the heap loaders in order without checking each return at those call sites. Both global pointer passes include Aircraft; Houses are deliberately decoded before other object arrays. RA calls Decode_All_Pointers after save to restore live pointers; TD also decodes after its save operation and on the failure path of object serialization. Exact surrounding failure cleanup remains incomplete.
+- Recomputed status from 1,331 per-path rows: Inventory only 1,044; Partially reviewed 106; Header reviewed 39; Body reviewed 94; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 10; Tested 0; Complete 0. Sum=1,331. The 1,341 bullet count includes ten non-source status-key bullets; source path reconciliation remains 1,331.
+- Added variant AIRCRAFT.H guides and a cross-variant persistence contract; updated inventory, Rust cross-reference, roadmap and indexes. No C++ or Rust source changed. No Cargo, C++ or runtime parity test executed.

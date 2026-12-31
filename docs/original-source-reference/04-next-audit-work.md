@@ -832,3 +832,13 @@ Next: audit TeamTypesDialog and TriggersDialog source, designers, resources and 
 - Inventory source-path rows remain exactly 1,331. Reconciled statuses: Inventory only 1,046; Partially reviewed 106; Header reviewed 37; Body reviewed 94; Resource reviewed 23; Legacy Reviewed 15; Rust-mapped 10; Tested 0; Complete 0.
 - Added TD HEAP.CPP.md and HEAP.H.md; expanded both RA heap guides; updated inventory, Rust cross-reference, roadmap and root/variant README indexes. No C++ or Rust source was modified. Cargo tests were not executed.
 - Next: trace complete TD/RA AircraftClass Save/Load/Code_Pointers/Decode_Pointers bodies and object-member pointer transforms; compare TFixedIHeap restoration ordering, failure rollback and save compatibility. Run existing `rts-core::heap` tests in a Rust-enabled environment before any Tested promotion.
+
+
+## Run 22 — Aircraft header and persistence contract
+
+- Refreshed target main `7c013d250c5da6831d09d2b5625c929a404fee3d`, tree `19b0d7f1b3d5e93e22140b60d61e9c420cf1ea8b`, recursive target tree 619 entries / 570 blobs, complete; pinned upstream tree 1,375 entries / 1,331 blobs, complete.
+- Inspected both complete AIRCRAFT.H declarations and exact pinned AIRCRAFT.CPP, HEAP and SAVELOAD bodies/call sites. Added [RA AIRCRAFT.H](REDALERT/AIRCRAFT.H.md), [TD AIRCRAFT.H](TIBERIANDAWN/AIRCRAFT.H.md) and [cross-variant persistence contract](AIRCRAFT-PERSISTENCE-Run22.md).
+- Critical correction: RA TFixedIHeap Save/Load serializes raw sizeof(T) bytes; its ptr->Load call is commented out despite AircraftClass Pipe/Straw declarations. TD active HEAP.H template calls per-object Save/Load. TD AircraftClass explicitly declares Code_Pointers/Decode_Pointers overrides; matching definitions were not found in TD AIRCRAFT.CPP. RA inherits pointer hooks through FootClass.
+- Both SAVELOAD implementations include Aircraft in ordered heap save/load and global pointer traversal. TD checks per-heap results in a short-circuit chain; RA's shown load sequence does not check each heap result at the individual call site. Houses decode before other object arrays.
+- Promoted REDALERT/AIRCRAFT.H and TIBERIANDAWN/AIRCRAFT.H Inventory only → Header reviewed. AIRCRAFT.CPP rows remain Partially reviewed. Inventory recomputed: 1,044 Inventory only; 106 Partially reviewed; 39 Header reviewed; 94 Body reviewed; 23 Resource reviewed; 15 Reviewed; 10 Rust-mapped; 0 Tested; 0 Complete (1,331).
+- No Rust/C++ source changes or tests/builds executed. Next: locate TD aircraft pointer override definitions and RA Pipe/Straw callback use; trace base/aircraft pointer fields, member NoInit constructors, load rollback and stable target-ID encoding. Then implement explicit per-variant Rust aircraft snapshots and run heap/round-trip tests.

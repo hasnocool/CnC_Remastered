@@ -71,3 +71,9 @@ The shared `COORDA.h` describes 1/256 precision and includes commented-out 8-bit
 ## Object heap and persistence — Run 21
 
 - [HEAP.CPP](HEAP.CPP.md) and [HEAP.H](HEAP.H.md) — complete fixed/indexed heap audit, raw object-image serialization, active pointer ordering, pointer traversal and Rust mapping. The false return from successful FixedIHeapClass::Free and unchecked loader/allocation paths are recorded as source defects.
+
+
+## Aircraft class contract and persistence — Run 22
+
+- [AIRCRAFT.H](AIRCRAFT.H.md) — complete declaration/access/member contract.
+- [Aircraft persistence comparison](../AIRCRAFT-PERSISTENCE-Run22.md) — RA raw heap object image versus declared but bypassed Pipe/Straw callbacks; global pointer-fixup order and remaining uncertainties.

@@ -486,3 +486,18 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 |---|---|---|
 | `REDALERT/HEAP.CPP`, `REDALERT/HEAP.H` | Fixed block allocator, active pointer order, raw object heap serialization and pointer traversal. | `crates/rts-core/src/heap.rs`: `FixedHeap`, `FixedIndexHeap`, stable `HeapHandle`, RA raw codec and active visitor. Concrete mapping; safety checks intentionally reject malformed count/index/short payload; tests authored, not executed. |
 | `TIBERIANDAWN/HEAP.CPP`, `TIBERIANDAWN/HEAP.H` | Fixed block allocator, active pointer order, per-object FileClass Save/Load and pointer traversal. | `crates/rts-core/src/heap.rs`: same heap core plus callback-based TD codecs. Structural mapping exists; object-level serialization/fixup parity remains open. |
+
+
+## Aircraft object persistence — Run 22
+
+| Original source | Verified responsibility | Rust mapping / evidence |
+|---|---|---|
+| `REDALERT/AIRCRAFT.H` | Declares `AircraftClass : FootClass, FlyClass`, public state and AI/query operations, `Load(Straw&)` and `Save(Pipe&) const`; pointer-fixup methods are inherited from FootClass, not redeclared here. | Header reviewed only. No concrete aircraft object codec or live object-graph fixup implementation is established. |
+| `TIBERIANDAWN/AIRCRAFT.H` | Declares `AircraftClass : FootClass, FlyClass`, distinct public/private state, `Load(FileClass&)`, `Save(FileClass&)`, and explicit virtual Code_Pointers/Decode_Pointers overrides. | Header reviewed only. Override definitions/call resolution and a concrete Rust aircraft snapshot remain open. |
+| `REDALERT/HEAP.CPP::TFixedIHeapClass<T>::Save/Load` | Serializes each active object as physical slot index + raw `sizeof(T)` image. The object-level `ptr->Load(file)` call is commented out. | Do not route this path through the RA AircraftClass Pipe/Straw methods without evidence; an explicit stable Rust record is required for portability. |
+| `TIBERIANDAWN/HEAP.H::TFixedIHeapClass<T>::Save/Load` | Serializes active count + slot index, then dispatches to each object's `Save(FileClass&)` / `Load(FileClass&)`; propagates callback failure. | A per-object codec boundary is appropriate, but aircraft callback bodies and pointer transforms still need complete tracing. |
+| `REDALERT/SAVELOAD.CPP`, `TIBERIANDAWN/SAVELOAD.CPP` | Global object ordering includes Aircraft; both Code_All_Pointers and Decode_All_Pointers traverse Aircraft. Houses decode before other object arrays. TD checks heap call results; RA load sequence shown does not check each individual heap return at the call site. | No Rust global save graph / ordered pointer-fixup pipeline. Existing heap and FlyState helpers are not a complete aircraft persistence mapping. |
+
+### Important evidence boundary
+
+The RA raw-object statement applies to the instantiated fixed-index heap path, not every method named Save/Load on AircraftClass. The RA header's Pipe/Straw methods remain declarations whose use must be established independently. Likewise, TD's explicit AircraftClass pointer override declarations are not proof of their definitions; the complete TD AIRCRAFT.CPP body does not contain matching definitions. Continue by locating definitions and tracing base-class pointer fields and member-specific transformations. No save fixture was executed.

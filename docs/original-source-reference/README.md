@@ -176,3 +176,9 @@ The latest House codec follow-up documents non-transactional section parse/write
 
 - [Red Alert heap implementation](REDALERT/HEAP.CPP.md) and [header contract](REDALERT/HEAP.H.md) — complete source review and concrete mapping to `rts-core::heap`; save-format parity remains unexecuted.
 - [Tiberian Dawn heap implementation](TIBERIANDAWN/HEAP.CPP.md) and [header/inline templates](TIBERIANDAWN/HEAP.H.md) — complete source-body/header review, with TD per-object serialization distinguished from RA raw object images.
+
+
+## Aircraft declarations and object persistence — Run 22
+
+- [Tiberian Dawn AIRCRAFT.H](TIBERIANDAWN/AIRCRAFT.H.md) and [Red Alert AIRCRAFT.H](REDALERT/AIRCRAFT.H.md) document the full variant-specific class contracts.
+- [Aircraft persistence comparison](AIRCRAFT-PERSISTENCE-Run22.md) corrects an important distinction: RA's active fixed-index heap stores raw object images and bypasses the class Pipe/Straw callbacks; TD's active heap template dispatches per-object FileClass Save/Load. Both variants include Aircraft in ordered global pointer coding/decoding. Header review is not a complete object serializer or Rust parity claim.
