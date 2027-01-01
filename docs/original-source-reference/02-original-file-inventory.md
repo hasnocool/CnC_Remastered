@@ -1409,3 +1409,9 @@ Run 17 reconciliation (2026-12-27): FLY.CPP advanced Inventory only → Body rev
 - SAVELOAD call-site order: both variants save Map before object heaps and include Aircraft in the heap sequence. TD checks each heap Save/Load result in a short-circuit chain; RA's displayed object-load sequence invokes the heap loaders in order without checking each return at those call sites. Both global pointer passes include Aircraft; Houses are deliberately decoded before other object arrays. RA calls Decode_All_Pointers after save to restore live pointers; TD also decodes after its save operation and on the failure path of object serialization. Exact surrounding failure cleanup remains incomplete.
 - Recomputed status from 1,331 per-path rows: Inventory only 1,044; Partially reviewed 106; Header reviewed 39; Body reviewed 94; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 10; Tested 0; Complete 0. Sum=1,331. The 1,341 bullet count includes ten non-source status-key bullets; source path reconciliation remains 1,331.
 - Added variant AIRCRAFT.H guides and a cross-variant persistence contract; updated inventory, Rust cross-reference, roadmap and indexes. No C++ or Rust source changed. No Cargo, C++ or runtime parity test executed.
+
+
+
+## Run 23 reconciliation — aircraft pointer-fixup boundary
+
+The 1,331 per-path rows were re-counted from the actual ledger: Inventory only 1,044; Partially reviewed 106; Header reviewed 39; Body reviewed 94; Resource reviewed 23; legacy Reviewed 15; Rust-mapped 10; Tested 0; Complete 0. Sum: 1,331. No status promotion was made: this tranche added cross-translation-unit dependency evidence, but did not complete any additional source/header file audit or concrete aircraft object-graph Rust implementation. See [Run 23 pointer-fixup audit](AIRCRAFT-POINTER-FIXUP-Run23.md).

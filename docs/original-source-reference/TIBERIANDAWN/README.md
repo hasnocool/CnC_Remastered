@@ -39,3 +39,8 @@ The complete path inventory is in [02-original-file-inventory.md](../02-original
 
 - [AIRCRAFT.H](AIRCRAFT.H.md) — complete declaration/access/member contract, including explicit pointer-code override signatures.
 - [Aircraft persistence comparison](../AIRCRAFT-PERSISTENCE-Run22.md) — active per-object FileClass Save/Load dispatch and cross-variant pointer-fixup order.
+
+
+## Aircraft pointer-fixup boundary — Run 23
+
+See the [cross-variant pointer-fixup audit](../AIRCRAFT-POINTER-FIXUP-Run23.md). TD AircraftClass declares FileClass Save/Load and explicit pointer overrides, but no matching definitions occur in the complete AIRCRAFT.CPP body. The base-class pointer implementation location and concrete field transforms remain open.

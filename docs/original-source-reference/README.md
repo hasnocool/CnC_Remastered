@@ -182,3 +182,8 @@ The latest House codec follow-up documents non-transactional section parse/write
 
 - [Tiberian Dawn AIRCRAFT.H](TIBERIANDAWN/AIRCRAFT.H.md) and [Red Alert AIRCRAFT.H](REDALERT/AIRCRAFT.H.md) document the full variant-specific class contracts.
 - [Aircraft persistence comparison](AIRCRAFT-PERSISTENCE-Run22.md) corrects an important distinction: RA's active fixed-index heap stores raw object images and bypasses the class Pipe/Straw callbacks; TD's active heap template dispatches per-object FileClass Save/Load. Both variants include Aircraft in ordered global pointer coding/decoding. Header review is not a complete object serializer or Rust parity claim.
+
+
+## Aircraft pointer-fixup audit — Run 23
+
+[Aircraft pointer-fixup resolution](AIRCRAFT-POINTER-FIXUP-Run23.md) traces the virtual declarations, inspected implementation candidates and global Code/Decode ordering. It records the bounded unresolved-definition search and the requirements for stable Rust object IDs; no field-level encoding or parity claim is made.

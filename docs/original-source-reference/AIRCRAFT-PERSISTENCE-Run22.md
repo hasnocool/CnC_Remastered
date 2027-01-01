@@ -64,3 +64,8 @@ No Rust or C++ code changed in this tranche. No Cargo tests, C++ build or retail
 | `TIBERIANDAWN/HEAP.H` | 349-line header; blob `690dd70c23b59a9f84ac8d129fb8657ec15ed34f`; active object callback template |
 | `REDALERT/SAVELOAD.CPP` | blob `5e4d8365afb3c5315b2969c5e8d109d4cf562c8f`; Aircraft heap order and pointer pass |
 | `TIBERIANDAWN/SAVELOAD.CPP` | blob `8f477c23fbc10034ac35c00c495139089ccb7ffc`; checked heap chain and pointer pass |
+
+
+## Pointer-fixup resolution follow-up — Run 23
+
+See [Aircraft pointer-fixup resolution audit](AIRCRAFT-POINTER-FIXUP-Run23.md). The complete TD and RA aircraft translation units and the Foot/Techno/Object/Radio implementation candidates were re-fetched at the pinned commit. The declared pointer virtuals were not found as qualified definitions in those candidate files. This is a bounded negative result, not proof that no definition exists elsewhere in the full source/build inputs. The global save/load ordering is established, but per-field transformations remain unproven.

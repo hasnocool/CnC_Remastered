@@ -77,3 +77,8 @@ The shared `COORDA.h` describes 1/256 precision and includes commented-out 8-bit
 
 - [AIRCRAFT.H](AIRCRAFT.H.md) — complete declaration/access/member contract.
 - [Aircraft persistence comparison](../AIRCRAFT-PERSISTENCE-Run22.md) — RA raw heap object image versus declared but bypassed Pipe/Straw callbacks; global pointer-fixup order and remaining uncertainties.
+
+
+## Aircraft pointer-fixup boundary — Run 23
+
+See the [cross-variant pointer-fixup audit](../AIRCRAFT-POINTER-FIXUP-Run23.md). RA Aircraft inherits pointer hooks through FootClass; its declared Pipe/Straw aircraft callbacks were not found in AIRCRAFT.CPP and the active heap path uses raw object images. The base-class pointer method implementations remain unresolved in the inspected candidate translation units.

@@ -501,3 +501,8 @@ The Rust House codec is a concrete typed implementation but its map-level sectio
 ### Important evidence boundary
 
 The RA raw-object statement applies to the instantiated fixed-index heap path, not every method named Save/Load on AircraftClass. The RA header's Pipe/Straw methods remain declarations whose use must be established independently. Likewise, TD's explicit AircraftClass pointer override declarations are not proof of their definitions; the complete TD AIRCRAFT.CPP body does not contain matching definitions. Continue by locating definitions and tracing base-class pointer fields and member-specific transformations. No save fixture was executed.
+
+
+## Aircraft pointer-fixup boundary — Run 23
+
+See [the Run 23 pointer-fixup trace](AIRCRAFT-POINTER-FIXUP-Run23.md). The heap's active-object virtual dispatch and global Houses-before-other-objects decode order are established. The actual TD AircraftClass override definitions and concrete base-class member transformations were not located in the inspected Aircraft/Foot/Techno/Object/Radio translation units. Existing Rust heap and FlyState primitives are not a complete object-graph mapping. No Rust-mapped or Tested promotion is justified.
